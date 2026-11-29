@@ -6,10 +6,12 @@
     },
     "title": "Rutz's Translation: Korean [Core]",
     "description": "FvTT v14 코어의 한국어 번역 모듈입니다.<br>This is a Korean translation module for the Foundry VTT Core version 14.",
-    "version": "2.0.2",
+    "version": "2.3.0",
     "authors": [
         {
-            "name": "Rutz(rutz179)"
+            "name": "Rutz(rutz179)",
+            "discord": ".ruttz",
+            "url": "https://discord.gg/bB7Ca666Bv"
         }
     ],
     "coreTranslation": true,

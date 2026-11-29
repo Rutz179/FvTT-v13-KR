@@ -1,547 +1,106 @@
 # sync 리포트
 
-`git diff lang/ko.json` 으로 실제 변경을 함께 확인하세요.
+Foundry 14.370 `en.json`에 맞춤 (2026-11-28, 손으로 sync — 이전 기준은 14.368 무렵).
 
-## 키 이동으로 번역을 옮긴 항목 (특히 '추정'은 한 번 훑어보세요)
+추가 67 · 영어가 바뀜 12 · 삭제 5 · 미번역 0
 
-| 새 키 | 영어 | 가져온 번역 | 옛 키 | 방식 |
-|---|---|---|---|---|
-| `HOTBAR.Label` | Action Bar | 액션 바 | `HOTBAR.LABEL` | 경로 일치 |
-| `HOTBAR.Empty` | Empty Slot | 슬롯 비우기 | `HOTBAR.EMPTY` | 경로 일치 |
-| `HOTBAR.ClearConfirm` | Clear all assigned Macros from your hotbar? | 할당된 모든 매크로를 액션 바에서 제거하시겠습니까? | `HOTBAR.CLEAR_CONFIRM` | 경로 일치 |
-| `LIGHT.ANIMATION.Torch` | Flickering Light | 깜박이는 빛 | `LIGHT.AnimationTorch` | 경로 일치 |
-| `LIGHT.ANIMATION.Pulse` | Pulse | 맥동 | `LIGHT.AnimationPulse` | 경로 일치 |
-| `LIGHT.ANIMATION.ReactivePulse` | Sound-Reactive Pulse | 사운드 반응 펄스 | `LIGHT.AnimationReactivePulse` | 경로 일치 |
-| `LIGHT.ANIMATION.Chroma` | Chroma | 크로마 | `LIGHT.AnimationChroma` | 경로 일치 |
-| `LIGHT.ANIMATION.Wave` | Pulsing Wave | 맥동하는 파동 | `LIGHT.AnimationWave` | 경로 일치 |
-| `LIGHT.ANIMATION.Fog` | Swirling Fog | 소용돌이 안개 | `LIGHT.AnimationFog` | 경로 일치 |
-| `LIGHT.ANIMATION.Sunburst` | Sunburst | 방사 태양광 | `LIGHT.AnimationSunburst` | 경로 일치 |
-| `LIGHT.ANIMATION.LightDome` | Light Dome | 빛 돔 | `LIGHT.AnimationLightDome` | 경로 일치 |
-| `LIGHT.ANIMATION.Emanation` | Mysterious Emanation | 신비한 발산 | `LIGHT.AnimationEmanation` | 경로 일치 |
-| `LIGHT.ANIMATION.EnergyField` | Energy Field | 에너지 필드 | `LIGHT.AnimationEnergyField` | 경로 일치 |
-| `LIGHT.ANIMATION.HexaDome` | Hexa Dome | 육각 돔 | `LIGHT.AnimationHexaDome` | 경로 일치 |
-| `LIGHT.ANIMATION.GhostLight` | Ghostly Light | 유령 빛 | `LIGHT.AnimationGhostLight` | 경로 일치 |
-| `LIGHT.ANIMATION.RoilingMass` | Roiling Mass | 탁류 덩어리 (어둠) | `LIGHT.AnimationRoilingMass` | 경로 일치 |
-| `LIGHT.ANIMATION.BlackHole` | Black Hole | 블랙 홀 (어둠) | `LIGHT.AnimationBlackHole` | 경로 일치 |
-| `LIGHT.ANIMATION.Vortex` | Vortex | 소용돌이 | `LIGHT.AnimationVortex` | 경로 일치 |
-| `LIGHT.ANIMATION.BewitchingWave` | Bewitching Wave | 요염한 파도 | `LIGHT.AnimationBewitchingWave` | 경로 일치 |
-| `LIGHT.ANIMATION.SwirlingRainbow` | Swirling Rainbow | 무지개 회오리 | `LIGHT.AnimationSwirlingRainbow` | 경로 일치 |
-| `LIGHT.ANIMATION.RadialRainbow` | Radial Rainbow | 방사형 무지개 | `LIGHT.AnimationRadialRainbow` | 경로 일치 |
-| `LIGHT.ANIMATION.FairyLight` | Fairy Light | 요정 빛 | `LIGHT.AnimationFairyLight` | 경로 일치 |
-| `LIGHT.ANIMATION.Flame` | Torch | 횃불 | `LIGHT.AnimationFlame` | 경로 일치 |
-| `LIGHT.ANIMATION.ForceGrid` | Force Grid | 격자무늬 역장 | `LIGHT.AnimationForceGrid` | 경로 일치 |
-| `LIGHT.ANIMATION.StarLight` | Star Light | 별빛 | `LIGHT.AnimationStarLight` | 경로 일치 |
-| `LIGHT.ANIMATION.SmokePatch` | Smoke Patch | 연기 장막 | `LIGHT.AnimationSmokePatch` | 경로 일치 |
-| `LIGHT.ANIMATION.Revolving` | Revolving Light | 회전하는 빛 | `LIGHT.AnimationRevolving` | 경로 일치 |
-| `LIGHT.ANIMATION.Siren` | Siren Light | 사이렌 빛 | `LIGHT.AnimationSiren` | 경로 일치 |
-| `LIGHT.ANIMATION.MagicalGloom` | Magical Gloom | 마법의 빛 | `LIGHT.AnimationMagicalGloom` | 경로 일치 |
-| `LIGHT.ANIMATION.DenseSmoke` | Dense Smoke | 짙은 연기 | `LIGHT.AnimationDenseSmoke` | 경로 일치 |
-| `PLAYLIST_SOUND.Create` | Create Sound | 음원 생성 | `PLAYLIST.SoundCreate` | 경로 일치 |
-| `HOTBAR.ACTIONS.Clear` | Clear Hotbar | 액션 바 비우기 | `HOTBAR.CLEAR` | 이름 일치(추정) |
-| `HOTBAR.ACTIONS.Mute` | Mute Volume | 볼륨 음소거 | `HOTBAR.MUTE` | 이름 일치(추정) |
-| `HOTBAR.ACTIONS.Unmute` | Unmute Volume | 볼륨 음소거 해제 | `HOTBAR.UNMUTE` | 이름 일치(추정) |
-| `HOTBAR.ACTIONS.Menu` | Main Menu | 메인 메뉴 | `HOTBAR.MENU` | 이름 일치(추정) |
-| `HOTBAR.ACTIONS.Lock` | Lock Hotbar | 액션 바 잠금 | `HOTBAR.LOCK` | 이름 일치(추정) |
-| `HOTBAR.ACTIONS.Unlock` | Unlock Hotbar | 액션 바 잠금 해제 | `HOTBAR.UNLOCK` | 이름 일치(추정) |
-| `HOTBAR.ACTIONS.PageNext` | Next Page | 다음 페이지 | `HOTBAR.PAGE_NEXT` | 이름 일치(추정) |
-| `HOTBAR.ACTIONS.PagePrev` | Previous Page | 이전 페이지 | `HOTBAR.PAGE_PREV` | 이름 일치(추정) |
-| `LIGHT.COLORATION.AdaptiveLuminance` | Adaptive Luminance | 휘도 적정화 | `LIGHT.AdaptiveLuminance` | 이름 일치(추정) |
-| `LIGHT.COLORATION.InternalHalo` | Internal Halo | 내부 빛무리 | `LIGHT.InternalHalo` | 이름 일치(추정) |
-| `LIGHT.COLORATION.ExternalHalo` | External Halo | 외부 빛무리 | `LIGHT.ExternalHalo` | 이름 일치(추정) |
-| `LIGHT.COLORATION.ColorBurn` | Color Burn | 색상 번 | `LIGHT.ColorBurn` | 이름 일치(추정) |
-| `LIGHT.COLORATION.InternalBurn` | Internal Color Burn | 내부 색상 번 | `LIGHT.InternalBurn` | 이름 일치(추정) |
-| `LIGHT.COLORATION.ExternalBurn` | External Color Burn | 외부 색상 번 | `LIGHT.ExternalBurn` | 이름 일치(추정) |
-| `LIGHT.COLORATION.LowAbsorption` | Low Absorption | 낮은 흡수 | `LIGHT.LowAbsorption` | 이름 일치(추정) |
-| `LIGHT.COLORATION.HighAbsorption` | High Absorption | 높은 흡수 | `LIGHT.HighAbsorption` | 이름 일치(추정) |
-| `LIGHT.COLORATION.InvertAbsorption` | Invert Absorption | 흡수 반전 | `LIGHT.InvertAbsorption` | 이름 일치(추정) |
-| `LIGHT.COLORATION.NaturalLight` | Natural Light | 자연광 | `LIGHT.NaturalLight` | 이름 일치(추정) |
-| `SCENE.Environment.Base` | Base Environment | 베이스 앰비언스 | `SCENE.Ambience.Base` | 이름 일치(추정) |
-| `SCENE.Environment.Dark` | Darkness Environment | 어두운 분위기 | `SCENE.Ambience.Dark` | 이름 일치(추정) |
-| `SCENE.TABS.SHEET.environment` | Environment | 환경 조명 | `SCENE.TABS.AMBIENCE.environment` | 이름 일치(추정) |
-
-## 같은 영어 문장의 기존 번역을 재사용한 항목
+## 새 키 (번역 넣음)
 
 | 키 | 영어 | 번역 |
 |---|---|---|
-| `HUD.Hide` | Hide | 숨기기 |
-| `HUD.Lock` | Lock | 잠금 |
-| `MEASUREMENT.Height` | Height | 높이 |
-| `MEASUREMENT.Width` | Width | 너비 |
-| `SCENE.GridAppearance` | Appearance | 모양 |
-| `SCENE.TABS.SHEET.levels` | Levels | 레벨(층고) |
-| `SCENE_LEVEL.FIELDS.background.color.label` | Color | 색상 |
-| `SETUP.ACTIONS.Logout` | Log Out | 로그아웃 |
-| `SETUP.ACTIONS.Update` | Update | 업데이트 |
-| `SETUP.SYSTEM_FILTER.Label` | Systems | 시스템 |
-| `PACKAGE.RESULT.Update` | Update | 업데이트 |
-| `REGION.TABS.appearance` | Appearance | 모양 |
-| `BEHAVIOR.TYPES.teleportToken.PLACEMENTS.center.label` | Center | 중앙 |
-| `SIDEBAR.PLACEABLES.ACTIONS.Hide` | Hide | 숨기기 |
-| `SIDEBAR.PLACEABLES.ACTIONS.Lock` | Lock | 잠금 |
-| `TILE.TABS.video` | Video | 비디오 |
-| `TILE.FIELDS.name.label` | Name | 이름 |
-| `TIME.Day.two` | Days | 일 |
-| `TIME.Day.few` | Days | 일 |
-| `TIME.Day.many` | Days | 일 |
-| `TIME.Hour.two` | Hours | 시간 |
-| `TIME.Hour.few` | Hours | 시간 |
-| `TIME.Hour.many` | Hours | 시간 |
-| `TIME.Minute.two` | Minutes | 분 |
-| `TIME.Minute.few` | Minutes | 분 |
-| `TIME.Minute.many` | Minutes | 분 |
-| `TIME.Second.two` | Seconds | 초 |
-| `TIME.Second.few` | Seconds | 초 |
-| `TIME.Second.many` | Seconds | 초 |
-| `TIME.Year.two` | Years | 년 |
-| `TIME.Year.few` | Years | 년 |
-| `TIME.Year.many` | Years | 년 |
-| `SHAPE.labelPlural` | Shapes | 모양 |
-| `SHAPE.TYPES.cone.CURVATURES.round.label` | Round | 라운드 |
-| `SHAPE.TYPES.line.FIELDS.width.label` | Width | 너비 |
-| `SHAPE.TYPES.token.FIELDS.width.label` | Width | 너비 |
-| `SHAPE.TYPES.token.FIELDS.height.label` | Height | 높이 |
-| `SHAPE.TYPES.token.position.label` | Position | 위치 |
+| `AMBIENT_LIGHT.FIELDS.hidden.label` | Hidden | 숨김 |
+| `AMBIENT_LIGHT.FIELDS.hidden.hint` | Temporarily disable this light source. | 이 광원을 잠시 끕니다. |
+| `APPLICATION.DIALOG.InputQueryWarning` | Anything you enter here will be shared with User "<strong>{user}</strong>". Please be mindful of sharing sensitive information. | 여기에 입력한 내용은 사용자 "<strong>{user}</strong>"에게 공유됩니다. 민감한 정보를 공유하지 않도록 주의하세요. |
+| `COMPENDIUM.CreatePermissionDenied` | You do not have permission to create a Compendium pack. | 컴펜디엄 팩을 만들 권한이 없습니다. |
+| `CONTROLS.RegionGrid` | Draw Grid Spaces | 격자 칸 그리기 |
+| `CONTROLS.RegionGridP` | <span class="reference">Click</span> to add grid spaces. <span class="reference">Right-Click</span> to remove the last grid space. <span class="reference">Double Click</span> to finish. | <span class="reference">클릭</span>해서 격자 칸을 추가합니다. <span class="reference">오른쪽 클릭</span>으로 마지막 격자 칸을 지웁니다. <span class="reference">더블 클릭</span>으로 끝냅니다. |
+| `DOCUMENT.FIELDS.locked.label` | Locked | 잠금 |
+| `DOCUMENT.FIELDS.locked.hint` | Prevent canvas manipulation and edits via the palette. | 캔버스 조작과 팔레트를 통한 편집을 막습니다. |
+| `DRAWING.FIELDS.hidden.label` | Hidden | 숨김 |
+| `DRAWING.FIELDS.hidden.hint` | Hide this Drawing from every player except its author. | 이 그림을 만든 사람을 뺀 모든 플레이어에게서 숨깁니다. |
+| `ERROR.TooManyAdminAttempts` | Too many failed server administrator login attempts. Please try again in a few minutes. | 서버 관리자 로그인 실패가 너무 많습니다. 몇 분 뒤에 다시 시도하세요. |
+| `GAME.WorldShuttingDown` | The game world is shutting down and you will be returned to the server homepage. | 게임 월드가 종료되고 있어 서버 첫 화면으로 돌아갑니다. |
+| `INVITATIONS.Recheck` | Re-check Connectivity | 연결 다시 확인 |
+| `MACRO.AuthoredBy` | by | 작성자 |
+| `MACRO.APPROVAL.Approve` | Approve Macro | 매크로 승인 |
+| `MACRO.APPROVAL.Required` | Macro "{name}" must be approved by a Gamemaster before you can execute it. | 매크로 "{name}"을(를) 실행하려면 먼저 게임 마스터의 승인이 필요합니다. |
+| `MACRO.APPROVAL.Risk` | A malicious script could modify or delete any data the running user can access. Only approve code you have reviewed and understand. | 악성 스크립트는 실행한 사용자가 접근할 수 있는 모든 데이터를 바꾸거나 지울 수 있습니다. 직접 검토하고 이해한 코드만 승인하세요. |
+| `MACRO.APPROVAL.Unapproved` | This script Macro must be approved by a Gamemaster before it can be executed by other users. | 이 스크립트 매크로는 게임 마스터가 승인해야 다른 사용자가 실행할 수 있습니다. |
+| `MACRO.APPROVAL.UnknownAuthor` | an unknown User | 알 수 없는 사용자 |
+| `MACRO.APPROVAL.Warning` | Approving Macro "<strong>{name}</strong>", authored by {author}, allows any user with permission to run its code in their own client, including Gamemasters, without further confirmation. | {author}이(가) 작성한 매크로 "<strong>{name}</strong>"을(를) 승인하면, 실행 권한이 있는 모든 사용자(게임 마스터 포함)가 더 묻지 않고 자기 클라이언트에서 이 코드를 실행할 수 있습니다. |
+| `MACRO.FIELDS.approver.label` | Approver | 승인자 |
+| `SERVER_SETTINGS.SSL.Content.Attempt` | Foundry Virtual Tabletop will first attempt to obtain a certificate from the Let's Encrypt 3rd party service. Browsers trust these certificates automatically so they are the preferred method for enabling SSL on your server. Obtaining these certificates requires that your instance is publicly reachable on port 80 which may not be possible in some circumstances. | Foundry Virtual Tabletop은 먼저 외부 서비스인 Let's Encrypt에서 인증서를 받으려고 시도합니다. 브라우저가 이 인증서를 자동으로 신뢰하므로 서버에 SSL을 켜는 가장 좋은 방법입니다. 이 인증서를 받으려면 서버에 외부에서 80번 포트로 접속할 수 있어야 하며, 환경에 따라 불가능할 수도 있습니다. |
+| `SERVER_SETTINGS.SSL.Content.Fallback` | If a trusted certificate cannot be obtained, a self-signed certificate will be issued instead. This still encrypts the connection and still enables modern browser APIs, but browsers do not implicitly trust these certificates and will display a prominent warning for you and your players. This warning is safe to ignore. | 신뢰할 수 있는 인증서를 받지 못하면 자체 서명 인증서를 대신 발급합니다. 이때도 연결은 암호화되고 최신 브라우저 API를 쓸 수 있지만, 브라우저가 이 인증서를 자동으로 신뢰하지 않아 본인과 플레이어에게 눈에 띄는 경고가 표시됩니다. 이 경고는 무시해도 안전합니다. |
+| `SERVER_SETTINGS.SSL.Content.Terms` | Requesting a certificate from Let's Encrypt requires that you agree to their <a href="https://letsencrypt.org/repository/">Subscriber Agreement</a>. Would you like to proceed? | Let's Encrypt에 인증서를 요청하려면 <a href="https://letsencrypt.org/repository/">가입자 약관(Subscriber Agreement)</a>에 동의해야 합니다. 계속하시겠습니까? |
+| `SERVER_SETTINGS.SSL.ERRORS.CertificateGenerationFailed` | Certificate generation failed, consult your server logs for more details. | 인증서를 만들지 못했습니다. 자세한 내용은 서버 로그를 확인하세요. |
+| `SERVER_SETTINGS.SSL.ERRORS.CouldNotBind` | Unable to answer the certificate authority's challenge because the request to bind to port 80 was rejected. | 80번 포트 사용 요청이 거부되어 인증 기관의 확인 요청(챌린지)에 응답할 수 없습니다. |
+| `SERVER_SETTINGS.SSL.ERRORS.NoCandidates` | Unable to discover any candidate addresses for certificate generation. | 인증서를 만들 수 있는 주소 후보를 찾지 못했습니다. |
+| `SERVER_SETTINGS.SSL.ERRORS.NoChallenge` | Let's Encrypt did not offer an http-01 challenge for the provided address. | Let's Encrypt가 이 주소에 대해 http-01 챌린지를 제공하지 않았습니다. |
+| `SERVER_SETTINGS.SSL.ERRORS.PortUnreachable` | Port 80 is not reachable publicly. | 외부에서 80번 포트로 접속할 수 없습니다. |
+| `SERVER_SETTINGS.SSL.ERRORS.ProxySSL` | This instance does not require an SSL certificate as it is already behind a reverse proxy that handles SSL. | 이 서버는 이미 SSL을 처리하는 리버스 프록시 뒤에 있어 SSL 인증서가 필요하지 않습니다. |
+| `SERVER_SETTINGS.SSL.RenewalFailed` | Failed to renew the managed SSL certificate: {error} | 관리 중인 SSL 인증서를 갱신하지 못했습니다: {error} |
+| `SERVER_SETTINGS.SSL.RenewalFailedInGame` | Failed to renew the managed SSL certificate. This will likely not cause any immediate issue, but you will need to Return to Setup at your convenience and attempt to generate a new certificate, or contact whoever manages your Foundry Virtual Tabletop instance. | 관리 중인 SSL 인증서를 갱신하지 못했습니다. 당장 문제가 생기지는 않겠지만, 편할 때 설정 화면으로 돌아가 새 인증서를 만들거나 Foundry Virtual Tabletop 서버 관리자에게 문의하세요. |
+| `SERVER_SETTINGS.SSL.SelfSigned` | A certificate from Let's Encrypt could not be obtained, so a self-signed certificate was issued instead: {error} | Let's Encrypt 인증서를 받지 못해 자체 서명 인증서를 대신 발급했습니다: {error} |
+| `SERVER_SETTINGS.SSL.Trusted` | A trusted certificate was obtained and will be renewed automatically. Restart the server to apply it. | 신뢰할 수 있는 인증서를 받았으며 자동으로 갱신됩니다. 적용하려면 서버를 다시 시작하세요. |
+| `SERVER_SETTINGS.SSL.Unlock.Title` | Stop Automatic Renewal | 자동 갱신 중지 |
+| `SERVER_SETTINGS.SSL.Unlock.Tooltip` | Stop managing this certificate automatically. | 이 인증서를 더 이상 자동으로 관리하지 않습니다. |
+| `SERVER_SETTINGS.SSL.Unlock.Warning` | Foundry Virtual Tabletop currently manages this certificate and automatically renews it before it expires. If you continue, the certificate will be deleted and automatic renewal will stop, allowing you to manually manage your SSL certificates. Would you like to proceed? | 지금은 Foundry Virtual Tabletop이 이 인증서를 관리하며 만료 전에 자동으로 갱신합니다. 계속하면 인증서가 삭제되고 자동 갱신이 멈추며, SSL 인증서를 직접 관리하게 됩니다. 계속하시겠습니까? |
+| `SETUP.BACKUPS.RestoreBackupConfirmCodeInvalid` | You must enter the exact code to confirm the backup restoration request. | 백업 복원을 확인하려면 코드를 정확히 입력해야 합니다. |
+| `SETUP.BACKUPS.RestoreSnapshotConfirmCodeInvalid` | You must enter the exact code to confirm the snapshot restoration request. | 스냅샷 복원을 확인하려면 코드를 정확히 입력해야 합니다. |
+| `JOIN.ErrorTooManyAttempts` | Too many failed login attempts for {user}. Please try again in a few minutes. | {user}의 로그인 실패가 너무 많습니다. 몇 분 뒤에 다시 시도하세요. |
+| `REGION.FIELDS.hidden.label` | Hidden | 숨김 |
+| `REGION.FIELDS.hidden.hint` | Hide the Region from players and deactivate its behaviors. | 플레이어에게서 이 구역을 숨기고 구역 동작을 멈춥니다. |
+| `REGION.FIELDS.locked.label` | Locked | 잠금 |
+| `REGION.FIELDS.locked.hint` | Prevent canvas interactions and palette edits, and hide the Region when visibility is set to show only unlocked Regions. | 캔버스 조작과 팔레트 편집을 막고, 표시 설정이 잠금 해제된 구역만 보이게 되어 있으면 이 구역을 숨깁니다. |
+| `SIDEBAR.PLACEABLES.Categories.Player` | Player-Owned | 플레이어 소유 |
+| `SIDEBAR.PLACEABLES.Categories.Gamemaster` | Gamemaster-Owned | 게임 마스터 소유 |
+| `SIDEBAR.PLACEABLES.Meta.attachedToToken` | Attached to Token | 토큰에 연결됨 |
+| `SIDEBAR.PLACEABLES.Meta.attachedToHiddenToken` | Attached to Hidden Token | 숨긴 토큰에 연결됨 |
+| `SIDEBAR.PLACEABLES.Filter.Any` | Any | 상관없음 |
+| `SIDEBAR.PLACEABLES.Filter.Yes` | Yes | 네 |
+| `SIDEBAR.PLACEABLES.Filter.No` | No | 아니오 |
+| `TABLE_RESULT.FIELDS.description.label` | Description | 설명 |
+| `TILE.FIELDS.hidden.label` | Hidden | 숨김 |
+| `TILE.FIELDS.hidden.hint` | Hide this Tile from players. | 플레이어에게서 이 타일을 숨깁니다. |
+| `TOKEN.FIELDS.hidden.label` | Hidden | 숨김 |
+| `TOKEN.FIELDS.hidden.hint` | Hide this Token from players. | 플레이어에게서 이 토큰을 숨깁니다. |
+| `TOKEN.FIELDS.locked.label` | Locked | 잠금 |
+| `TOKEN.FIELDS.locked.hint` | Prevent this Token from being moved on the canvas. | 캔버스에서 이 토큰을 옮기지 못하게 합니다. |
+| `USER.FIELDS.password.label` | Player Password | 플레이어 비밀번호 |
+| `USER.FIELDS.password.hint` | Changing this User's password will log out current sessions associated with it. | 이 사용자의 비밀번호를 바꾸면 이 사용자로 접속 중인 세션이 모두 로그아웃됩니다. |
+| `USER.SHEET.HEADERS.PASS` | Password Change | 비밀번호 변경 |
+| `USER.SHEET.PASSWORD.Current` | Password (Current) | 비밀번호 (현재) |
+| `USER.SHEET.PASSWORD.New` | Password (New) | 비밀번호 (새) |
+| `USER.SHEET.PASSWORD.Wipe.label` | Wipe | 지우기 |
+| `USER.SHEET.PASSWORD.Wipe.hint` | Wipe the current password instead of setting a new one. | 새 비밀번호를 정하는 대신 지금 비밀번호를 지웁니다. |
+| `USER.SHEET.Submit` | Save Player Configuration | 플레이어 설정 저장 |
+| `USER.ACTIONS.releaseCharacter` | Release Character | 캐릭터 연결 해제 |
 
-## 치환자/태그가 영어 원문과 안 맞는 기존 번역 (stale 로 표시, export 에 포함됨)
+## 영어가 바뀐 키 (다시 번역)
 
-영어 원문이 바뀌었거나 DeepL 이 `{count}` → `{개수}` 처럼 치환자를 번역해 버린 경우입니다.
+| 키 | 새 영어 | 번역 |
+|---|---|---|
+| `CONTROLS.DrawingPolyP` | <span class="reference">Click + Drag</span> to start then <span class="reference">Click</span> to add points. <span class="reference">Right-Click</span> to remove the last point. <span class="reference">Double Click</span> to finish. | <span class="reference">클릭 + 드래그</span>로 시작한 다음 <span class="reference">클릭</span>해서 점을 추가합니다. <span class="reference">오른쪽 클릭</span>으로 마지막 점을 지웁니다. <span class="reference">더블 클릭</span>으로 끝냅니다. |
+| `CONTROLS.Alt` | ALT | ALT |
+| `FILES.CannotUpload` | Uploads to this folder are prohibited. Upload to your "assets" folder or another allowed location instead. | 이 폴더에는 업로드할 수 없습니다. "assets" 폴더나 업로드가 허용된 다른 위치에 올리세요. |
+| `INVITATIONS.Internet` | Internet (IPv4) | 인터넷 (IPv4) |
+| `SCENE.BackgroundScaleHint` | Use SHIFT + Scroll or SHIFT + Up Arrow and SHIFT + Down Arrow to adjust the scene scale. | Shift + 스크롤 또는 Shift + 위/아래 화살표로 장면 배율을 조정합니다. |
+| `SCENE.GridResizeHint` | Use ALT + Scroll or ALT + Up Arrow and ALT + Down Arrow to adjust the grid size. | Alt + 스크롤 또는 Alt + 위/아래 화살표로 격자 크기를 조정합니다. |
+| `SERVER_SETTINGS.SSL.Content.DoNotShare` | Take care that you do not share the generated private key file (ends with <code>-key.pem</code>) in your Config folder with anyone. | Config 폴더에 만들어진 개인 키 파일(<code>-key.pem</code>으로 끝남)을 다른 사람과 공유하지 않도록 주의하세요. |
+| `SERVER_SETTINGS.SSL.Title` | Automatically Generate Certificate | 인증서 자동 생성 |
+| `SERVER_SETTINGS.FIELDS.sslCert.hint` | Secure socket layer (SSL) must be configured in order to use certain modern browser features such as WebRTC (for audio & video features), or WebBluetooth (for bluetooth dice features). You may generate your own certificate and key file to enable SSL, or you can have one created for you automatically. Paths are absolute or relative to the Config subfolder in user data. See the <a href="https://foundryvtt.com/article/ssl/" target="_blank">SSL Certificates</a> article for more details. | WebRTC(음성·영상 기능)나 WebBluetooth(블루투스 주사위 기능) 같은 최신 브라우저 기능을 쓰려면 SSL(Secure Socket Layer)을 설정해야 합니다. 인증서와 키 파일을 직접 만들어 SSL을 켜거나, 자동으로 만들게 할 수 있습니다. 경로는 절대 경로이거나 사용자 데이터의 Config 폴더 기준 상대 경로입니다. 자세한 내용은 <a href="https://foundryvtt.com/article/ssl/" target="_blank">SSL 인증서</a> 글을 보세요. |
+| `SETUP.NoSystemsMessage` | In order to create your first World, you must first install a <a class="system-install" data-query="" title="Game System">Game System</a>. Please take some time to browse available systems and choose one to install. | 첫 번째 월드를 생성하려면 먼저 <a class="system-install" data-query="" title="Game System">게임 시스템</a>을 설치해야 합니다. 시간을 내어 사용 가능한 시스템을 살펴보고 설치할 시스템을 하나 선택해 주십시오. |
+| `PERMISSION.MacroScriptHint` | Allow users with this role to create, update, and delete JavaScript Macros that access the Foundry VTT API, and Execute Script Region Behaviors. | 이 역할의 사용자가 Foundry VTT API에 접근하는 자바스크립트 매크로를 만들고, 수정하고, 삭제하며, 스크립트 구역 동작을 실행할 수 있도록 허용합니다. |
+| `SIDEBAR.COMPENDIUM.LABELS.Ownership` | Hidden to players | 플레이어에게 숨김 |
 
-- `COMBATANT.UpdateNamed`: 치환자 누락 {name}, 중괄호 짝 안 맞음  
-  EN: Update Combatant: {name}  
-  KO: 전투원 업데이트: {name
-- `FILES.ErrorDisallowedExtension`: 치환자 누락 {allowed}, 원문에 없는 치환자 {허용됨}  
-  EN: File "{name}" has an invalid extension "{ext}" which is not allowed for this …  
-  KO: 파일 "{name}"의 확장자 "{ext}"가 이 FilePicker 유형에 허용되지 않는 잘못된 확장자입니다. 허용되는 확장명은 다음과 …
-- `KEYBINDINGS.ErrorProtectedKey`: 치환자 누락 {key}, 원문에 없는 치환자 {키}  
-  EN: Cannot set the Protected Key "{key}" as a binding.  
-  KO: 보호된 키 "{키}"는 바인딩으로 사용할 수 없습니다.
-- `KEYBINDINGS.ErrorIllegalModifier`: 치환자 누락 {key}, 원문에 없는 치환자 {키}  
-  EN: The requested modifier key "{key}" is not a valid value in KeyboardManager.MO…  
-  KO: 지정된 조합 키 "{키}"는 유효한 수정 키가 아닙니다 (KeyboardManager.MODIFIER_KEYS 참조).
-- `KEYBINDINGS.ErrorReservedModifier`: 치환자 누락 {key}, 원문에 없는 치환자 {키}  
-  EN: Cannot set "{key}" as a Binding, as it is a reserved modifier for this Keybin…  
-  KO: "{키}"는 이 동작에 예약된 조합 키이므로 사용할 수 없습니다.
-- `MACRO.EmptySlot`: 치환자 누락 {slot}, 원문에 없는 치환자 {슬롯}  
-  EN: Empty Slot {slot}  
-  KO: 빈 슬롯 {슬롯}
-- `SETUP.NoSystemsMessage`: HTML 태그 불일치  
-  EN: In order to create your first World, you must first install a <a class="syste…  
-  KO: 첫 번째 월드를 생성하려면 먼저 <a class="system-install" data-query="" title="게임 시스템">게임 시…
-- `SETUP.SeeTutorial`: HTML 태그 불일치  
-  EN: For a more in-depth guide to getting started with Foundry Virtual Tabletop, y…  
-  KO: Foundry Virtual Tabletop을 시작하는 방법에 대한 자세한 가이드는 <a href="https://foundryvtt.co…
-- `SETUP.ErrorTimeout`: 치환자 누락 {timeout}  
-  EN: The request to {url} timed out after {timeout}s  
-  KO: {url}에 대한 요청이 {시간 초과}초 후에 시간 초과되었습니다.
-- `SETUP.InstallSuccess`: 치환자 누락 {id}, 원문에 없는 치환자 {ID}  
-  EN: {type} {id} was installed successfully  
-  KO: {type} {ID}가 성공적으로 설치되었습니다.
-- `SETUP.PackageDependenciesCouldNotInstallPlural`: 치환자 누락 {number}, 원문에 없는 치환자 {숫자}  
-  EN: {number} dependencies need to be manually installed.  
-  KO: {숫자} 종속성을 수동으로 설치해야 합니다.
-- `SETUP.PackageDependenciesCouldInstallPlural`: 치환자 누락 {number}, 원문에 없는 치환자 {숫자}  
-  EN: {number} dependencies can be automatically installed.  
-  KO: {숫자} 종속성을 자동으로 설치할 수 있습니다.
-- `SETUP.PackageDependenciesDecline`: 치환자 누락 {title}, 중괄호 짝 안 맞음  
-  EN: You have chosen not to install the required dependency packages for {title}. …  
-  KO: title}에 필요한 종속성 패키지를 설치하지 않기로 선택했습니다. 수동으로 설치해야 합니다.
-- `SETUP.PackageUpdateCoreUpdateNeeded`: 치환자 누락 {title}, 중괄호 짝 안 맞음  
-  EN: An update is available for {title} but cannot be installed because it require…  
-  KO: title}에 대한 업데이트를 사용할 수 있지만 에 대한 업데이트를 사용할 수 있지만 코어 소프트웨어를 {vmin} 이상으로 업데이트해야 …
-- `SETUP.PackageUpdateCoreUnstable`: 치환자 누락 {title}, 중괄호 짝 안 맞음  
-  EN: An update is available for {title} but it may not be installed because it req…  
-  KO: title}에 대한 업데이트를 사용할 수 있지만 에 대한 업데이트를 사용할 수 있지만 아직 안정적이지 않은 핵심 소프트웨어 버전 {vmin…
-- `SETUP.PackageIncompatibleWithSystems`: 치환자 누락 {systems}, 원문에 없는 치환자 {system}  
-  EN: {module} <em>incompatible with</em> {systems}  
-  KO: {module} <em>호환되지 않음</em> {system}
-- `SETUP.BACKUPS.DeleteBackupCompletePl`: 치환자 누락 {count}, 원문에 없는 치환자 {개수}  
-  EN: Deleted {count} backups for {title}.  
-  KO: {title}에 대한 {개수} 백업을 삭제했습니다.
-- `SETUP.COMPAT.RISK.Latest`: 치환자 누락 {verified}, 원문에 없는 치환자 {확인됨}  
-  EN: The latest version of this package was last verified for core software versio…  
-  KO: 이 패키지의 최신 버전은 마지막으로 핵심 소프트웨어 버전 {확인됨}과의 호환성이 확인되었습니다.
-- `SETUP.COMPAT.RISK.World`: 치환자 누락 {verified}, 원문에 없는 치환자 {확인됨}  
-  EN: This world's system was last verified for core software version {verified}  
-  KO: 이 월드의 시스템은 마지막으로 핵심 소프트웨어 버전 {확인됨}과의 호환성이 확인되었습니다.
-- `FOLDER.DeleteWarning`: HTML 태그 불일치  
-  EN: This folder and its contents will be permanently deleted and cannot be recove…  
-  KO: <h3>정말 삭제하시겠습니까?</h3><p>이 폴더 및 모든 내용물이 <strong>영구적으로 삭제되며</strong> 복원할 수 없습니다…
-- `FOLDER.RemoveWarning`: HTML 태그 불일치  
-  EN: This folder will be permanently deleted and its contents will be moved to its…  
-  KO: <h3>정말로 제거하시겠습니까?</h3><p>이 폴더가 삭제되며 내용물은 상위 폴더로 이동됩니다.</p>
-- `FOLDER.Exporting`: 원문에 없는 치환자 {n}  
-  EN: Exporting {type} to Compendium {compendium}.  
-  KO: {n} {type} 문서를 {compendium} 컴펜디엄으로 내보내기합니다.
-- `SUPPORT.Dimensions`: 중괄호 짝 안 맞음  
-  EN: {width} × {height}  
-  KO: {width} 높이} × {height}
-- `SUPPORT.ModuleSubTypesUnavailableName`: 치환자 누락 {count}, HTML 태그 불일치  
-  EN: <strong>{count}</strong> {document} are unavailable because the '{name}' modu…  
-  KO: <'{name}' 모듈이 비활성 상태이므로 {document}를 사용할 수 없습니다.
-- `SUPPORT.ModuleSubTypesUnavailableNoName`: 치환자 누락 {count}, HTML 태그 불일치  
-  EN: <strong>{count}</strong> {document} are unavailable because a module with the…  
-  KO: <ID가 '{name}'인 모듈이 비활성 상태이므로 {document}를 사용할 수 없습니다.
-- `TOURS.InProgress`: 치환자 누락 {current} {total}, 원문에 없는 치환자 {총계} {현재}  
-  EN: In Progress - {current}/{total}  
-  KO: 진행 중 - {현재}/{총계}
+## en.json에서 사라져 ko.json에서도 삭제된 키
 
-## 영어가 그대로 들어 있던 값 (제거 → 미번역으로 export 됨)
+- `SERVER_SETTINGS.SSL.Content.Warning` — A self-signed certificate is a convenient way to add SSL encryption to your Foundry Virtual Tabletop instance and will allow you to benefit from modern browser APIs, however browsers do not implicitly trust self-signed certificates and will display a prominent warning message when you or other players attempt to connect to your instance.
+- `SERVER_SETTINGS.SSL.Content.Ignore` — This warning is safe to ignore, and the connection will still be encrypted.
+- `SERVER_SETTINGS.SSL.Content.Continue` — Would you like to proceed?
+- `USER.SHEET.BUTTONS.SAVE` — Save Player Configuration
+- `USER.SHEET.BUTTONS.RELEASE` — Release Character
 
-- `CONTROLS.RegionTemplateMode`: Measured Template Mode
-- `CONTROLS.RegionTemplateModeP`: When enabled, the palette is ignored and each shape you draw creates a new Re…
-- `EDITOR.ImageDimensionsHint`: Leaving these blank will use the image's intrinsic size.
-- `EDITOR.LinkURL`: Link URL
-- `EDITOR.LinkText`: Link Text
-- `EDITOR.LinkTitle`: Link Title
-- `EDITOR.LinkInsert`: Insert Link
-- `EDITOR.ProseMirrorBadArguments`: Both a document and a name must be supplied to create a ProseMirror instance.
-- `EDITOR.TableDeleteColumn`: Delete Column
-- `EDITOR.TableAddRowAfter`: Add Row After
-- `EDITOR.TableAddRowBefore`: Add Row Before
-- `EDITOR.TableDeleteRow`: Delete Row
-- `EDITOR.TableMergeCells`: Merge Cells
-- `EDITOR.TableSplitCell`: Split Cell
-- `ELEMENTS.TAGS.ErrorBlank`: Tags in an HTMLStringTagsElement may not be blank.
-- `ELEMENTS.TAGS.ErrorNonUnique`: Tag "{tag}" is already set.
-- `FILES.DirectoryName.Placeholder`: my-folder
-- `FONTS.File`: Font File
-- `MODMANAGE.OptionalDependencies`: Optional Dependencies
-- `NOTE.FIELDS.texture.tint.label`: Icon Tint
-- `SCENE.FIELDS.environment.base.intensity.label`: Hue Intensity
-- `SETUP.RequiredPackageNote`: This dependency is required for the package to function.
-- `SETUP.BACKUPS.DeleteSnapshotTitle`: Deleting Snapshots
-- `SETUP.BACKUPS.DiskSpaceChecking`: Checking Space
-- `SETUP.UPDATE_NOTES.FullList`: See the <a href="{url}" target="_blank">full list</a> of Release Notes.
-- `PACKAGE.NewModuleTitle`: My New Module
-- `SOUND.PathPlaceholder`: path/to/audio.mp3
-- `FOLDER.DeleteName`: Delete All: {name}
-- `FOLDER.RemoveName`: Remove Folder: {name}
-- `PERMISSION.QueryUser`: Query Users
-- `SUPPORT.Viewport`: Viewport Dimensions
-- `TILE.ACTIONS.CREATE`: Create Tile
-- `TILE.ACTIONS.UPDATE`: Update Tile
-- `TILE.FIELDS.texture.tint.label`: Tint Color
-- `TILE.FIELDS.video.volume.label`: Video Volume
+## 그 밖에
 
-## en.json 에서 사라져 ko.json 에서도 삭제된 키
-
-<details><summary>펼치기</summary>
-
-- `CONTROLS.DrawingRole`: 정보 도면 토글
-- `CONTROLS.WallBasic`: 기본 벽
-- `CONTROLS.WallBasicBlocks`: 움직임, 시각, 청각
-- `CONTROLS.WallDoors`: 문 그리기
-- `CONTROLS.DoorBlocks`: 열지 않으면 움직임, 시각 및 청각
-- `CONTROLS.WallClone`: 벽 복제
-- `ERROR.InvalidAdminKey`: 제공한 서버 관리자 비밀번호가 유효하지 않습니다. 구성된 비밀번호를 잊어버린 경우 사용자 데이터 위치에서 <strong>Config/adm…
-- `HUD.ToggleTargetState`: 목표 상태 활성화
-- `HUD.ToggleCombatState`: 전투 상태 전환
-- `HUD.ToggleVis`: 공개/비공개 전환
-- `HUD.ToggleLock`: 잠금/해제 전환
-- `HUD.ToFront`: 앞으로 가져오기
-- `HUD.ToBack`: 뒤로 보내기
-- `JOURNAL.EntryTitle`: 엔트리 제목
-- `JOURNALENTRYPAGE.Format`: 형식
-- `JOURNALENTRYPAGE.PageTitle`: 페이지 이름
-- `JOURNALENTRYPAGE.Source`: 경로
-- `JOURNALENTRYPAGE.Type`: 유형
-- `JOURNALENTRYPAGE.TypeImage`: 이미지
-- `JOURNALENTRYPAGE.TypePDF`: PDF
-- `JOURNALENTRYPAGE.TypeText`: 텍스트
-- `JOURNALENTRYPAGE.TypeVideo`: 비디오
-- `JOURNALENTRYPAGE.ImageSource`: 이미지 경로
-- `JOURNALENTRYPAGE.ImageCaption`: 이미지 캡션
-- `JOURNALENTRYPAGE.VideoAutoplay`: Autoplay Video
-- `JOURNALENTRYPAGE.VideoControls`: 비디오 조작 표시
-- `JOURNALENTRYPAGE.VideoLoop`: Loop Video
-- `JOURNALENTRYPAGE.VideoSource`: 비디오 경로
-- `JOURNALENTRYPAGE.VideoVolume`: Video Volume
-- `JOURNALENTRYPAGE.PDFSource`: PDF 경로
-- `JOURNALENTRYPAGE.ShowTitle`: 이미지 제목 표시
-- `JOURNALENTRYPAGE.HeadingLevel`: 제목 계층 레벨
-- `JOURNALENTRYPAGE.Category`: Page Category
-- `LIGHT.LegacyColoration`: 레거시 색상화
-- `PLAYLIST.Delete`: 재생목록 삭제
-- `PLAYLIST.Edit`: 재생목록 편집
-- `SCENE.Configure`: 구성
-- `SCENE.GridScale`: 그리드 스케일
-- `SCENE.Pixels`: 픽셀
-- `SCENE.Ambience.ResetEnvironment`: 기본 옵션으로 재설정
-- `SCENE.FIELDS.foreground.label`: 전경 이미지
-- `SCENE.FIELDS.foreground.hint`: 장면의 다른 오브젝트 위에 그려지는 선택적 전경 이미지입니다.
-- `SCENE.FIELDS.foregroundElevation.label`: 전경 고도
-- `SCENE.FIELDS.foregroundElevation.hint`: 전경 이미지와 오버헤드 타일의 높이를 구성하는 거리 단위의 고도입니다.
-- `SCENE.FIELDS.fog.exploration.label`: 전장의 안개 탐색
-- `SCENE.FIELDS.fog.exploration.hint`: 이 설정을 활성화하면 장면을 탐색할 때 사용자별로 전장의 안개 탐색이 추적되어 데이터베이스에 저장됩니다. 그렇지 않으면 전장의 안개 탐색이…
-- `SCENE.TABS.SHEET.lighting`: 조명
-- `SCENE.TABS.SHEET.ambience`: 분위기
-- `SCENE.TABS.AMBIENCE.basic`: 기본 옵션
-- `SETTINGS.CombatConfigN`: 전투 트래커
-- `SETUP.ManifestUpdate`: Updated version available at new installation URL
-- `SETUP.ManifestUpdateAvailable`: A newer version of "{package}" is available at a different installation URL. …
-- `SETUP.PriorManifestUrl`: 이전 매니페스트 URL(버전 {version})
-- `SETUP.UpdatedManifestUrl`: 업데이트된 창작물 URL(버전 {version})
-- `SETUP.SwapToTheUpdatedManifest`: 새 창작물 URL로 전환하시겠습니까? (권장)
-- `SETUP.UpdateWarningWillDisable`: 이 업데이트는 Foundry Virtual Tabletop 소프트웨어의 새로운 주요 버전입니다. 이 업데이트를 설치하면 아직 호환되지 않을…
-- `SETUP.AdminPasswordForgot`: 관리자 비밀번호를 잊어버린 경우 서버 관리자가 <a href='https://foundryvtt.com/article/reset-admin…
-- `SHEETS.CopyUuid`: 문서 UUID 복사
-- `PERMISSION.TemplateCreate`: 측정 템플릿 생성
-- `PERMISSION.TemplateCreateHint`: 이 역할의 플레이어가 범위 측정을 위한 템플릿을 생성할 수 있도록 허용합니다.
-- `REGION.TABS.identity`: 정체성
-- `REGION.ACTIONS.shapeCreateFromWalls`: 선택 중인 벽의 모양대로 모양 생성
-- `REGION.ACTIONS.shapeMakeHole`: 구멍 만들기
-- `REGION.ACTIONS.shapeFillHole`: 구멍 채우기
-- `REGION.ACTIONS.shapeMoveUp`: 모양 위로 이동하기
-- `REGION.ACTIONS.shapeMoveDown`: 모양 아래로 이동하기
-- `REGION.ACTIONS.shapeRemove`: 모양 삭제
-- `REGION.ACTIONS.behaviorCreate`: 행동 생성
-- `REGION.SHAPES.rectangle`: 직사각형
-- `REGION.SHAPES.circle`: 원
-- `REGION.SHAPES.ellipse`: 타원
-- `REGION.SHAPES.polygon`: 다각형
-- `REGION.Shape`: 모양
-- `REGION.NOTIFICATIONS.ControlWalls`: 벽을 조정해 구역의 경계선을 원하는 모양으로 만듭니다.
-- `REGION.NOTIFICATIONS.DrawingMultipleRegionsControlled`: 모양을 그리려면 구역을 1개만 선택하거나, 구역을 선택하지 않은 상태여야 합니다!
-- `REGION.NOTIFICATIONS.EmptyEnclosedArea`: 벽으로 둘러싸인 공간이 없습니다! 벽의 끝점끼리 서로 연결되어 닫힌 공간을 만들고 있는지 확인하세요.
-- `REGION.NOTIFICATIONS.NoControlledWalls`: 선택 중인 벽이 없습니다!
-- `BEHAVIOR.TYPES.teleportToken.FIELDS.destination.label`: 목적지
-- `BEHAVIOR.TYPES.teleportToken.FIELDS.destination.hint`: 구역에 들어온 토큰을 이 구역으로 순간이동시킵니다.
-- `BEHAVIOR.TYPES.teleportToken.ConfirmGM`: {scene} 장면의 {region} 영역으로 {token}을(를) 텔레포트하시겠습니까?
-- `TEMPLATE.ConeTypeSetting`: 부채꼴형 템플릿 모양
-- `TEMPLATE.ConeTypeSettingHint`: 부채꼴형 템플릿에 어떤 효과를 적용할지 선택합니다. 격자 기반 템플릿 모양 옵션이 활성화되어있으면 이 설정은 무효화됩니다.
-- `TEMPLATE.ConeTypeFlat`: 평평한 호
-- `TEMPLATE.ConeTypeRound`: 둥근 호
-- `TEMPLATE.SubmitCreate`: 측정 템플릿 생성
-- `TEMPLATE.SubmitUpdate`: 측정 템플릿 업데이트
-- `TEMPLATE.GridTemplatesSetting`: 격자 기반 템플릿 모양
-- `TEMPLATE.GridTemplatesSettingHint`: 유클리드형 모양 대신 격자 기반으로 템플릿을 적용할지 여부를 설정합니다.
-- `TEMPLATE.TYPES.circle`: 원형
-- `TEMPLATE.TYPES.cone`: 원뿔형
-- `TEMPLATE.TYPES.ray`: 광선형
-- `TEMPLATE.TYPES.rect`: 직사각형
-- `TEMPLATE.FIELDS.sort.label`: 정렬
-- `TEMPLATE.FIELDS.t.label`: 유형
-- `TEMPLATE.FIELDS.direction.label`: 방향
-- `TEMPLATE.FIELDS.angle.label`: 각도
-- `TEMPLATE.FIELDS.distance.label`: 거리
-- `TEMPLATE.FIELDS.borderColor.label`: 테두리 색상
-- `TEMPLATE.FIELDS.fillColor.label`: 채우기 색상
-- `TEMPLATE.FIELDS.texture.label`: 채우기 텍스처
-- `TILE.OcclusionModeRoof`: 천장 (시야 및 조명 차단)
-- `TILE.FIELDS.occlusion.mode.label`: 오클루전 모드
-- `TOKEN.Dimensions`: 크기
-- `TOKEN.DetectionAdd`: 탐지 모드 추가
-- `Activate`: 활성화
-- `all`: 모두
-- `Anchor`: 중심축
-- `Angle`: 각도
-- `Author`: 만든 이
-- `AuthorPl`: 만든 이
-- `AreYouSure`: <strong>정말로 실행하시겠습니까?</strong>
-- `and`:  그리고
-- `authorized`: 인증됨
-- `Between`: 사이
-- `Cancel`: 취소
-- `Character`: 캐릭터
-- `Configure`: 설정
-- `Confirm`: 확인
-- `Command`: 커맨드
-- `Collapse`: 접기
-- `Coordinates`: 좌표
-- `Close`: 닫기
-- `Deactivate`: 비활성화
-- `Degrees`: °
-- `Default`: 기본값
-- `Delete`: 삭제
-- `DeleteSelected`: 선택 삭제
-- `Description`: 설명
-- `Distance`: 거리 단위
-- `Display`: 표시
-- `Direction`: 방향
-- `Documentation`: 문서
-- `Duplicate`: 복제
-- `Error`: 오류
-- `Errors`: 오류
-- `Expand`: 펼치기
-- `GridUnits`: 격자 칸
-- `GridSpaces`: 격자 크기
-- `Install`: 설치
-- `Elevation`: 고도
-- `Sort`: 정렬
-- `Foundry Virtual Tabletop`: Foundry Virtual Tabletop
-- `File Path`: 파일 경로
-- `Height`: 높이
-- `Hidden`: 숨겨짐
-- `Hold`: 계속 누르기
-- `Information`: 정보
-- `Light`: 빛
-- `Name`: 이름
-- `Next`: 다음
-- `No`: 아니오
-- `Notes`: 노트
-- `Preload`: 미리 불러오기
-- `Previous`: 이전
-- `Token`: 토큰
-- `Minimum`: 최소
-- `Maximum`: 최대
-- `Image`: 이미지
-- `Invalid`: 유효하지 않음
-- `None`: 없음
-- `Path`: 경로
-- `Packs`: 팩
-- `Permissions`: 권한
-- `Position`: 위치
-- `Pixels`: 픽셀
-- `Preview`: 미리보기
-- `Ratio`: 비율
-- `Reset`: 초기화
-- `Resources`: 자원
-- `Result`: 결과
-- `Resize`: 크기조정
-- `Rotation`: 회전
-- `Roll Formula`: 굴림 수식
-- `Commit Change`: 변경 내용 확인
-- `Reset Changes`: 변경 내용 초기화
-- `Save`: 저장
-- `Save Changes`: 변경 내용 저장
-- `Scale`: 배율
-- `Scope`: 범위
-- `Seconds`: 초
-- `selected`: 선택됨
-- `SelectAll`: 모두 선택
-- `Sight`: 시야
-- `Sheet`: 시트
-- `System`: 시스템
-- `Software`: 소프트웨어
-- `Sound`: 소리
-- `spaces`: 칸
-- `Template`: 템플릿
-- `Type`: 타입
-- `Uninstall`: 제거
-- `units`: 단위
-- `Unknown`: 미지
-- `Update`: 업데이트
-- `URL`: URL
-- `Vision`: 시야
-- `Warning`: 경고
-- `Warnings`: 경고
-- `Width`: 너비
-- `XCoord`: X 좌표
-- `YCoord`: Y 좌표
-- `Yes`: 예
-- `APP.NavigateBackConfirm`: 정말로 Foundry Virtual Tabletop을 종료하시겠습니까?
-- `AMBIENT_LIGHT.FIELDS.x.label`: X
-- `AMBIENT_LIGHT.FIELDS.y.label`: Y
-- `AMBIENT_LIGHT.FIELDS.elevation.label`: 높이
-- `AMBIENT_SOUND.FIELDS.elevation.label`: 높이
-- `CHAT.RollBlind`: 결과 숨김 굴림 (GM만)
-- `CHAT.RollDefault`: 기본 굴림 모드
-- `CHAT.RollPublic`: 공개 굴림
-- `CHAT.RollPrivate`: 비공개 굴림 (나와 GM만)
-- `CHAT.RollSelf`: 혼잣말 굴림 (나만)
-- `COMBAT.Delete`: 인카운터 삭제
-- `COMBAT.Encounter`: 인카운터
-- `COMBAT.InitiativeScore`: 이니셔티브 점수
-- `COMBAT.PanToCombatant`: 전투원 쪽으로 화면 이동
-- `COMBAT.PingCombatant`: 전투원 핑
-- `COMBAT.WarnNonVisibleToken`: 이 전투원은 당신에게 보이지 않습니다.
-- `COMBAT.ToggleVis`: 숨기기/보이기 전환
-- `COMBAT.ToggleDead`: 쓰러짐으로 표시
-- `COMBAT.UnknownCombatant`: 미지의 전투원
-- `COMBAT.CombatantActor`: 연결된 액터
-- `COMBAT.CombatantCreate`: 전투원 생성
-- `COMBAT.CombatantDefeated`: 쓰러짐
-- `COMBAT.CombatantHidden`: 숨겨짐
-- `COMBAT.CombatantImage`: 섬네일 이미지
-- `COMBAT.CombatantInitiative`: 우선권 값
-- `COMBAT.CombatantStatus`: 전투원 상태
-- `COMBAT.CombatantUpdate`: 전투원 업데이트
-- `COMBAT.CombatantUpdateNamed`: 전투원 업데이트: {name}
-- `COMBAT.CombatantName`: 표시된 이름
-- `COMBAT.CombatantRemove`: 전투원 제거
-- `COMBAT.CombatantClear`: 우선권 초기화
-- `COMBAT.CombatantReroll`: 우선권 재굴림
-- `COMBAT.CombatantClearMovementHistory`: 이동 기록 지우기
-- `COMBAT.CombatantMovementHistoryCleared`: 토큰 "{name}"의 이동 기록을 지웠습니다.
-- `COMBAT.CombatantToken`: 연결된 토큰
-- `COMBAT.CombatantScene`: 전투원 장면
-- `COMBAT.CombatantNotInScene`: 현재 장면에 {name} 전투원이 없습니다.
-- `COMBAT.DURATION.ROUNDS.one`: 라운드
-- `COMBAT.DURATION.ROUNDS.two`: 라운드
-- `COMBAT.DURATION.ROUNDS.few`: 라운드
-- `COMBAT.DURATION.ROUNDS.many`: 라운드
-- `COMBAT.DURATION.ROUNDS.other`: 라운드
-- `COMBAT.DURATION.TURNS.one`: 차례
-- `COMBAT.DURATION.TURNS.two`: 차례
-- `COMBAT.DURATION.TURNS.few`: 차례
-- `COMBAT.DURATION.TURNS.many`: 차례
-- `COMBAT.DURATION.TURNS.other`: 차례
-- `COMBAT.DURATION.None`: 없음
-- `COMBAT.PingInvisibleToken`: 당신은 이 전투원의 토큰을 볼 수 없습니다.
-- `COMBAT.ResourceHint`: 각 전투원마다 추적할 속성을 선택합니다.
-- `COMBAT.SkipDefeatedHint`: 쓰러진 전투원을 자동으로 건너뛰시겠습니까?
-- `COMBAT.TargetedBy`: {list}에게 지정됨
-- `COMBAT.ToggleTargeting`: 지정 전환
-- `COMPENDIUM.ToggleLocked.Option`: 편집 잠금 전환
-- `CONTROLS.GroupMeasure`: 측정 제어
-- `CONTROLS.MeasureType`: 템플릿 유형
-- `CONTROLS.MeasureConfigHint`: 측정 템플릿의 배치 및 표시를 구성합니다.
-- `CONTROLS.MeasureCircle`: 원 템플릿
-- `CONTROLS.MeasureCone`: 콘 템플릿
-- `CONTROLS.MeasureRect`: 직사각형 템플릿
-- `CONTROLS.MeasureRay`: 레이 템플릿
-- `CONTROLS.MeasureClear`: 템플릿 지우기
-- `CONTROLS.TileForeground`: 전경 레이어
-- `CONTROLS.WallChain`: 체인 월 생성
-- `DOCUMENT.MeasuredTemplate`: 측정 템플릿
-- `DOCUMENT.MeasuredTemplates`: 측정 템플릿
-- `DRAWING.SubmitCreate`: 그림 생성
-- `DRAWING.SubmitUpdate`: 그림 업데이트
-- `DRAWING.SubmitReset`: 기본값 초기화
-- `DRAWING.Rotation`: 회전
-- `DRAWING.LineWidth`: 선 폭
-- `DRAWING.StrokeColor`: 외곽선 색상
-- `DRAWING.LineOpacity`: 선 불투명도
-- `DRAWING.SmoothingFactor`: 매끄러움 보정도
-- `DRAWING.SmoothingFactorHint`: 매끄러움 보정도는 자유형 그리기의 곡률을 조절합니다.
-- `DRAWING.FillTypes`: 채우기 유형
-- `DRAWING.FillTypeNone`: 없음
-- `DRAWING.FillTypeSolid`: 단색
-- `DRAWING.FillTypePattern`: 패턴
-- `DRAWING.FillColor`: 채우기 색상
-- `DRAWING.FillOpacity`: 채우기 불투명도
-- `DRAWING.FillTexture`: 채우기 텍스처
-- `DRAWING.TextLabel`: 텍스트 제목
-- `DRAWING.FontFamily`: 글꼴
-- `DRAWING.FontSize`: 글자 크기
-- `DRAWING.TextColor`: 글자 색상
-- `DRAWING.TextOpacity`: 글자 불투명도
-- `DRAWING.Role`: 그리기 역할
-- `DRAWING.RoleHint`: "오브젝트" 그리기는 캔버스 그룹으로 묶여서 빛이나 전장의 안개 탐색도에 의해 가려질 수 있습니다. "정보" 그리기는 인터페이스 그룹으로 …
-- `EFFECT.MODE_CUSTOM`: 커스텀
-- `EFFECT.MODE_MULTIPLY`: 곱하기
-- `EFFECT.MODE_ADD`: 추가
-- `EFFECT.MODE_DOWNGRADE`: 다운그레이드
-- `EFFECT.MODE_UPGRADE`: 업그레이드
-- `EFFECT.MODE_OVERRIDE`: 덮어쓰기
-- `EFFECT.TransferLegacy`: 액터에 이펙트를 옮기기
-- `EFFECT.TransferHintLegacy`: 활성화 시, 이 이펙트의 부모 아이템이 액터에 생성될 때 이 이펙트도 같이 복사됩니다. 부모 아이템이 삭제되면 이펙트도 같이 삭제됩니다.
-- `EFFECT.DurationTurns`: 효과 지속시간 (턴)
-- `EFFECT.StartTurns`: 효과 시작 턴
-- `EFFECT.ChangeKey`: 어트리뷰트 키
-- `EFFECT.ChangeMode`: 모드 변경
-- `EFFECT.ChangeValue`: 효과값
-- `EFFECT.ChangePriority`: 우선순위
-- `EFFECT.FIELDS.duration.seconds.label`: 효과 지속 시간 (초)
-- `EFFECT.FIELDS.duration.rounds.label`: 지속 라운드
-- `EFFECT.FIELDS.duration.turns.label`: 지속 턴
-- `EFFECT.FIELDS.duration.startTime.label`: 효과 시작 시각
-- `EFFECT.FIELDS.duration.startRound.label`: 시작 라운드
-- `EFFECT.FIELDS.duration.startTurn.label`: 시작 턴
-- `EFFECT.FIELDS.duration.combat.label`: 연결된 전투 인카운터
-- `EDITOR.Font`: 폰트
-- `EDITOR.TinyMCE`: TinyMCE
-
-</details>
-
-## 미번역 537개 → `python tools/l10n.py export`
+- HTML 속성까지 번역돼 있던 것 고침: `CONTROLS.DrawingPolyP`·`CONTROLS.ClickOrClickDrag`(`class="참조"` → `reference`), `NUE.FirstLaunchBody`(`nue- tab` → `nue-tab`).

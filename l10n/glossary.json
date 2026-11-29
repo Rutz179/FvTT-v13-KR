@@ -1,9 +1,11 @@
 {
   "_설명": "용어집. check 명령이 영어에 이 용어가 있는데 번역에 대응 단어가 없으면 경고합니다. 여러 표기를 허용하려면 배열로.",
-  "_keep_english": ["Foundry Virtual Tabletop"],
+  "_keep_english": [
+    "Foundry Virtual Tabletop"
+  ],
   "Token": "토큰",
   "Scene": "장면",
-  "Region": ["구역", "영역"],
+  "Region": "구역",
   "Compendium": "컴펜디엄",
   "Journal": "저널",
   "Tile": "타일",
@@ -14,5 +16,17 @@
   "World": "월드",
   "Module": "모듈",
   "Canvas": "캔버스",
-  "Folder": "폴더"
+  "Folder": "폴더",
+  "Actor": "액터",
+  "Elevation": "고도",
+  "Grid": "격자",
+  "Hotbar": "단축바",
+  "Playlist": "재생 목록",
+  "Ambient Sound": "환경음",
+  "Active Effect": "활성 효과",
+  "Drawing": [
+    "그림",
+    "그리기"
+  ],
+  "Rollable Table": "굴림표"
 }

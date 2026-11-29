@@ -70,6 +70,10 @@
       "hint": "An optional name to help identify the light source.",
       "label": "Name"
     },
+    "hidden": {
+      "label": "Hidden",
+      "hint": "Temporarily disable this light source."
+    },
     "rotation": {
       "label": "Rotation Angle"
     },
@@ -195,7 +199,10 @@
     "ToggleControls": "Toggle Controls",
     "Close": "Close Window"
   },
-  "IMAGE_POPOUT.AltText": "A featured image: the subject is not known."
+  "IMAGE_POPOUT.AltText": "A featured image: the subject is not known.",
+  "DIALOG": {
+    "InputQueryWarning": "Anything you enter here will be shared with User \"<strong>{user}</strong>\". Please be mindful of sharing sensitive information."
+  }
 },
 
 "AUDIO": {
@@ -596,6 +603,7 @@
   "CannotViewWarning": "You do not have sufficient permission to view this Compendium pack.",
   "ModifyLocked": "You cannot modify content in this Compendium pack because it is locked.",
   "ModifyPermissionDenied": "You do not have permission to modify this Compendium pack.",
+  "CreatePermissionDenied": "You do not have permission to create a Compendium pack.",
   "OwnershipInheritBelow": "Inherit from below",
   "OwnershipReset": "Reset to Default",
   "ART": {
@@ -638,7 +646,7 @@
   "DrawingRect": "Draw Rectangle",
   "DrawingEllipse": "Draw Ellipse",
   "DrawingPoly": "Draw Polygon",
-  "DrawingPolyP": "<span class=\"reference\">Click + Drag</span> to start then <span class=\"reference\">Click</span> to add points. <span class=\"reference\">Double Click</span> to finish.",
+  "DrawingPolyP": "<span class=\"reference\">Click + Drag</span> to start then <span class=\"reference\">Click</span> to add points. <span class=\"reference\">Right-Click</span> to remove the last point. <span class=\"reference\">Double Click</span> to finish.",
   "DrawingFree": "Draw Freehand",
   "DrawingText": "Draw Text",
   "DrawingClear": "Clear Drawings",
@@ -707,6 +715,8 @@
   "RegionCone": "Draw Cone",
   "RegionLine": "Draw Line",
   "RegionPolygon": "Draw Polygon",
+  "RegionGrid": "Draw Grid Spaces",
+  "RegionGridP": "<span class=\"reference\">Click</span> to add grid spaces. <span class=\"reference\">Right-Click</span> to remove the last grid space. <span class=\"reference\">Double Click</span> to finish.",
   "RegionHole": "Create Holes",
   "RegionHoleP": "When active, any Shape you draw on a Region using any of the Shape tools will create a Hole where the Region's behaviors will not apply.",
   "RegionSnap": "When active, any Shape you draw on a Region using any of the Shape tools will be snapped to the grid.",
@@ -759,7 +769,7 @@
   "Ctrl": "Control",
   "CtrlAbbr": "CTRL",
   "CtrlClickDrag": "{mod} + Click + Drag",
-  "Alt": "Alt",
+  "Alt": "ALT",
   "AltClick": "{alt} + Click",
   "AltClickDrag": "{alt} + Click + Drag",
   "CtrlClick": "{mod} + Click",
@@ -969,6 +979,10 @@
     "width.label": "Width",
     "height.label": "Height",
     "hidden.label": "Hidden",
+    "locked": {
+      "label": "Locked",
+      "hint": "Prevent canvas manipulation and edits via the palette."
+    },
     "elevation.label": "Elevation",
     "rotation.label": "Rotation",
     "sort": {
@@ -1011,6 +1025,10 @@
     "bezierFactor": {
       "label": "Smoothing Factor",
       "hint": "For freehand drawing, the smoothing factor controls the amount of spline smoothing."
+    },
+    "hidden": {
+      "label": "Hidden",
+      "hint": "Hide this Drawing from every player except its author."
     },
     "fillAlpha.label": "Fill Opacity",
     "fillColor.label": "Fill Color",
@@ -1228,6 +1246,7 @@
   "NoWebGL2": "Your browser does not currently support WebGL Version 2 rendering which is essential for Foundry Virtual Tabletop to work properly. Errors or abnormal graphical behavior may occur.",
   "BackgroundTextureSize": "You are using a Scene background texture with dimensions {width}px by {height}px. One or both of these dimensions exceeds the maximum texture size of {max}px supported by your device.",
   "InvalidAdminCredentials": "The provided server administrator username or password is invalid. If you have forgotten your configured credentials, you will need to manually delete the <strong>Config/admin.txt</strong> file from your user data location.",
+  "TooManyAdminAttempts": "Too many failed server administrator login attempts. Please try again in a few minutes.",
   "LoadPackages": "The request to browse existing packages failed to connect with the Foundry server. Make sure your application allows outbound connections.",
   "NoTargetUsersForWhisper": "No target users exist for this whisper. Check your spelling or try \"/w [User Name]\" instead.",
   "CantWhisper": "You do not have permission to send whispered chat messages to other users.",
@@ -1401,7 +1420,7 @@
   "TraverseBack": "Traverse Back",
   "NoResults": "No matching results found in this location.",
   "Upload": "Upload",
-  "CannotUpload": "Uploads to this folder are prohibited because content here may be overwritten during updates. Upload to your \"assets\" folder or another allowed location instead.",
+  "CannotUpload": "Uploads to this folder are prohibited. Upload to your \"assets\" folder or another allowed location instead.",
   "Search": "Search",
   "ErrorTooLarge": "The file you have attempted to upload is too large for your proxy server to handle.",
   "ErrorSomethingWrong": "Something went wrong with your file upload request.",
@@ -1452,19 +1471,23 @@
 "GAME.ReturnSetup": "Return to Setup",
 "GAME.ReturnSetupActiveUser": "There is one other User currently active in this World and will be disconnected. Do you wish to proceed?",
 "GAME.ReturnSetupActiveUsers": "There are {number} other Users currently active in this World and will be disconnected. Do you wish to proceed?",
+"GAME.WorldShuttingDown": "The game world is shutting down and you will be returned to the server homepage.",
 
 "INFO.SceneViewCanvasDisabled": "The Scene \"{name}\" is now viewed but is not displayed because the game Canvas is disabled.",
 
-"INVITATIONS.Copied": "Game invitation link copied to clipboard",
-"INVITATIONS.Instructions": "Share the below invitation links with users who you wish to have join your game. The local invitation link is for users on your local network while the internet link connects via internet on the configured port.",
-"INVITATIONS.Internet": "Internet",
-"INVITATIONS.InternetV6": "Internet (IPv6)",
-"INVITATIONS.Local": "Local Network",
-"INVITATIONS.Title": "Game Invitation Links",
-"INVITATIONS.OpenConnection": "Your connection appears to be open",
-"INVITATIONS.ClosedConnection": "Your connection appears to be closed",
-"INVITATIONS.UnknownConnection": "We couldn't detect your connection status",
-"INVITATIONS.DiscoveryFailed": "Our IP detection service failed to identify your correct IP address, you are using IPv6, or you are not currently connected to the Internet.",
+"INVITATIONS": {
+  "Copied": "Game invitation link copied to clipboard",
+  "Instructions": "Share the below invitation links with users who you wish to have join your game. The local invitation link is for users on your local network while the internet link connects via internet on the configured port.",
+  "Internet": "Internet (IPv4)",
+  "InternetV6": "Internet (IPv6)",
+  "Local": "Local Network",
+  "Recheck": "Re-check Connectivity",
+  "Title": "Game Invitation Links",
+  "OpenConnection": "Your connection appears to be open",
+  "ClosedConnection": "Your connection appears to be closed",
+  "UnknownConnection": "We couldn't detect your connection status",
+  "DiscoveryFailed": "Our IP detection service failed to identify your correct IP address, you are using IPv6, or you are not currently connected to the Internet."
+},
 
 "ITEM.ViewArt": "View Item Artwork",
 
@@ -1807,7 +1830,17 @@
   "UnlockBar": "Unlock Hotbar",
   "EmptySlot": "Empty Slot {slot}",
   "CannotOverwrite": "Cannot overwrite this Macro as the hotbar is locked.",
+  "AuthoredBy": "by",
+  "APPROVAL": {
+    "Approve": "Approve Macro",
+    "Required": "Macro \"{name}\" must be approved by a Gamemaster before you can execute it.",
+    "Risk": "A malicious script could modify or delete any data the running user can access. Only approve code you have reviewed and understand.",
+    "Unapproved": "This script Macro must be approved by a Gamemaster before it can be executed by other users.",
+    "UnknownAuthor": "an unknown User",
+    "Warning": "Approving Macro \"<strong>{name}</strong>\", authored by {author}, allows any user with permission to run its code in their own client, including Gamemasters, without further confirmation."
+  },
   "FIELDS": {
+    "approver.label": "Approver",
     "command.label": "Command"
   }
 },
@@ -2001,7 +2034,7 @@
 "SCENE.Activate": "Activate",
 "SCENE.Audio": "Audio",
 "SCENE.BackgroundScale": "Scene Scale",
-"SCENE.BackgroundScaleHint": "Use SHIFT+Mousewheel or SHIFT+Up Arrow and SHIFT+Down Arrow to adjust the scene scale.",
+"SCENE.BackgroundScaleHint": "Use SHIFT + Scroll or SHIFT + Up Arrow and SHIFT + Down Arrow to adjust the scene scale.",
 "SCENE.CaptureInitialViewPosition": "Captured canvas position as initial view in the Scene configuration form.",
 "SCENE.CurrentLevel": "Current Level",
 "SCENE.Darkness": "Darkness",
@@ -2039,7 +2072,7 @@
 "SCENE.GridMeasurement": "Measurement",
 "SCENE.GridMechanics": "Mechanics",
 "SCENE.GridSizeError": "This resize would reduce the grid size under the minimum of 50px. If you would like to reduce to this size, please swap to gridless first and resetup a new grid after resize.",
-"SCENE.GridResizeHint" : "Use ALT+Mousewheel or ALT+Up Arrow and ALT+Down Arrow to adjust the grid size.",
+"SCENE.GridResizeHint" : "Use ALT + Scroll or ALT + Up Arrow and ALT + Down Arrow to adjust the grid size.",
 "SCENE.GridPosition": "Scene Offset",
 "SCENE.GridPositionHint": "Use the Arrow Keys to adjust the scene offset.",
 "SCENE.GridReset": "Reset Changes",
@@ -2333,13 +2366,30 @@
   },
   "SSL": {
     "Content": {
-      "Warning": "A self-signed certificate is a convenient way to add SSL encryption to your Foundry Virtual Tabletop instance and will allow you to benefit from modern browser APIs, however browsers do not implicitly trust self-signed certificates and will display a prominent warning message when you or other players attempt to connect to your instance.",
-      "Ignore": "This warning is safe to ignore, and the connection will still be encrypted.",
-      "DoNotShare": "Take care that you do not share your generated <code>fvtt-key.pem</code> file with anyone.",
-      "Continue": "Would you like to proceed?"
+      "Attempt": "Foundry Virtual Tabletop will first attempt to obtain a certificate from the Let's Encrypt 3rd party service. Browsers trust these certificates automatically so they are the preferred method for enabling SSL on your server. Obtaining these certificates requires that your instance is publicly reachable on port 80 which may not be possible in some circumstances.",
+      "Fallback": "If a trusted certificate cannot be obtained, a self-signed certificate will be issued instead. This still encrypts the connection and still enables modern browser APIs, but browsers do not implicitly trust these certificates and will display a prominent warning for you and your players. This warning is safe to ignore.",
+      "DoNotShare": "Take care that you do not share the generated private key file (ends with <code>-key.pem</code>) in your Config folder with anyone.",
+      "Terms": "Requesting a certificate from Let's Encrypt requires that you agree to their <a href=\"https://letsencrypt.org/repository/\">Subscriber Agreement</a>. Would you like to proceed?"
     },
-    "Title": "Generate Self-Signed Certificate",
-    "Tooltip": "Automatically (re-)generate SSL certificates & keys."
+    "ERRORS": {
+      "CertificateGenerationFailed": "Certificate generation failed, consult your server logs for more details.",
+      "CouldNotBind": "Unable to answer the certificate authority's challenge because the request to bind to port 80 was rejected.",
+      "NoCandidates": "Unable to discover any candidate addresses for certificate generation.",
+      "NoChallenge": "Let's Encrypt did not offer an http-01 challenge for the provided address.",
+      "PortUnreachable": "Port 80 is not reachable publicly.",
+      "ProxySSL": "This instance does not require an SSL certificate as it is already behind a reverse proxy that handles SSL."
+    },
+    "RenewalFailed": "Failed to renew the managed SSL certificate: {error}",
+    "RenewalFailedInGame": "Failed to renew the managed SSL certificate. This will likely not cause any immediate issue, but you will need to Return to Setup at your convenience and attempt to generate a new certificate, or contact whoever manages your Foundry Virtual Tabletop instance.",
+    "SelfSigned": "A certificate from Let's Encrypt could not be obtained, so a self-signed certificate was issued instead: {error}",
+    "Title": "Automatically Generate Certificate",
+    "Tooltip": "Automatically (re-)generate SSL certificates & keys.",
+    "Trusted": "A trusted certificate was obtained and will be renewed automatically. Restart the server to apply it.",
+    "Unlock": {
+      "Title": "Stop Automatic Renewal",
+      "Tooltip": "Stop managing this certificate automatically.",
+      "Warning": "Foundry Virtual Tabletop currently manages this certificate and automatically renews it before it expires. If you continue, the certificate will be deleted and automatic renewal will stop, allowing you to manually manage your SSL certificates. Would you like to proceed?"
+    }
   },
   "SSLCert": "SSL Certificate",
   "Telemetry": {
@@ -2415,7 +2465,7 @@
     },
     "sslCert": {
       "label": "Certificate",
-      "hint": "You may run the server using secure socket layer (SSL) encryption by providing paths to certificate and key files. Paths are absolute or relative to the Config subfolder in user data."
+      "hint": "Secure socket layer (SSL) must be configured in order to use certain modern browser features such as WebRTC (for audio & video features), or WebBluetooth (for bluetooth dice features). You may generate your own certificate and key file to enable SSL, or you can have one created for you automatically. Paths are absolute or relative to the Config subfolder in user data. See the <a href=\"https://foundryvtt.com/article/ssl/\" target=\"_blank\">SSL Certificates</a> article for more details."
     },
     "sslKey.label": "Key",
     "awsConfig": {
@@ -2606,7 +2656,7 @@
   "Modules": "Add-on Modules",
   "Systems": "Game Systems",
   "GettingStarted": "Getting Started",
-  "NoSystemsMessage": "In order to create your first World, you must first install a <a class=\"system-install\" data-query=\"\" title=\"Game System\">Game System</a>. Please take some time to browse available systems and choose one to install. If you do not know which system you want, or your preferred system is unavailable, we recommend that you install the <a class=\"system-install\" data-query=\"Simple Worldbuilding\" title=\"Simple Worldbuilding\">Simple Worldbuilding</a> system. ",
+  "NoSystemsMessage": "In order to create your first World, you must first install a <a class=\"system-install\" data-query=\"\" title=\"Game System\">Game System</a>. Please take some time to browse available systems and choose one to install.",
   "NoWorldsMessage": "Now that you have a Game System providing you rules on how to play, you'll want to create a World. Game worlds are spaces that contain all of the characters, sheets, journals and maps used to play a game, whether it's a one-shot or a full campaign.",
   "NueWorldDescription": "<p>For more info on setting up Worlds, check out the <a href='https://foundryvtt.com/article/game-worlds/' target='_blank'>World</a> documentation.</p>",
   "SeeTutorial": "For a more in-depth guide to getting started with Foundry Virtual Tabletop, you can reference the <a href=\"https://foundryvtt.com/article/tutorial/\" target=\"_blank\" title=\"Gamemaster Tutorial\">Gamemaster Tutorial</a> series in our <a href=\"https://foundryvtt.com/kb/\" target=\"_blank\" title=\"Knowledge Base\">Knowledge Base</a>.",
@@ -2912,6 +2962,7 @@
     "RestoreBackupTitle": "Restoring backup for {title}",
     "RestoreBackupFailure": "Failed to restore backup for {title}. See the console (F12) for details.",
     "RestoreBackupComplete": "Successfully restored {title} with backup taken on {date}",
+    "RestoreBackupConfirmCodeInvalid": "You must enter the exact code to confirm the backup restoration request.",
     "RestoringSnapshot": "Restoring Snapshot",
     "RestoreSnapshotFailure": "Failed to restore snapshot. See the console (F12) for details.",
     "RestoreSnapshotComplete": "Successfully restored snapshot taken on {date}.",
@@ -2919,6 +2970,7 @@
     "RestoreSnapshotWarning": "Restoring a snapshot resets the state of your Foundry VTT installation back to the state at which the snapshot was taken. All versions and world states will be rolled back. This process cannot be undone.",
     "RestoreSnapshotUnchangedPackages": "<strong>1</strong> package was added after the snapshot was taken and will remain unchanged after the snapshot is restored.",
     "RestoreSnapshotUnchangedPackagesPl": "<strong>{count}</strong> packages were added after the snapshot was taken and will remain unchanged after the snapshot is restored.",
+    "RestoreSnapshotConfirmCodeInvalid": "You must enter the exact code to confirm the snapshot restoration request.",
     "SelectAll": "Select All",
     "Snapshot": "Snapshot",
     "TakeBackup": "Take Backup",
@@ -3193,6 +3245,7 @@
   "ErrorMustSelectUser": "You must select a User in order to log in.",
   "ErrorUserDoesNotExist": "The requested User, \"{user}\", does not exist.",
   "ErrorInvalidPassword": "Invalid password provided for {user}!",
+  "ErrorTooManyAttempts": "Too many failed login attempts for {user}. Please try again in a few minutes.",
   "ErrorBanned": "{user} does not have permission to access this World!",
   "LoginSuccess": "Login as {user} successful, joining game!",
   "WorldPendingSetup": "This World is not ready yet. Please wait for the Gamemaster to log in and complete setup before attempting to join."
@@ -3308,7 +3361,7 @@
 "PERMISSION.JournalCreate": "Create Journal Entries",
 "PERMISSION.JournalCreateHint": "Allow users with this role to create new Journal Entries in the Journal sidebar.",
 "PERMISSION.MacroScript": "Modify Script Macros and Execute Script Region Behaviors",
-"PERMISSION.MacroScriptHint": "Allow users with this role to use JavaScript macros that access the Foundry API and to execute Script Behaviors in Scene Regions.",
+"PERMISSION.MacroScriptHint": "Allow users with this role to create, update, and delete JavaScript Macros that access the Foundry VTT API, and Execute Script Region Behaviors.",
 "PERMISSION.ManualRolls": "Make Manual Rolls",
 "PERMISSION.ManualRollsHint": "Allow users with this role the option to manually input rolls.",
 "PERMISSION.MessageWhisper": "Whisper Private Messages",
@@ -3405,6 +3458,14 @@
     "visibility": {
       "label": "Visibility",
       "hint": "Configure the visibility of the Region."
+    },
+    "hidden": {
+      "label": "Hidden",
+      "hint": "Hide the Region from players and deactivate its behaviors."
+    },
+    "locked": {
+      "label": "Locked",
+      "hint": "Prevent canvas interactions and palette edits, and hide the Region when visibility is set to show only unlocked Regions."
     },
     "highlightMode": {
       "label": "Highlight Mode",
@@ -3821,7 +3882,7 @@
 },
 
 "SIDEBAR.COMPENDIUM.LABELS": {
-  "Ownership": "Non-default ownership",
+  "Ownership": "Hidden to players",
   "Locked": "Locked"
 },
 
@@ -3841,6 +3902,8 @@
     "Visible": "Visible"
   },
   "Categories": {
+    "Player": "Player-Owned",
+    "Gamemaster": "Gamemaster-Owned",
     "NoAuthor": "No Author",
     "NoLevel": "No Level"
   },
@@ -3848,12 +3911,17 @@
     "empty": "Empty",
     "visible": "Visible to some players",
     "hidden": "Hidden from players",
+    "attachedToToken": "Attached to Token",
+    "attachedToHiddenToken": "Attached to Hidden Token",
     "locked": "Locked"
   },
   "Filter": {
     "ACTIONS": {
       "Clear": "Clear"
     },
+    "Any": "Any",
+    "Yes": "Yes",
+    "No": "No",
     "Bottom": "Bottom",
     "Title": "Advanced Filter",
     "Level": "Filter by Level",
@@ -4001,7 +4069,8 @@
     "img.label": "Result Icon",
     "documentUuid.label": "Referenced Document",
     "weight.label": "Weight",
-    "range.label": "Range"
+    "range.label": "Range",
+    "description.label": "Description"
   }
 },
 
@@ -4031,6 +4100,10 @@
   "video": "Video"
 },
 "TILE.FIELDS": {
+  "hidden": {
+    "label": "Hidden",
+    "hint": "Hide this Tile from players."
+  },
   "sort.label": "Sort",
   "texture": {
     "src.label": "Tile Image or Video",
@@ -4173,6 +4246,14 @@
 },
 "TOKEN.FIELDS": {
   "name.label": "Token Name",
+  "hidden": {
+    "label": "Hidden",
+    "hint": "Hide this Token from players."
+  },
+  "locked": {
+    "label": "Locked",
+    "hint": "Prevent this Token from being moved on the canvas."
+  },
   "sort.label": "Sort",
   "width.label": "X-Size",
   "height.label": "Y-Size",
@@ -4597,22 +4678,35 @@
     "character": {
       "label": "Player Character",
       "hint": "Select an Actor from the set which you have at least OBSERVER permission over which represents the main character for this User."
+    },
+    "password": {
+      "label": "Player Password",
+      "hint": "Changing this User's password will log out current sessions associated with it."
     }
   },
   "SHEET": {
     "HEADERS": {
       "INFO": "Player Information",
-      "CHAR": "Player Character"
+      "CHAR": "Player Character",
+      "PASS": "Password Change"
     },
-    "BUTTONS": {
-      "SAVE": "Save Player Configuration",
-      "RELEASE": "Release Character"
-    }
+    "PASSWORD": {
+      "Current": "Password (Current)",
+      "New": "Password (New)",
+      "Wipe": {
+        "label": "Wipe",
+        "hint": "Wipe the current password instead of setting a new one."
+      }
+    },
+    "Submit": "Save Player Configuration"
   },
   "MESSAGES": {
     "KICKED": "User {user} has been <strong>kicked</strong> from the World.",
     "BANNED": "User {user} has been <strong>banned</strong> from the World.",
     "UNBANNED": "User {user} has been <strong>unbanned</strong> from the World."
+  },
+  "ACTIONS": {
+    "releaseCharacter": "Release Character"
   },
   "RoleNone": "None",
   "RolePlayer": "Player",

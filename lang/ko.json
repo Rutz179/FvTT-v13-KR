@@ -22,14 +22,14 @@
     "ExportPrimaryDocumentsOnly": "월드 내에 존재하는 기본 문서만 추가할 수 있습니다.",
     "CreateSuccess": "어드벤처 \"{name}\"이 성공적으로 생성되었습니다!",
     "UpdateSuccess": "어드벤처 \"{name}\"이 성공적으로 업데이트되었습니다!",
-    "DocumentUpdate": "이 문서는 어드벤처이 빌드될 때 업데이트됩니다.",
-    "DocumentAdd": "이 문서는 어드벤처이 빌드될 때 추가됩니다.",
-    "DocumentMissing": "이 문서는 월드에서 누락되었으며 어드벤처이 빌드될 때 업데이트되지 않습니다.",
-    "DocumentRemove": "이 문서는 어드벤처이 빌드될 때 제거됩니다.",
+    "DocumentUpdate": "이 문서는 어드벤처가 빌드될 때 업데이트됩니다.",
+    "DocumentAdd": "이 문서는 어드벤처가 빌드될 때 추가됩니다.",
+    "DocumentMissing": "이 문서는 월드에서 누락되었으며 어드벤처가 빌드될 때 업데이트되지 않습니다.",
+    "DocumentRemove": "이 문서는 어드벤처가 빌드될 때 제거됩니다.",
     "FIELDS": {
       "name": {
         "label": "어드벤처 이름",
-        "hint": "이 어드벤처에 포함된 패키지 내에서 고유한 이름을 선택하세요."
+        "hint": "이 어드벤처를 담은 패키지 안에서 겹치지 않는 이름을 정하세요."
       },
       "img": {
         "label": "배너 이미지",
@@ -64,16 +64,20 @@
         "hint": "광원을 식별하는 데 도움이 되는 선택적 이름.",
         "label": "이름"
       },
+      "hidden": {
+        "label": "숨김",
+        "hint": "이 광원을 잠시 끕니다."
+      },
       "rotation": {
         "label": "회전 각도"
       },
       "vision": {
         "label": "시야 생성",
-        "hint": "이 광원은 시야로 취급되며, 광원 범위 내라면 사용 중인 토큰의 시야 범위 외의 구역도 추가로 보이게 합니다."
+        "hint": "이 옵션을 켠 광원은 토큰의 추가 시야 지점이 됩니다. 켜면 광원이 비추는 곳은 벽 뒤나 토큰의 시야 밖이라도 토큰이 항상 볼 수 있습니다."
       },
       "walls": {
         "label": "벽에 막힘",
-        "hint": "근처 벽에 의해 광원 범위가 가로막히는지 여부를 설정합니다."
+        "hint": "이 광원의 효과 범위가 근처의 벽과 표면에 의해 제한되는지 설정합니다."
       }
     },
     "LABELS": {
@@ -120,7 +124,7 @@
       },
       "easing": {
         "label": "볼륨 완화",
-        "hint": "환경음 범위의 중심점으로 다가갈 수록 소리가 얼마나 커지게 할지 설정합니다."
+        "hint": "토큰이 음원의 중심에 가까워질수록 소리가 커지는 정도를 조정합니다."
       },
       "hidden": {
         "label": "숨김",
@@ -128,7 +132,7 @@
       },
       "walls": {
         "label": "벽에 막힘",
-        "hint": "환경음이 근처 벽에 막히게 할지 여부를 설정합니다."
+        "hint": "이 음원의 효과 범위가 근처의 벽과 표면에 의해 제한되는지 설정합니다."
       },
       "darkness": {
         "label": "어둠에 의한 활성화 범위값",
@@ -157,14 +161,14 @@
           "intensity": {
             "label": "먹먹한 소리 적용값"
           },
-          "hint": "소리가 벽에 의해 가로막혔을 때, 기본 효과 대신 먹먹한 소리 효과를 적용합니다. 벽에 막혔을 때만 먹먹한 소리 효과가 적용됩니다."
+          "hint": "벽이나 표면에 가로막혀 소리가 먹먹해질 때, 기본 효과 대신 적용할 음향 효과입니다. 벽과 표면에 의해 제한되지 않는 소리만 먹먹해질 수 있습니다."
         }
       }
     },
     "SECTIONS": {
       "SOURCE": "음원",
       "PLACEMENT": "위치",
-      "PLACEMENT_HINT": "환경음 중심점 위치, 높이, 범위를 설정합니다. 높이는 아직 사용할 수 없는 기능이지만, 높이값 참고용으로 설정할 수 있습니다.",
+      "PLACEMENT_HINT": "음원의 중심 위치, 고도, 반경을 설정합니다. 고도는 아직 쓰이지 않으며 참고용으로만 있습니다.",
       "VOLUME": "볼륨",
       "ACTIVATION": "활성화",
       "EFFECTS": "특수 효과"
@@ -183,21 +187,24 @@
       "DeleteDocument": "문서 삭제"
     },
     "TOOLS": {
-      "ControlsMenu": "어플리케이션 조작",
+      "ControlsMenu": "애플리케이션 조작",
       "ToggleControls": "조작 전환",
       "Close": "창 닫기"
     },
-    "IMAGE_POPOUT.AltText": "추천 이미지입니다. 피사체는 알려져 있지 않습니다."
+    "IMAGE_POPOUT.AltText": "추천 이미지입니다. 피사체는 알려져 있지 않습니다.",
+    "DIALOG": {
+      "InputQueryWarning": "여기에 입력한 내용은 사용자 \"<strong>{user}</strong>\"에게 공유됩니다. 민감한 정보를 공유하지 않도록 주의하세요."
+    }
   },
   "AUDIO": {
     "CHANNELS": {
       "MUSIC": {
         "label": "음악",
-        "tooltip": "음악(플레이리스트, 소리)의 로컬 볼륨을 조정합니다."
+        "tooltip": "음악으로 분류된 재생 목록과 소리의 로컬 볼륨을 조정합니다."
       },
       "ENVIRONMENT": {
-        "label": "환경음",
-        "tooltip": "환경음(플레이리스트, 환경음)의 로컬 볼륨을 조정합니다."
+        "label": "환경",
+        "tooltip": "환경으로 분류된 재생 목록과 환경음의 로컬 볼륨을 조정합니다."
       },
       "INTERFACE": {
         "label": "인터페이스",
@@ -208,43 +215,43 @@
   "CALENDAR": {
     "GREGORIAN": {
       "January": "1월",
-      "JanuaryAbbr": "Jan",
+      "JanuaryAbbr": "1월",
       "February": "2월",
-      "FebruaryAbbr": "Feb",
+      "FebruaryAbbr": "2월",
       "March": "3월",
-      "MarchAbbr": "Mar",
+      "MarchAbbr": "3월",
       "April": "4월",
-      "AprilAbbr": "April",
+      "AprilAbbr": "4월",
       "May": "5월",
-      "MayAbbr": "May",
+      "MayAbbr": "5월",
       "June": "6월",
-      "JuneAbbr": "Jun",
+      "JuneAbbr": "6월",
       "July": "7월",
-      "JulyAbbr": "Jul",
+      "JulyAbbr": "7월",
       "August": "8월",
-      "AugustAbbr": "Aug",
+      "AugustAbbr": "8월",
       "September": "9월",
-      "SeptemberAbbr": "Sep",
+      "SeptemberAbbr": "9월",
       "October": "10월",
-      "OctoberAbbr": "Oct",
+      "OctoberAbbr": "10월",
       "November": "11월",
-      "NovemberAbbr": "Nov",
+      "NovemberAbbr": "11월",
       "December": "12월",
-      "DecemberAbbr": "Dec",
+      "DecemberAbbr": "12월",
       "Monday": "월요일",
-      "MondayAbbr": "Mon",
+      "MondayAbbr": "월",
       "Tuesday": "화요일",
-      "TuesdayAbbr": "Tues",
+      "TuesdayAbbr": "화",
       "Wednesday": "수요일",
-      "WednesdayAbbr": "Wed",
+      "WednesdayAbbr": "수",
       "Thursday": "목요일",
-      "ThursdayAbbr": "Thu",
+      "ThursdayAbbr": "목",
       "Friday": "금요일",
-      "FridayAbbr": "Fri",
+      "FridayAbbr": "금",
       "Saturday": "토요일",
-      "SaturdayAbbr": "Sat",
+      "SaturdayAbbr": "토",
       "Sunday": "일요일",
-      "SundayAbbr": "Sun",
+      "SundayAbbr": "일",
       "Spring": "봄",
       "Summer": "여름",
       "Fall": "가을",
@@ -286,7 +293,7 @@
     "ResetConfirm": "{name}을 초기화하시겠습니까? 딜된 모든 카드가 리콜됩니다.",
     "ReturnConfirm": "확실하신가요? {name}의 모든 카드가 원래 덱으로 반환됩니다.",
     "NotifyShuffle": "셔플: {link}",
-    "NotifyPass": "{number} 카드를 {number}에게 전달했습니다: {link}",
+    "NotifyPass": "카드 {number}장을 전달했습니다: {link}",
     "NotifyPlay": "{number} 카드를 재생했습니다: {link}",
     "NotifyDiscard": "{number} 카드를 다음 주소로 폐기했습니다: {link}",
     "NotifyDraw": "다음에서 {number} 카드를 뽑았습니다: {link}",
@@ -365,7 +372,7 @@
     "FlushWarning": "대화 기록에 있는 모든 메시지가 삭제됩니다.",
     "InvalidCommand": "{command} 은/는 유효한 대화 메시지 명령이 아닙니다.",
     "Title": "대화 기록",
-    "To": "To",
+    "To": "받는 사람",
     "PopoutMessage": "메시지 팝업",
     "RevealMessage": "모두에게 공개",
     "ConcealMessage": "메시지 숨기기",
@@ -374,7 +381,7 @@
     "SendMessage": "메시지 보내기",
     "JumpToBottom": "최하단으로",
     "PrivateRollContent": "{user} 님이 비공개 굴림을 했습니다",
-    "UnknownUser": "알 수 없는 유저",
+    "UnknownUser": "알 수 없는 사용자",
     "MODES": {
       "blind": "GM만 확인",
       "gm": "GM과 자신만 확인",
@@ -575,6 +582,7 @@
     "CannotViewWarning": "이 컴펜디엄 팩을 열람할 권한이 없습니다.",
     "ModifyLocked": "이 컴펜디엄 팩은 잠겨 있으므로 내용을 수정할 수 없습니다.",
     "ModifyPermissionDenied": "이 컴펜디엄 팩을 수정할 권한이 없습니다.",
+    "CreatePermissionDenied": "컴펜디엄 팩을 만들 권한이 없습니다.",
     "OwnershipInheritBelow": "상위 권한과 동일",
     "OwnershipReset": "기본값으로 초기화",
     "ART": {
@@ -600,7 +608,7 @@
     "NavLabel": "캔버스 컨트롤 팔레트",
     "Instructions": "이 양식은 Foundry Virtual Tabletop 환경에서 다양한 기능을 제어할 때 사용되는 일반적인 키보드 및 마우스 조작을 설명합니다. 일부 컨트롤은 게임 마스터에게만 제공되며, 해당 항목은 연보라색으로 강조되어 있습니다.",
     "GroupToken": "토큰 컨트롤",
-    "CommonForceSnap": "그리드 꼭짓점에 강제 정렬",
+    "CommonForceSnap": "격자 꼭짓점에 강제 정렬",
     "BasicSelect": "토큰 선택",
     "BasicSelectP": "소유한 토큰을 선택하면 해당 토큰의 시야가 표시됩니다. 아무 토큰도 선택하지 않으면, 소유한 모든 토큰의 시야가 표시됩니다.",
     "TargetSelect": "타겟 선택",
@@ -612,15 +620,15 @@
     "TilePlaceHeading": "배치",
     "TileBrowser": "타일 브라우저",
     "GroupDrawing": "그리기 도구",
-    "DrawingSelect": "도면 선택",
+    "DrawingSelect": "그림 선택",
     "DrawingRect": "직사각형 그리기",
     "DrawingEllipse": "타원 그리기",
     "DrawingPoly": "다각형 그리기",
-    "DrawingPolyP": "<span class=\"참조\">클릭 + 드래그</span>하여 시작한 다음 <span class=\"참조\">클릭</span>하여 점을 추가합니다. <span class=\"참조\">더블 클릭</span>으로 완료합니다.",
+    "DrawingPolyP": "<span class=\"reference\">클릭 + 드래그</span>로 시작한 다음 <span class=\"reference\">클릭</span>해서 점을 추가합니다. <span class=\"reference\">오른쪽 클릭</span>으로 마지막 점을 지웁니다. <span class=\"reference\">더블 클릭</span>으로 끝냅니다.",
     "DrawingFree": "자유 그리기",
     "DrawingText": "텍스트 그리기",
-    "DrawingClear": "도면 지우기",
-    "DrawingConfig": "드로잉 구성",
+    "DrawingClear": "그림 지우기",
+    "DrawingConfig": "그림 구성",
     "GroupWall": "벽 컨트롤",
     "WallDraw": "벽 그리기",
     "WallSolid": "단단한 벽",
@@ -661,22 +669,22 @@
     "MakeNightP": "장면의 어둠 수준을 1로 부드럽게 전환합니다.",
     "FOWResetTitle": "전장의 안개를 초기화하시겠습니까?",
     "FOWResetDesc": "모든 플레이어의 이 장면에 대한 전장의 안개를 초기화합니다.",
-    "GroupSound": "주변 소리 제어",
-    "SoundSelect": "주변 소리 선택",
-    "SoundDraw": "주변 소리 그리기",
-    "SoundPreview": "주변 소리 미리보기",
-    "SoundPreviewP": "활성화되면 주변 소리 위로 커서를 가져가면 마치 토큰이 그 위치에 있는 것처럼 소리를 들을 수 있습니다.",
+    "GroupSound": "환경음 제어",
+    "SoundSelect": "환경음 선택",
+    "SoundDraw": "환경음 그리기",
+    "SoundPreview": "환경음 미리보기",
+    "SoundPreviewP": "활성화되면 환경음 위로 커서를 가져가면 마치 토큰이 그 위치에 있는 것처럼 소리를 들을 수 있습니다.",
     "SoundClear": "선명한 사운드",
     "GroupNotes": "저널 노트",
-    "NoteSelect": "메모 선택",
+    "NoteSelect": "노트 선택",
     "NoteToggle": "노트 표시 토글",
     "NoteClear": "노트 지우기",
-    "RegionShape": "선택한 영역에 도형을 추가합니다. 리전을 선택하지 않으면 새 리전이 생성됩니다. 같은 영역에서 겹치는 셰이프는 결합됩니다. 같은 영역에 있는 도형은 모두 같은 색을 공유합니다.",
-    "GroupRegion": "지역 컨트롤",
-    "RegionSelect": "지역 선택",
-    "RegionSelectP": "장면에서 하나 이상의 영역을 선택합니다. 선택된 영역은 단색이고 선택되지 않은 영역은 줄무늬가 있습니다.",
+    "RegionShape": "선택한 구역에 도형을 추가합니다. 구역을 선택하지 않으면 새 구역이 생성됩니다. 같은 구역에서 겹치는 도형은 합쳐집니다. 같은 구역의 도형은 모두 같은 색을 씁니다.",
+    "GroupRegion": "구역 컨트롤",
+    "RegionSelect": "구역 선택",
+    "RegionSelectP": "장면에서 하나 이상의 구역을 선택합니다. 선택된 구역은 단색이고 선택되지 않은 구역은 줄무늬가 있습니다.",
     "RegionTemplateMode": "측정 템플릿 모드",
-    "RegionTemplateModeP": "이 기능을 활성화하면 팔레트가 무시되고, 그리는 각 도형이 새로운 영역을 생성합니다. 기존 영역에는 도형을 추가할 수 없습니다.",
+    "RegionTemplateModeP": "이 기능을 활성화하면 팔레트가 무시되고, 그리는 각 도형이 새로운 구역을 생성합니다. 기존 구역에는 도형을 추가할 수 없습니다.",
     "RegionRectangle": "직사각형 그리기",
     "RegionCircle": "원 그리기",
     "RegionEllipse": "타원 그리기",
@@ -685,11 +693,13 @@
     "RegionCone": "원뿔 그리기",
     "RegionLine": "선 그리기",
     "RegionPolygon": "다각형 그리기",
+    "RegionGrid": "격자 칸 그리기",
+    "RegionGridP": "<span class=\"reference\">클릭</span>해서 격자 칸을 추가합니다. <span class=\"reference\">오른쪽 클릭</span>으로 마지막 격자 칸을 지웁니다. <span class=\"reference\">더블 클릭</span>으로 끝냅니다.",
     "RegionHole": "구멍 만들기",
-    "RegionHoleP": "활성화되면 셰이프 도구를 사용하여 영역에 그리는 모든 셰이프는 영역의 동작이 적용되지 않는 홀을 생성합니다.",
-    "RegionSnap": "활성화되면 셰이프 도구를 사용하여 영역에 그리는 모든 셰이프가 그리드에 스냅됩니다.",
-    "RegionClear": "지역 지우기",
-    "RegionPerformance": "<em>성능 참고:</em> 각 도형은 고유한 모양입니다. 여러 개의 셰이프를 서로 안에 완전히 배치하지 않도록 주의하세요. 단순한 셰이프를 결합하여 복잡한 셰이프를 만드는 대신 영역 다각형 도구를 사용하는 것이 좋습니다.",
+    "RegionHoleP": "켜면 도형 도구로 구역에 그리는 도형이 모두 구멍이 됩니다. 구멍에서는 구역의 동작이 적용되지 않습니다.",
+    "RegionSnap": "켜면 도형 도구로 구역에 그리는 도형이 모두 격자에 맞춰집니다.",
+    "RegionClear": "구역 지우기",
+    "RegionPerformance": "<em>성능 참고:</em> 그린 것 하나하나가 별도의 도형입니다. 도형을 다른 도형 안에 통째로 겹쳐 놓지 않도록 주의하세요. 단순한 도형을 여러 개 합쳐 복잡한 도형을 만드는 대신 구역 다각형 도구를 쓰는 것이 좋습니다.",
     "ClearAll": "모든 개체 지우기",
     "ClearAllOwned": "소유한 모든 개체 지우기",
     "ClearAllHint": "이 장면에서 {type} 오브젝트를 모두 영구적으로 삭제하시겠습니까?",
@@ -732,12 +742,12 @@
     "AltRightClick": "{alt} + 오른쪽 클릭",
     "Click": "클릭",
     "ClickDrag": "클릭 + 드래그",
-    "ClickOrClickDrag": "<span class=\"참조\">클릭</span> 또는 <span class=\"참조\">클릭 + 드래그</span>",
+    "ClickOrClickDrag": "<span class=\"reference\">클릭</span> 또는 <span class=\"reference\">클릭 + 드래그</span>",
     "Control": "컨트롤",
     "Ctrl": "컨트롤",
     "CtrlAbbr": "CTRL",
     "CtrlClickDrag": "{mod} + 클릭 + 드래그",
-    "Alt": "Alt",
+    "Alt": "ALT",
     "AltClick": "{alt} + 클릭",
     "AltClickDrag": "{alt} + 클릭 + 드래그",
     "CtrlClick": "{mod} + 클릭",
@@ -748,7 +758,7 @@
     "ShiftScroll": "Shift + 스크롤",
     "ShiftOrCtrlScroll": "<span class=\"reference\">SHIFT + 스크롤</span> 또는 <span class=\"reference\">{mod} + 스크롤</span>",
     "ShiftDrag": "Shift + 드래그",
-    "Spacebar": "SPACEBAR",
+    "Spacebar": "스페이스바",
     "Delete": "DELETE",
     "Drag": "드래그",
     "Drop": "드롭",
@@ -783,14 +793,14 @@
     "TokenHeader": "토큰 컨트롤",
     "TokenPlaceHidden": "숨겨진 토큰 배치",
     "TokenTarget": "(소유하지 않은) 토큰을 타겟으로 설정",
-    "TokenPlaceHiddenCreate": "를 설정해야 합니다.",
+    "TokenPlaceHiddenCreate": "를 누른 채로 토큰을 생성합니다.",
     "TooltipDismiss": "잠긴 툴팁 해제",
     "TooltipLock": "툴팁 잠금",
-    "WallHeader": "월 레이어 컨트롤",
+    "WallHeader": "벽 레이어 컨트롤",
     "WallSelectChain": "체인 세그먼트 선택",
     "DrawingHeader": "그리기 도구 컨트롤",
-    "DrawingTextConfirm": "드로잉 텍스트 확인",
-    "DrawingTextCancel": "그리기 텍스트 취소",
+    "DrawingTextConfirm": "그림 텍스트 확인",
+    "DrawingTextCancel": "그림 텍스트 취소",
     "CommonCreate": "생성",
     "CommonMove": "이동",
     "CommonEdit": "편집",
@@ -800,7 +810,7 @@
     "CommonToggleHUD": "HUD 토글",
     "CommonDraw": "그리기",
     "CommonDrawProportional": "비례적으로 그리기",
-    "CommonPlace": "Place",
+    "CommonPlace": "배치",
     "CommonBlocks": "블록",
     "CommonChain": "체인",
     "CommonMovePoint": "이동 지점",
@@ -846,7 +856,7 @@
   },
   "DOCUMENT": {
     "Create": "{type} 만들기",
-    "Delete": "Delete {type}",
+    "Delete": "{type} 삭제",
     "New": "새 {type}",
     "NewCount": "새 {type} ({count})",
     "Update": "{type} 업데이트",
@@ -862,18 +872,18 @@
     "SheetPermissionWarn": "이 {document} 시트를 볼 수 있는 권한이 없습니다.",
     "UsePermissionWarn": "이 {document}를 사용할 권한이 없습니다.",
     "IdCopiedClipboard": "{label} {type} \"{id}\"가 클립보드에 복사되었습니다.",
-    "ActiveEffect": "액티브 이펙트",
-    "ActiveEffects": "액티브 이펙트 목록",
-    "ActorDelta": "캐릭터 변화값",
-    "ActorDeltas": "캐릭터 변화값 목록",
-    "Actor": "캐릭터",
-    "Actors": "캐릭터 목록",
+    "ActiveEffect": "활성 효과",
+    "ActiveEffects": "활성 효과",
+    "ActorDelta": "액터 변화값",
+    "ActorDeltas": "액터 변화값",
+    "Actor": "액터",
+    "Actors": "액터",
     "Adventure": "어드벤처",
-    "Adventures": "어드벤처 목록",
+    "Adventures": "어드벤처",
     "AmbientLight": "환경광",
-    "AmbientLights": "환경광 목록",
+    "AmbientLights": "환경광",
     "AmbientSound": "환경음",
-    "AmbientSounds": "환경음 목록",
+    "AmbientSounds": "환경음",
     "Card": "카드",
     "CardPlural": "카드",
     "Cards": "카드 스택",
@@ -888,8 +898,8 @@
     "CombatantGroups": "전투원 그룹",
     "CopyOf": "{name} (복사)",
     "Document": "문서",
-    "Drawing": "도형",
-    "Drawings": "도형",
+    "Drawing": "그림",
+    "Drawings": "그림",
     "Folder": "폴더",
     "Folders": "폴더",
     "Item": "아이템",
@@ -899,38 +909,38 @@
     "JournalEntryCategory": "카테고리",
     "JournalEntryCategories": "카테고리",
     "JournalEntryPage": "페이지",
-    "JournalEntryPages": "페이지들",
-    "Level": "레벨(층고)",
-    "Levels": "레벨(층고)",
+    "JournalEntryPages": "페이지",
+    "Level": "층",
+    "Levels": "층",
     "Macro": "매크로",
-    "Macros": "매크로들",
+    "Macros": "매크로",
     "Note": "노트",
-    "Notes": "노트들",
+    "Notes": "노트",
     "Playlist": "재생 목록",
     "Playlists": "재생 목록",
-    "PlaylistSound": "재생 목록 사운드",
-    "PlaylistSounds": "재생 목록 사운드",
+    "PlaylistSound": "재생 목록 음원",
+    "PlaylistSounds": "재생 목록 음원",
     "Scene": "장면",
-    "Scenes": "장면들",
+    "Scenes": "장면",
     "Setting": "설정",
     "Settings": "설정",
     "Sheet": "시트",
-    "RollTable": "굴림 테이블",
-    "RollTables": "굴림 테이블",
-    "Region": "지역",
-    "Regions": "지역들",
-    "RegionBehavior": "지역 동작",
-    "RegionBehaviors": "지역 동작",
-    "TableResult": "테이블 결과",
-    "TableResults": "테이블 결과들",
+    "RollTable": "굴림표",
+    "RollTables": "굴림표",
+    "Region": "구역",
+    "Regions": "구역",
+    "RegionBehavior": "구역 동작",
+    "RegionBehaviors": "구역 동작",
+    "TableResult": "굴림표 결과",
+    "TableResults": "굴림표 결과",
     "Tile": "타일",
-    "Tiles": "타일들",
+    "Tiles": "타일",
     "Token": "토큰",
-    "Tokens": "토큰들",
+    "Tokens": "토큰",
     "User": "사용자",
-    "Users": "사용자들",
+    "Users": "사용자",
     "Wall": "벽",
-    "Walls": "벽들",
+    "Walls": "벽",
     "TypePageFormat": "{type} {page}",
     "FIELDS": {
       "name.label": "이름",
@@ -942,6 +952,10 @@
       "width.label": "너비",
       "height.label": "높이",
       "hidden.label": "숨김 여부",
+      "locked": {
+        "label": "잠금",
+        "hint": "캔버스 조작과 팔레트를 통한 편집을 막습니다."
+      },
       "elevation.label": "고도",
       "rotation.label": "회전",
       "sort": {
@@ -951,8 +965,8 @@
       "x.label": "X",
       "y.label": "Y",
       "levels": {
-        "label": "레벨(층고)",
-        "hint": "이 설정이 적용될 층을 선택하세요. 아무것도 선택하지 않으면 모든 층에 적용됩니다."
+        "label": "층",
+        "hint": "이 설정이 적용될 층을 고르세요. 아무것도 고르지 않으면 모든 층에 적용됩니다."
       }
     }
   },
@@ -967,7 +981,7 @@
     "Object": "객체",
     "Information": "정보",
     "JointValidationError": "그림에는 표시되는 텍스트, 채우기 또는 선이 있어야 합니다.",
-    "JointValidationErrorUI": "그림에는 표시되는 텍스트, 채우기 또는 선이 있어야 합니다. 기본 도면 구성 설정을 체크해 주십시오.",
+    "JointValidationErrorUI": "그림에는 표시되는 텍스트, 채우기 또는 선이 있어야 합니다. 기본 그림 구성 설정을 확인해 주세요.",
     "TABS": {
       "position": "위치",
       "lines": "선",
@@ -984,14 +998,18 @@
         "label": "부드러움 정도",
         "hint": "자유형 그리기의 경우, 스플라인 스무딩의 정도를 제어합니다."
       },
+      "hidden": {
+        "label": "숨김",
+        "hint": "이 그림을 만든 사람을 뺀 모든 플레이어에게서 숨깁니다."
+      },
       "fillAlpha.label": "채우기 불투명도",
       "fillColor.label": "채우기 색상",
       "fillType.label": "채우기 유형",
       "fontFamily.label": "글꼴",
       "fontSize.label": "글꼴 크기",
       "interface": {
-        "label": "그리기 역할",
-        "hint": "\"Object\"를 나타내는 그리기 객체는 기본 캔버스 그룹에 렌더링되며, 조명 및 전장의 안개 탐색의 영향을 받습니다. \"Information\"를 전달하는 그리기 객체는 인터페이스 그룹에 렌더링되며, 숨겨지지 않은 한 모든 플레이어가 볼 수 있습니다."
+        "label": "그림 역할",
+        "hint": "\"객체\" 역할의 그림은 기본 캔버스 그룹에 그려지며 조명과 전장의 안개 탐색의 영향을 받습니다. \"정보\" 역할의 그림은 인터페이스 그룹에 그려지며, 숨기지 않는 한 모든 플레이어가 볼 수 있습니다."
       },
       "name": {
         "hint": "그림을 식별하는 데 도움이 되는 선택적 이름입니다.",
@@ -1140,8 +1158,8 @@
       "disabled.label": "효과 일시 중지",
       "origin.label": "효과 출처",
       "transfer": {
-        "label": "효과를 캐릭터에 적용",
-        "hint": "이 옵션을 선택하면, 이 효과의 상위 아이템을 소유한 캐릭터에게 효과가 자동으로 적용됩니다."
+        "label": "효과를 액터에 적용",
+        "hint": "이 옵션을 선택하면, 이 효과의 상위 아이템을 소유한 액터에게 효과가 자동으로 적용됩니다."
       },
       "statuses.label": "상태 조건",
       "showIcon": {
@@ -1161,7 +1179,7 @@
         }
       },
       "start": {
-        "combatant.label": "전투",
+        "combatant.label": "전투원",
         "round.label": "라운드",
         "turn.label": "턴",
         "initiative.label": "우선권",
@@ -1198,6 +1216,7 @@
     "NoWebGL2": "브라우저가 현재 Foundry Virtual Tabletop이 제대로 작동하는 데 필수적인 WebGL 버전 2 렌더링을 지원하지 않습니다. 오류 또는 비정상적인 그래픽 동작이 발생할 수 있습니다.",
     "BackgroundTextureSize": "{width}x x {height}px 크기의 장면 배경 텍스처를 사용하고 있습니다. 이 치수 중 하나 또는 둘 다 장치에서 지원하는 최대 텍스처 크기 {max}px를 초과합니다.",
     "InvalidAdminCredentials": "입력된 서버 관리자 사용자 이름 또는 비밀번호가 유효하지 않습니다. 설정된 자격 증명을 잊어버린 경우, 사용자 데이터 위치에서 <strong>Config/admin.txt</strong> 파일을 수동으로 삭제해야 합니다.",
+    "TooManyAdminAttempts": "서버 관리자 로그인 실패가 너무 많습니다. 몇 분 뒤에 다시 시도하세요.",
     "LoadPackages": "기존 패키지를 찾아보려는 요청이 Foundry 서버에 연결하지 못했습니다. 애플리케이션에서 아웃바운드 연결을 허용하는지 확인하세요.",
     "NoTargetUsersForWhisper": "이 귓속말에 대한 대상 사용자가 없습니다. 철자를 확인하거나 대신 \"/w [사용자 이름]\"을 입력해 보세요.",
     "CantWhisper": "다른 사용자에게 귓속말 채팅 메시지를 보낼 수 있는 권한이 없습니다.",
@@ -1286,7 +1305,7 @@
     "SaveAndClose": "변경 저장",
     "DiscardHTML": "HTML 변경점 버리기",
     "EmbedFailed": "'{uuid}' 의 내용을 임베드하는 것에 실패했습니다.",
-    "EditingHTMLWarning": "다른 유저가 같은 문서를 편집했습니다. HTML을 변경하면 다른 유저가 만든 변경점을 지워버리며 저장되지 않습니다.",
+    "EditingHTMLWarning": "다른 사용자가 같은 문서를 편집했습니다. HTML을 변경하면 다른 사용자가 만든 변경점을 지워버리며 저장되지 않습니다.",
     "Resync": "에디터가 현재 서버와의 동기화가 해제되어 초기화가 필요합니다. 기존에 에디터에서 편집하던 내용은 클립보드로 복사되었습니다.",
     "NoUploadPermission": "이미지를 삽입하려면 파일 업로드 권한이 필요합니다.",
     "UploadingFile": "이미지 파일 업로드 중",
@@ -1295,9 +1314,9 @@
     "ImageSource": "소스",
     "ImageAlt": "대체 텍스트",
     "ImageCaption": "캡션",
-    "ImageDimensions": "Dimensions",
+    "ImageDimensions": "크기",
     "ImageDimensionsHint": "이 항목을 비워 두면 이미지의 기본 크기가 사용됩니다.",
-    "ImageInsert": "Insert",
+    "ImageInsert": "삽입",
     "LinkURL": "링크 URL",
     "LinkText": "링크 텍스트",
     "LinkTitle": "링크 제목",
@@ -1307,7 +1326,7 @@
     "HTML": "HTML",
     "Reveal": "보이기",
     "Hide": "숨기기",
-    "CollaboratingUsers": "유저 협업",
+    "CollaboratingUsers": "사용자 협업",
     "Table": "표",
     "TableInsert": "표 삽입",
     "TableDelete": "표 삭제",
@@ -1319,9 +1338,9 @@
     "TableDeleteRow": "행 삭제",
     "TableMergeCells": "셀 병합",
     "TableSplitCell": "셀 분할",
-    "TableDimensions": "Dimensions",
-    "TableColumns": "Cols",
-    "TableRows": "Rows"
+    "TableDimensions": "크기",
+    "TableColumns": "열",
+    "TableRows": "행"
   },
   "ELEMENTS": {
     "DOCUMENT_TAGS": {
@@ -1330,20 +1349,20 @@
     },
     "TAGS": {
       "Add": "태그 추가",
-      "AddGridOffset": "그리드 오프셋 추가",
+      "AddGridOffset": "격자 오프셋 추가",
       "Remove": "태그 제거",
-      "RemoveGridOffset": "그리드 오프셋 제거",
+      "RemoveGridOffset": "격자 오프셋 제거",
       "ErrorBlank": "HTMLStringTagsElement의 태그는 비어 있을 수 없습니다.",
-      "ErrorInvalidGridOffset2D": "2D 그리드 오프셋에는 점으로 구분된 두 개의 정수 좌표가 있어야 합니다.",
-      "ErrorInvalidGridOffset3D": "3D 그리드 오프셋에는 점으로 구분된 세 개의 정수 좌표가 있어야 합니다.",
+      "ErrorInvalidGridOffset2D": "2D 격자 오프셋에는 점으로 구분된 두 개의 정수 좌표가 있어야 합니다.",
+      "ErrorInvalidGridOffset3D": "3D 격자 오프셋에는 점으로 구분된 세 개의 정수 좌표가 있어야 합니다.",
       "ErrorNonUnique": "태그 “{tag}”이 이미 설정되어 있습니다."
     }
   },
   "FILES": {
-    "CreateDirectory": "디렉토리 만들기",
+    "CreateDirectory": "폴더 만들기",
     "CreateSubfolder": "하위 폴더 만들기",
     "DirectoryName": {
-      "Label": "디렉토리 이름",
+      "Label": "폴더 이름",
       "Placeholder": "my-folder"
     },
     "TogglePrivacy": "비공개 모드 전환",
@@ -1355,25 +1374,25 @@
     "FavoritesLabel": "즐겨찾기",
     "AddFavorite": "현재 폴더를 즐겨찾기에 추가",
     "RemoveFavorite": "즐겨찾기에서 폴더 제거",
-    "DirectoryPathLabel": "디렉토리 경로",
+    "DirectoryPathLabel": "폴더 경로",
     "FilterLabel": "필터 결과",
     "S3Label": "S3 버킷",
     "Selected": "선택됨",
     "SelectFile": "파일 선택",
-    "SelectFolder": "디렉토리 선택",
-    "TileSize": "에셋 그리드 크기",
+    "SelectFolder": "폴더 선택",
+    "TileSize": "에셋 격자 크기",
     "TileSizeHint": "소스 타일 아트워크의 픽셀 크기를 지정하면, 현재 장면에 배치될 때 자동으로 크기가 조정됩니다.",
     "TraverseBack": "이전 폴더로 이동",
     "NoResults": "이 위치에서 일치하는 결과를 찾을 수 없습니다.",
     "Upload": "업로드",
-    "CannotUpload": "이 디렉터리로의 업로드는 허용되지 않습니다.",
+    "CannotUpload": "이 폴더에는 업로드할 수 없습니다. \"assets\" 폴더나 업로드가 허용된 다른 위치에 올리세요.",
     "Search": "검색",
     "ErrorTooLarge": "업로드하려고 시도한 파일이 너무 커서 프록시 서버가 처리할 수 없습니다.",
     "ErrorSomethingWrong": "파일 업로드 요청에 문제가 발생했습니다.",
-    "WarnUploadModules": "모듈 또는 시스템 디렉토리에 파일을 업로드했습니다. 시스템 또는 모듈을 업데이트하면 파일이 삭제되므로 일반적으로 <strong>안전하지 않습니다</strong>.",
+    "WarnUploadModules": "모듈 또는 시스템 폴더에 파일을 업로드했습니다. 시스템이나 모듈을 업데이트하면 이 파일이 삭제되므로 일반적으로 <strong>안전하지 않습니다</strong>.",
     "AlreadyFavorited": "{path} 경로는 이미 즐겨찾기에 추가되어 있습니다.",
     "TitleAny": "파일 브라우저",
-    "TitleFolder": "디렉토리 브라우저",
+    "TitleFolder": "폴더 탐색기",
     "TitleFont": "글꼴 브라우저",
     "TitleImageVideo": "이미지/비디오 브라우저",
     "TitleImage": "이미지 브라우저",
@@ -1394,7 +1413,7 @@
     "AddFont": "글꼴 추가",
     "Type": "글꼴 유형",
     "TypeFile": "파일",
-    "TypeSystem": "System",
+    "TypeSystem": "시스템",
     "TypeHint": "'파일' 유형 글꼴은 데이터 폴더에서 로드되어 플레이어가 다운로드합니다. '시스템' 유형 글꼴은 각 사용자의 OS에 따라 다릅니다. 브라우저는 보안상의 이유로 글꼴을 나열할 수 없으므로 정확한 이름을 입력해야 합니다. 사용자에게 해당 글꼴이 없는 경우 대체 글꼴이 표시됩니다.",
     "Family": "글꼴 패밀리",
     "File": "폰트 파일",
@@ -1405,47 +1424,51 @@
     "WarnNoFamily": "글꼴 패밀리 이름을 제공해야 합니다.",
     "WarnNoFile": "글꼴의 파일 경로를 제공해야 합니다.",
     "Styles": {
-      "Normal": "Normal",
-      "Italic": "Italic"
+      "Normal": "보통",
+      "Italic": "기울임"
     }
   },
   "GAME.Paused": "게임이 일시정지 되었습니다.",
   "GAME.PausedWarning": "게임이 일시정지 중일 때에는 이 동작을 수행할 수 없습니다.",
   "GAME.ReturnSetup": "셋업으로 돌아가기",
-  "GAME.ReturnSetupActiveUser": "현재 이 월드에 접속 중인 유저가 있으며, 그 유저의 연결이 끊기게 됩니다. 그래도 계속 진행하시겠습니까?",
-  "GAME.ReturnSetupActiveUsers": "현재 이 월드에 접속 중인 유저가 {number} 명 있으며, 그 유저들의 연결이 끊기게 됩니다. 그래도 계속 진행하시겠습니까?",
+  "GAME.ReturnSetupActiveUser": "현재 이 월드에 접속 중인 사용자가 있으며, 그 사용자의 연결이 끊기게 됩니다. 그래도 계속 진행하시겠습니까?",
+  "GAME.ReturnSetupActiveUsers": "현재 이 월드에 접속 중인 사용자가 {number} 명 있으며, 그 사용자들의 연결이 끊기게 됩니다. 그래도 계속 진행하시겠습니까?",
+  "GAME.WorldShuttingDown": "게임 월드가 종료되고 있어 서버 첫 화면으로 돌아갑니다.",
   "INFO.SceneViewCanvasDisabled": "\"{name}\" 장면을 현재 보고 있으나, 게임 캔버스가 비활성화되어 표시되지 않습니다.",
-  "INVITATIONS.Copied": "게임 초대 링크가 클립보드에 복사됐습니다.",
-  "INVITATIONS.Instructions": "게임에 참가하려는 유저에게 아래 초대 링크를 공유해주십시오. 같은 로컬 네트워크에 있는 유저는 로컬 초대 링크를, 설정된 포트에 인터넷으로 접속하는 유저는 인터넷 링크를 사용합니다.",
-  "INVITATIONS.Internet": "인터넷",
-  "INVITATIONS.InternetV6": "인터넷 (IPv6)",
-  "INVITATIONS.Local": "로컬 네트워크",
-  "INVITATIONS.Title": "게임 초대 링크",
-  "INVITATIONS.OpenConnection": "접속이 시작되었습니다.",
-  "INVITATIONS.ClosedConnection": "접속이 종료되었습니다.",
-  "INVITATIONS.UnknownConnection": "접속 상태를 감지할 수 없습니다.",
-  "INVITATIONS.DiscoveryFailed": "IP 탐색 서비스가 올바른 IP 주소를 감지하지 못했습니다. IPv6을 사용 중이거나, 현재 인터넷에 제대로 연결되어 있지 않습니다.",
+  "INVITATIONS": {
+    "Copied": "게임 초대 링크가 클립보드에 복사됐습니다.",
+    "Instructions": "게임에 참가하려는 사용자에게 아래 초대 링크를 공유해주십시오. 같은 로컬 네트워크에 있는 사용자는 로컬 초대 링크를, 설정된 포트에 인터넷으로 접속하는 사용자는 인터넷 링크를 사용합니다.",
+    "Internet": "인터넷 (IPv4)",
+    "InternetV6": "인터넷 (IPv6)",
+    "Local": "로컬 네트워크",
+    "Recheck": "연결 다시 확인",
+    "Title": "게임 초대 링크",
+    "OpenConnection": "접속이 시작되었습니다.",
+    "ClosedConnection": "접속이 종료되었습니다.",
+    "UnknownConnection": "접속 상태를 감지할 수 없습니다.",
+    "DiscoveryFailed": "IP 탐색 서비스가 올바른 IP 주소를 감지하지 못했습니다. IPv6을 사용 중이거나, 현재 인터넷에 제대로 연결되어 있지 않습니다."
+  },
   "ITEM.ViewArt": "아이템 아트워크 보기",
   "HOTBAR": {
-    "Label": "액션 바",
-    "Empty": "슬롯 비우기",
+    "Label": "단축바",
+    "Empty": "빈 슬롯",
     "ToggleSheet": "{document} 표시",
-    "ClearConfirm": "할당된 모든 매크로를 액션 바에서 제거하시겠습니까?",
+    "ClearConfirm": "할당된 모든 매크로를 단축바에서 제거하시겠습니까?",
     "IsLocked": "핫바가 잠겨 있는 동안에는 이 작업을 수행할 수 없습니다.",
     "ACTIONS": {
-      "Clear": "액션 바 비우기",
+      "Clear": "단축바 비우기",
       "Mute": "볼륨 음소거",
       "Unmute": "볼륨 음소거 해제",
       "Menu": "메인 메뉴",
-      "Lock": "액션 바 잠금",
-      "Unlock": "액션 바 잠금 해제",
+      "Lock": "단축바 잠금",
+      "Unlock": "단축바 잠금 해제",
       "PageNext": "다음 페이지",
       "PagePrev": "이전 페이지"
     }
   },
   "HUD": {
-    "ChangeLevel": "레벨 변경",
-    "Elevation": "높이",
+    "ChangeLevel": "층 변경",
+    "Elevation": "고도",
     "OpenConfig": "설정 열기",
     "AssignStatusEffects": "상태 효과 할당",
     "SelectMovementAction": "이동 동작 선택",
@@ -1520,7 +1543,7 @@
     "ShowImageOnly": "이미지만 보이기",
     "ShowImageTitle": "이미지 제목 보이기",
     "ShowImageCaption": "이미지 캡션 보이기",
-    "Level": "레벨 {level}",
+    "Level": "{level}단계",
     "FIELDS": {
       "category.label": "페이지 카테고리",
       "image": {
@@ -1645,7 +1668,7 @@
       "RoilingMass": "탁류 덩어리 (어둠)",
       "BlackHole": "블랙 홀 (어둠)",
       "Vortex": "소용돌이",
-      "BewitchingWave": "요염한 파도",
+      "BewitchingWave": "홀리는 물결",
       "SwirlingRainbow": "무지개 회오리",
       "RadialRainbow": "방사형 무지개",
       "FairyLight": "요정 빛",
@@ -1655,7 +1678,7 @@
       "SmokePatch": "연기 장막",
       "Revolving": "회전하는 빛",
       "Siren": "사이렌 빛",
-      "MagicalGloom": "마법의 빛",
+      "MagicalGloom": "마법의 어스름",
       "DenseSmoke": "짙은 연기"
     },
     "FIELDS": {
@@ -1714,7 +1737,7 @@
       },
       "negative": {
         "label": "어둠 발생원",
-        "hint": "어둠 발생원은 해당 범위 내의 빛과 시야를 차단합니다."
+        "hint": "어둠 발생원은 빛과 시야를 차단하고, 그 효과 범위 안에 있는 광원이나 시야 발생원을 억제합니다."
       },
       "priority": {
         "label": "우선순위",
@@ -1757,8 +1780,18 @@
     "UnlockBar": "단축바 잠금 해제",
     "EmptySlot": "빈 슬롯 {slot}",
     "CannotOverwrite": "단축바가 잠겨 있으므로 이 매크로를 덮어쓸 수 없습니다.",
+    "AuthoredBy": "작성자",
+    "APPROVAL": {
+      "Approve": "매크로 승인",
+      "Required": "매크로 \"{name}\"을(를) 실행하려면 먼저 게임 마스터의 승인이 필요합니다.",
+      "Risk": "악성 스크립트는 실행한 사용자가 접근할 수 있는 모든 데이터를 바꾸거나 지울 수 있습니다. 직접 검토하고 이해한 코드만 승인하세요.",
+      "Unapproved": "이 스크립트 매크로는 게임 마스터가 승인해야 다른 사용자가 실행할 수 있습니다.",
+      "UnknownAuthor": "알 수 없는 사용자",
+      "Warning": "{author}이(가) 작성한 매크로 \"<strong>{name}</strong>\"을(를) 승인하면, 실행 권한이 있는 모든 사용자(게임 마스터 포함)가 더 묻지 않고 자기 클라이언트에서 이 코드를 실행할 수 있습니다."
+    },
     "FIELDS": {
-      "command.label": "Command"
+      "approver.label": "승인자",
+      "command.label": "명령"
     }
   },
   "MEASUREMENT": {
@@ -1779,7 +1812,7 @@
     "Width": "너비"
   },
   "MENU.NavLabel": "메인 메뉴",
-  "MENU.Reload": "어플리케이션 새로고침",
+  "MENU.Reload": "애플리케이션 새로고침",
   "MENU.Logout": "로그아웃",
   "MENU.Players": "플레이어 설정",
   "MENU.Close": "메인 메뉴 닫기",
@@ -1806,7 +1839,7 @@
     "DepOptionalEnable": "선택한 모듈은 필수는 아니지만 다음과 같은 종속 모듈이 필요할 수 있습니다:",
     "DepEnableCheck": "모듈 및 종속 모듈을 활성화하시겠습니까?",
     "DepDisable": "다음과 같은 종속 모듈을 사용하지 않으며, 비활성화할 수 있습니다:",
-    "DepDisableCheck": "해당 모듈을 비활성화하시겠습니까??",
+    "DepDisableCheck": "선택한 패키지도 함께 비활성화하시겠습니까?",
     "DepNotInstalled": "종속 모듈 {missing} 이/가 설치되지 않았습니다!",
     "DepMissing": "{module} 모듈을 활성화했지만, 그 모듈의 종속 모듈인 {missing} 모듈이 활성화되지 않았습니다!",
     "FilterAll": "모든 모듈",
@@ -1838,7 +1871,7 @@
     "entryId.label": "저널 항목",
     "pageId.label": "페이지",
     "text.label": "텍스트 레이블",
-    "sort.label": "Sort",
+    "sort.label": "정렬 순서",
     "global": {
       "label": "전 세계에 표시",
       "hint": "이 지도 노트를 볼 수 있는 권한이 있는 플레이어가 지도의 어느 곳에서나 볼 수 있도록 허용합니다."
@@ -1853,12 +1886,12 @@
     "textColor.label": "텍스트 색상",
     "textAnchor.label": "텍스트 앵커 포인트"
   },
-  "NUE.FirstLaunchBody": "새로운 월드를 만드셨군요. 시작하려면 먼저 <a class=\"nue-tab\" data-tab=\"settings\">사용자 관리</a> 설정에서 플레이어를 추가해야 합니다. 그 다음, <a class=\"nue-tab\" data-tab=\"actors\">액터</a> 를 추가해 플레이어나 기타 중요한 NPC를 만들 수 있습니다. 맵 및 기타 시각 자료는 <a class=\"nue-tab\" data-tab=\"scenes\">장면</a>을 사용하여 설정할 수 있으며, 핸드아웃, 메모 및 기타 정보는 <a class=\"nue- tab\" data-tab=\"journal\">저널</a>에 넣어둘 수 있습니다.",
+  "NUE.FirstLaunchBody": "새로운 월드를 만드셨군요. 시작하려면 먼저 <a class=\"nue-tab\" data-tab=\"settings\">사용자 관리</a> 설정에서 플레이어를 추가해야 합니다. 그 다음, <a class=\"nue-tab\" data-tab=\"actors\">액터</a>를 추가해 플레이어나 기타 중요한 NPC를 만들 수 있습니다. 맵 및 기타 시각 자료는 <a class=\"nue-tab\" data-tab=\"scenes\">장면</a>을 사용하여 설정할 수 있으며, 핸드아웃, 메모 및 기타 정보는 <a class=\"nue-tab\" data-tab=\"journal\">저널</a>에 넣어둘 수 있습니다.",
   "NUE.FirstLaunchHeader": "시작하기",
   "NUE.FirstLaunchHint": "<i class=\"fas fa-info-circle\"></i> 이 채팅 카드는 우클릭하면 팝업됩니다. 상단의 말풍선 아이콘을 우클릭하면 채팅창 전체의 팝업창이 만들어집니다. 다른 사이드바 탭도 이런 식으로 팝업창을 만들 수 있습니다.",
   "NUE.FirstLaunchInvite": "플레이어 초대하기",
   "NUE.FirstLaunchInviteBody": "모든 설정이 완료되고 플레이어를 초대할 준비가 되면 <a class=\"nue-action\" data-action=\"invite\">초대 링크</a>를 통해 플레이어에게 그 월드로 연결되는 링크를 보낼 수 있습니다.",
-  "NUE.FirstLaunchKB": "이 사이드바에서 사용할 수 있는 모든 탭을 조사해보세요. 더 자세한 정보를 보려면 <a href=\"https://foundryvtt.com/kb/\" target=\"_blank\">Knowledge Base</a>의 <a href=\"https://foundryvtt.com/article/tutorial/\" target=\"_blank\">게임마스터 튜토리얼</a> 시리즈를 읽어보세요.",
+  "NUE.FirstLaunchKB": "이 사이드바에서 사용할 수 있는 모든 탭을 조사해보세요. 더 자세한 정보를 보려면 <a href=\"https://foundryvtt.com/kb/\" target=\"_blank\">Knowledge Base</a>의 <a href=\"https://foundryvtt.com/article/tutorial/\" target=\"_blank\">게임 마스터 튜토리얼</a> 시리즈를 읽어보세요.",
   "NUE.FirstLaunchTroubleshooting": "초대 링크 대화 상자에 접속이 종료되었다고 표시된다면, 포트 포워딩을 설정할 필요가 있습니다. 이 작업을 수행하는 방법에 대한 지침은 <a href=\"https://foundryvtt.com/article/port-forwarding/\" target=\"_blank\">포트 포워딩 가이드</a>에서 찾을 수 있습니다. 그래도 도움이 필요하면 Discord에 가입해 <a href=\"https://discord.com/channels/170995199584108546/689889940590690323\" target=\"_blank\">#install-and-connection</a> 채널에 메시지를 남겨주세요. 일반적인 문제의 경우 <a href=\"https://discord.com/channels/170995199584108546/486930822465716249\" target=\"_blank\">#troubleshooting</a> 채널, FVTT로 무언가를 하는 방법에 대해서는 <a href=\"https://discord.com/channels/170995199584108546/713259405667205193\" target=\"_blank\">#core-how-to</a> 채널을 살펴보세요.",
   "PLAYERS": {
     "Title": "플레이어",
@@ -1884,14 +1917,14 @@
   "PLAYLIST.ModeSequential": "순서대로 재생",
   "PLAYLIST.ModeShuffle": "셔플 재생",
   "PLAYLIST.ModeSimultaneous": "동시 재생",
-  "PLAYLIST.Play": "재생목록 재생",
-  "PLAYLIST.Stop": "재생목록 정지",
+  "PLAYLIST.Play": "재생 목록 재생",
+  "PLAYLIST.Stop": "재생 목록 정지",
   "PLAYLIST.Forward": "다음 음원",
   "PLAYLIST.Backward": "이전 음원",
-  "PLAYLIST.VolPlaylist": "재생목록",
+  "PLAYLIST.VolPlaylist": "재생 목록",
   "PLAYLIST.VolAmbient": "앰비언트",
   "PLAYLIST.VolInterface": "인터페이스",
-  "PLAYLIST.Update": "재생목록 업데이트",
+  "PLAYLIST.Update": "재생 목록 업데이트",
   "PLAYLIST.SortAlphabetical": "알파벳순",
   "PLAYLIST.SortManual": "수동",
   "PLAYLIST.SoundAdd": "사운드 추가",
@@ -1941,10 +1974,10 @@
   "SCENE.AccessibilityAll": "모든 플레이어",
   "SCENE.Activate": "장면 활성화",
   "SCENE.Audio": "오디오",
-  "SCENE.BackgroundScale": "배경 이미지 스케일",
-  "SCENE.BackgroundScaleHint": "배경 이미지 크기를 조정하려면 Shift+마우스휠 또는 Shift+위쪽 화살표와 아래쪽 화살표를 사용합니다.",
+  "SCENE.BackgroundScale": "장면 배율",
+  "SCENE.BackgroundScaleHint": "Shift + 스크롤 또는 Shift + 위/아래 화살표로 장면 배율을 조정합니다.",
   "SCENE.CaptureInitialViewPosition": "장면 구성 양식에서 초기 보기로 캡처된 캔버스 위치입니다.",
-  "SCENE.CurrentLevel": "현재 레벨",
+  "SCENE.CurrentLevel": "현재 층",
   "SCENE.Darkness": "어둠",
   "SCENE.Details": "세부 정보",
   "SCENE.Dimensions": "장면 치수",
@@ -1952,13 +1985,13 @@
   "SCENE.DimensionChangeTitle": "장면 치수를 변경하시겠습니까?",
   "SCENE.DimensionChangeWarning": "이 장면의 기본 치수를 변경하고 있으며, 이 장면에 이미 개체를 배치한 경우 이 작업으로 인해 해당 개체의 위치가 배경 이미지를 기준으로 이동될 수 있습니다.",
   "SCENE.DimensionLinked": "장면 치수는 현재 연결되어 있습니다. 하나를 변경하면 화면비를 유지하기 위해 다른 하나가 변경됩니다. 링크를 해제하려면 클릭합니다.",
-  "SCENE.DeterminingDimensions": "씬 크기를 결정 중입니다.",
+  "SCENE.DeterminingDimensions": "장면 크기를 결정 중입니다.",
   "SCENE.DimensionUnlinked": "장면 차원은 현재 연결이 해제되어 있으며, 하나를 변경해도 다른 하나는 변경되지 않습니다. 클릭하여 연결합니다.",
   "SCENE.DistortedDimensionsTitle": "왜곡된 장면 치수",
   "SCENE.DistortedDimensionsWarning": "원본과 다른 가로 세로 비율의 새 치수를 선택했습니다. 토큰과 같이 배치된 객체의 위치를 자동으로 변경하시겠습니까? 결과가 왜곡되어 나타날 수 있습니다.",
-  "SCENE.Environment.Base": "베이스 앰비언스",
-  "SCENE.Environment.Dark": "어두운 분위기",
-  "SCENE.Environment.DarkHint": "기본 환경 설정과 동일하게 작동하지만, 씬의 어둠 수준이 1에 가까워질수록 적용됩니다.",
+  "SCENE.Environment.Base": "기본 환경",
+  "SCENE.Environment.Dark": "어둠 환경",
+  "SCENE.Environment.DarkHint": "기본 환경 설정과 동일하게 작동하지만, 장면의 어둠 수준이 1에 가까워질수록 적용됩니다.",
   "SCENE.Environment.Reset": "기본 옵션으로 재설정",
   "SCENE.FogOfWar": "전쟁의 안개",
   "SCENE.GenerateThumb": "썸네일 이미지 생성",
@@ -1969,9 +2002,9 @@
   "SCENE.GlobalIllumination": "전역 조명",
   "SCENE.GridAppearance": "모양",
   "SCENE.GridAppearanceHint": "격자선의 모양을 구성합니다.",
-  "SCENE.GridConfigTool": "그리드 구성 도구",
-  "SCENE.GridConfigToolHint": "마우스 휠과 화살표 키를 사용하거나 다음 필드를 수동으로 설정하여 그리드 및 배경 이미지 위치를 구성합니다.",
-  "SCENE.GridGridless": "그리드 없음",
+  "SCENE.GridConfigTool": "격자 구성 도구",
+  "SCENE.GridConfigToolHint": "마우스 휠과 화살표 키를 사용하거나 다음 필드를 수동으로 설정하여 격자 및 배경 이미지 위치를 구성합니다.",
+  "SCENE.GridGridless": "격자 없음",
   "SCENE.GridSquare": "칸",
   "SCENE.GridHexOddR": "육각형 행 - 홀수",
   "SCENE.GridHexEvenR": "육각형 행 - 짝수",
@@ -1979,13 +2012,13 @@
   "SCENE.GridHexEvenQ": "육각 기둥 - 짝수",
   "SCENE.GridMeasurement": "측정",
   "SCENE.GridMechanics": "메커니즘",
-  "SCENE.GridSizeError": "이 크기 조정은 그리드 크기를 최소 50px 미만으로 줄입니다. 이 크기로 줄이려면 먼저 그리드 없음으로 전환하고 크기를 조정한 후 새 그리드를 다시 설정하세요.",
-  "SCENE.GridResizeHint": "Alt+마우스휠 또는 Alt+위쪽 화살표와 아래쪽 화살표를 사용하여 그리드 크기를 조정합니다.",
-  "SCENE.GridPosition": "배경 이미지 오프셋",
-  "SCENE.GridPositionHint": "화살표 키를 사용하여 배경 이미지 오프셋을 이동합니다.",
+  "SCENE.GridSizeError": "이 크기 조정은 격자 크기를 최소 50px 미만으로 줄입니다. 이 크기로 줄이려면 먼저 격자 없음으로 전환하고 크기를 조정한 후 새 격자를 다시 설정하세요.",
+  "SCENE.GridResizeHint": "Alt + 스크롤 또는 Alt + 위/아래 화살표로 격자 크기를 조정합니다.",
+  "SCENE.GridPosition": "장면 오프셋",
+  "SCENE.GridPositionHint": "화살표 키로 장면 오프셋을 조정합니다.",
   "SCENE.GridReset": "변경 사항 초기화",
   "SCENE.InheritedField": "이 필드의 값은 ‘{level}’ 레벨에서 상속받고 있습니다. 직접 편집하려면 여기를 클릭하세요.",
-  "SCENE.InitialLevel": "초기 레벨",
+  "SCENE.InitialLevel": "초기 층",
   "SCENE.InitialView": "초기 뷰 위치",
   "SCENE.InitialViewButton": "현재 뷰 캡처",
   "SCENE.InitialViewHint": "이 장면을 처음 볼 때 표시되는 기본 카메라 위치를 설정합니다.",
@@ -1995,7 +2028,7 @@
   "SCENE.Perception": "지각",
   "SCENE.Preload": "장면 프리로드",
   "SCENE.Presentation": "표시",
-  "SCENE.Properties": "씬 속성",
+  "SCENE.Properties": "장면 속성",
   "SCENE.View": "장면 보기",
   "SCENE.ShiftBG": "오프셋 배경",
   "SCENE.PullEveryone": "모두 불러오기",
@@ -2023,13 +2056,13 @@
   },
   "SCENE.FIELDS": {
     "initialLevel": {
-      "hint": "사용자가 이 레벨을 볼 수 있는 경우, 씬이 처음 활성화되거나 게임에 참여할 때 씬이 활성화된 상태라면 해당 레벨로 배치됩니다.",
-      "label": "초기 레벨"
+      "hint": "사용자가 이 층을 볼 수 있는 경우, 장면이 처음 활성화되거나 게임에 참여할 때 장면이 활성화된 상태라면 해당 층으로 배치됩니다.",
+      "label": "초기 층"
     },
     "transition": {
       "type": {
         "label": "전환 유형",
-        "hint": "씬이 표시될 때 재생되는 전환 애니메이션의 유형입니다."
+        "hint": "장면이 표시될 때 재생되는 전환 애니메이션의 유형입니다."
       },
       "duration": {
         "label": "지속 시간",
@@ -2037,7 +2070,7 @@
       },
       "activeOnly": {
         "label": "활성 시에만",
-        "hint": "씬이 활성화되었을 때, 또는 게임에 참가한 후 씬이 활성 상태일 때만 이 전환 애니메이션을 재생합니다."
+        "hint": "장면이 활성화되었을 때, 또는 게임에 참가한 후 장면이 활성 상태일 때만 이 전환 애니메이션을 재생합니다."
       }
     },
     "name.label": "장면 이름",
@@ -2051,32 +2084,32 @@
         "label": "백그라운드 이미지",
         "hint": "장면의 기본 맵의 배경 이미지와 치수를 구성합니다."
       },
-      "offsetX.label": "Horizontal",
-      "offsetY.label": "Vertical"
+      "offsetX.label": "가로",
+      "offsetY.label": "세로"
     },
     "backgroundColor.label": "배경색",
-    "initial.scale.label": "Zoom",
+    "initial.scale.label": "확대",
     "grid": {
-      "type.label": "그리드 유형",
+      "type.label": "격자 유형",
       "size": {
-        "label": "그리드 크기",
-        "hint": "단일 그리드 공간의 픽셀 크기입니다. 그리드 구성 도구를 사용하여 시각적으로 조정할 수 있습니다."
+        "label": "격자 크기",
+        "hint": "단일 격자 공간의 픽셀 크기입니다. 격자 구성 도구를 사용하여 시각적으로 조정할 수 있습니다."
       },
-      "thickness.label": "그리드 두께",
-      "color.label": "그리드 색상",
-      "alpha.label": "그리드 불투명도",
-      "distance.hint": "이 씬에서 각 그리드 공간이 나타내는 거리(게임 시스템에 적합한 단위로 표시).",
-      "distance.label": "Distance",
+      "thickness.label": "격자 두께",
+      "color.label": "격자 색상",
+      "alpha.label": "격자 불투명도",
+      "distance.hint": "이 장면에서 각 격자 공간이 나타내는 거리(게임 시스템에 적합한 단위로 표시).",
+      "distance.label": "거리",
       "units.label": "단위",
-      "style.label": "그리드 스타일"
+      "style.label": "격자 스타일"
     },
     "padding": {
       "label": "패딩 백분율",
       "hint": "장면 배경 이미지 주위에 사용 가능한 캔버스 공간을 제공하는 추가 패딩의 양입니다."
     },
-    "shiftX.hint": "기본적으로 캔버스 중앙에 위치하는 씬의 플레이 가능 영역에 적용되는 오프셋입니다.",
-    "shiftX.label": "X-Shift",
-    "shiftY.label": "Y-Shift",
+    "shiftX.hint": "기본적으로 캔버스 중앙에 위치하는 장면의 플레이 가능 영역에 적용되는 오프셋입니다.",
+    "shiftX.label": "X 이동",
+    "shiftY.label": "Y 이동",
     "tokenVision": {
       "label": "토큰 비전",
       "hint": "이 장면 내의 가시성을 제어되는 토큰의 시야로 제한합니다. 비활성화하면 전체 장면이 표시됩니다."
@@ -2093,7 +2126,7 @@
       },
       "overlay": {
         "label": "전장의 안개 이미지",
-        "hint": "장면의 미개척 부분 위에 그려지는 선택적 안개 이미지입니다."
+        "hint": "장면에서 아직 탐색하지 않은 부분 위에 그릴 전장의 안개 이미지입니다(선택 사항). 미탐색 색상이 설정되어 있으면 그 위에 그려집니다."
       },
       "colors": {
         "explored": {
@@ -2144,7 +2177,7 @@
         "hint": "이 슬라이더를 올리면 장면의 그림자와 어두운 요소가 더 어둡고 진해집니다."
       },
       "hue": {
-        "label": "Hue",
+        "label": "색조",
         "hint": "전체 장면에 혼합할 색조(색상)를 선택합니다. 색상 슬라이더를 활성화하려면 강도가 0보다 커야 합니다."
       },
       "intensity": {
@@ -2178,19 +2211,19 @@
       "basics": "기본 사항",
       "grid": "격자",
       "visibility": "가시성",
-      "environment": "환경 조명",
+      "environment": "환경",
       "misc": "기타",
-      "levels": "레벨(층고)"
+      "levels": "층"
     }
   },
   "SCENE_LEVEL": {
     "Actions": {
       "Add": {
-        "hint": "씬은 하나 이상의 수직 레벨을 지원합니다. 새 레벨을 추가하여 이 씬을 다중 레벨 씬으로 변환하세요.",
-        "label": "레벨 추가"
+        "hint": "장면은 수직으로 여러 층을 가질 수 있습니다. 새 층을 추가하면 이 장면이 다층 장면이 됩니다.",
+        "label": "층 추가"
       },
-      "Edit": "레벨 편집",
-      "Delete": "레벨 삭제"
+      "Edit": "층 편집",
+      "Delete": "층 삭제"
     },
     "FIELDS": {
       "background": {
@@ -2233,14 +2266,14 @@
         "rotation.label": "회전"
       },
       "visibility": {
-        "label": "레벨 가시성",
+        "label": "층 가시성",
         "levels": {
-          "label": "표시되는 레벨",
-          "hint": "이 레벨에서 전체 또는 일부가 보이는 다른 레벨 세트를 구성합니다."
+          "label": "표시되는 층",
+          "hint": "이 층에서 전체 또는 일부가 보이는 다른 층 세트를 구성합니다."
         }
       }
     },
-    "CannotDeleteOnlyLevel": "이 씬에 있는 유일한 레벨은 삭제할 수 없습니다."
+    "CannotDeleteOnlyLevel": "이 장면에 있는 유일한 층은 삭제할 수 없습니다."
   },
   "SCENE_NAVIGATION": {
     "COLLAPSE": "탐색 접기",
@@ -2270,13 +2303,30 @@
     },
     "SSL": {
       "Content": {
-        "Warning": "자체 서명된 인증서는 Foundry Virtual Tabletop 인스턴스에 SSL 암호화를 추가하는 편리한 방법이며, 최신 브라우저 API의 이점을 활용할 수 있게 해줍니다. 그러나 브라우저는 자체 서명된 인증서를 암묵적으로 신뢰하지 않으며, 사용자나 다른 플레이어가 인스턴스에 연결을 시도할 때 눈에 띄는 경고 메시지를 표시합니다.",
-        "Ignore": "이 경고는 무시해도 안전하며, 연결은 여전히 암호화됩니다.",
-        "DoNotShare": "생성된 <code>fvtt-key.pem</code> 파일을 다른 사람과 공유하지 않도록 주의하십시오.",
-        "Continue": "계속하시겠습니까?"
+        "Attempt": "Foundry Virtual Tabletop은 먼저 외부 서비스인 Let's Encrypt에서 인증서를 받으려고 시도합니다. 브라우저가 이 인증서를 자동으로 신뢰하므로 서버에 SSL을 켜는 가장 좋은 방법입니다. 이 인증서를 받으려면 서버에 외부에서 80번 포트로 접속할 수 있어야 하며, 환경에 따라 불가능할 수도 있습니다.",
+        "Fallback": "신뢰할 수 있는 인증서를 받지 못하면 자체 서명 인증서를 대신 발급합니다. 이때도 연결은 암호화되고 최신 브라우저 API를 쓸 수 있지만, 브라우저가 이 인증서를 자동으로 신뢰하지 않아 본인과 플레이어에게 눈에 띄는 경고가 표시됩니다. 이 경고는 무시해도 안전합니다.",
+        "DoNotShare": "Config 폴더에 만들어진 개인 키 파일(<code>-key.pem</code>으로 끝남)을 다른 사람과 공유하지 않도록 주의하세요.",
+        "Terms": "Let's Encrypt에 인증서를 요청하려면 <a href=\"https://letsencrypt.org/repository/\">가입자 약관(Subscriber Agreement)</a>에 동의해야 합니다. 계속하시겠습니까?"
       },
-      "Title": "자체 서명된 인증서 생성",
-      "Tooltip": "SSL 인증서 및 키를 자동으로 (재)생성합니다."
+      "ERRORS": {
+        "CertificateGenerationFailed": "인증서를 만들지 못했습니다. 자세한 내용은 서버 로그를 확인하세요.",
+        "CouldNotBind": "80번 포트 사용 요청이 거부되어 인증 기관의 확인 요청(챌린지)에 응답할 수 없습니다.",
+        "NoCandidates": "인증서를 만들 수 있는 주소 후보를 찾지 못했습니다.",
+        "NoChallenge": "Let's Encrypt가 이 주소에 대해 http-01 챌린지를 제공하지 않았습니다.",
+        "PortUnreachable": "외부에서 80번 포트로 접속할 수 없습니다.",
+        "ProxySSL": "이 서버는 이미 SSL을 처리하는 리버스 프록시 뒤에 있어 SSL 인증서가 필요하지 않습니다."
+      },
+      "RenewalFailed": "관리 중인 SSL 인증서를 갱신하지 못했습니다: {error}",
+      "RenewalFailedInGame": "관리 중인 SSL 인증서를 갱신하지 못했습니다. 당장 문제가 생기지는 않겠지만, 편할 때 설정 화면으로 돌아가 새 인증서를 만들거나 Foundry Virtual Tabletop 서버 관리자에게 문의하세요.",
+      "SelfSigned": "Let's Encrypt 인증서를 받지 못해 자체 서명 인증서를 대신 발급했습니다: {error}",
+      "Title": "인증서 자동 생성",
+      "Tooltip": "SSL 인증서 및 키를 자동으로 (재)생성합니다.",
+      "Trusted": "신뢰할 수 있는 인증서를 받았으며 자동으로 갱신됩니다. 적용하려면 서버를 다시 시작하세요.",
+      "Unlock": {
+        "Title": "자동 갱신 중지",
+        "Tooltip": "이 인증서를 더 이상 자동으로 관리하지 않습니다.",
+        "Warning": "지금은 Foundry Virtual Tabletop이 이 인증서를 관리하며 만료 전에 자동으로 갱신합니다. 계속하면 인증서가 삭제되고 자동 갱신이 멈추며, SSL 인증서를 직접 관리하게 됩니다. 계속하시겠습니까?"
+      }
     },
     "SSLCert": "SSL 인증서",
     "Telemetry": {
@@ -2315,7 +2365,7 @@
       },
       "cssTheme": {
         "label": "기본 월드",
-        "hint": "소프트웨어 시작 시 자동으로 실행할 월드를 선택할 수 있습니다."
+        "hint": "설정 메뉴 화면의 모양을 정하는 테마를 고릅니다."
       },
       "world": {
         "label": "기본 월드",
@@ -2344,7 +2394,7 @@
       },
       "deleteNEDB": {
         "label": "이전 NEDB 파일 삭제",
-        "hint": "버전 11에서는 기존의 NEDB 데이터베이스에서 LevelDB로 전환되었습니다. 이전 데이터는 자동으로 변환되며, 문제 발생 시 복구를 위해 NEDB 파일이 남겨집니다. 이 옵션을 활성화하면 변환 후 NEDB 파일이 자동으로 삭제됩니다. 이 기능은 버전 12부터 기본값으로 적용될 예정입니다."
+        "hint": "버전 11에서 데이터베이스가 예전 방식(NEDB)에서 새 방식(LevelDB)으로 바뀌었습니다. 예전 데이터베이스 파일은 자동으로 새 형식으로 옮겨지고, 되돌리거나 문제를 확인할 때를 대비해 NEDB 파일은 남겨 둡니다. 그만큼 Foundry Virtual Tabletop이 하드 드라이브 공간을 더 씁니다. 이 옵션을 켜면 옮겨진 뒤 NEDB 파일을 자동으로 지웁니다. 버전 12부터는 이것이 기본 동작이 됩니다."
       },
       "hotReload": {
         "label": "패키지 파일 핫 리로드",
@@ -2352,7 +2402,7 @@
       },
       "sslCert": {
         "label": "인증서",
-        "hint": "SSL 암호화를 통해 서버를 보안 연결로 실행하려면 인증서 및 키 파일의 경로를 지정하세요. 경로는 사용자 데이터의 Config 하위 디렉터리를 기준으로 절대 경로나 상대 경로를 사용할 수 있습니다."
+        "hint": "WebRTC(음성·영상 기능)나 WebBluetooth(블루투스 주사위 기능) 같은 최신 브라우저 기능을 쓰려면 SSL(Secure Socket Layer)을 설정해야 합니다. 인증서와 키 파일을 직접 만들어 SSL을 켜거나, 자동으로 만들게 할 수 있습니다. 경로는 절대 경로이거나 사용자 데이터의 Config 폴더 기준 상대 경로입니다. 자세한 내용은 <a href=\"https://foundryvtt.com/article/ssl/\" target=\"_blank\">SSL 인증서</a> 글을 보세요."
       },
       "sslKey.label": "키",
       "awsConfig": {
@@ -2380,13 +2430,13 @@
   "SETTINGS.ShowToolclipsH": "사이드 바에 있는 도구 위에 마우스 커서를 올리면 툴클립이 보이게 설정합니다.",
   "SETTINGS.None": "없음",
   "SETTINGS.AnimVisionN": "토큰 시야 애니메이션",
-  "SETTINGS.AnimVisionL": "토큰 이동 중 시야 및 광원 애니메이션 사용. 비활성화시 저사양 기기의 성능이 향상됩니다. ",
+  "SETTINGS.AnimVisionL": "토큰 이동 애니메이션 중에 토큰의 시야, 빛, 연결된 구역의 변화를 애니메이션으로 보여 줍니다. 끄면 저사양 기기의 성능이 좋아집니다.",
   "SETTINGS.AnimLightN": "광원 애니메이션",
   "SETTINGS.AnimLightL": "광원 애니메이션 허용. 비활성화시 저사양 기기의 성능이 향상됩니다.",
   "SETTINGS.FPSMeterN": "FPS 미터기 표시",
   "SETTINGS.FPSMeterL": "우측 하단에 프레임레이트 미터기를 표시해 초당 프레임 수로 렌더링 성능을 확인할 수 있습니다.",
   "SETTINGS.ResolutionScaleN": "픽셀 해상도 비율 조정",
-  "SETTINGS.ResolutionScaleL": "브라우저의 픽셀 비율에 맞추어 게임 캔버스의 해상도를 조정합니다. 이 설정을 활성화하면 레티나 디스플레이와 같은 고밀도 화소의 디스플레이에서는  해상도가 좋아지지만, 어플리케이션의 성능은 저하될 수 있습니다. 또한, 해상도는 브라우저의 확대/축소 정도나 운영체제의 디스플레이 설정에 영향을 받을 수 있습니다. 이 설정을 비활성화하면 성능은 향상되지만 고밀도 화소 디스플레이의 시각적 품질은 떨어질 수 있습니다.",
+  "SETTINGS.ResolutionScaleL": "브라우저의 픽셀 비율에 맞추어 게임 캔버스의 해상도를 조정합니다. 이 설정을 활성화하면 레티나 디스플레이와 같은 고밀도 화소의 디스플레이에서는  해상도가 좋아지지만, 애플리케이션의 성능은 저하될 수 있습니다. 또한, 해상도는 브라우저의 확대/축소 정도나 운영체제의 디스플레이 설정에 영향을 받을 수 있습니다. 이 설정을 비활성화하면 성능은 향상되지만 고밀도 화소 디스플레이의 시각적 품질은 떨어질 수 있습니다.",
   "SETTINGS.LangN": "언어 설정",
   "SETTINGS.LangL": "Foundry Virtual Tabletop에서 표시될 언어를 변경합니다.",
   "SETTINGS.LClickReleaseN": "좌클릭으로 오브젝트 선택 해제",
@@ -2408,9 +2458,9 @@
   "SETTINGS.PhotosensitiveModeN": "광과민성 모드",
   "SETTINGS.PhotosensitiveModeL": "이 모드를 활성화하면 빛의 깜박거림, 빠른 이동, 반복 애니메이션이나 이펙트를 줄여줍니다.",
   "SETTINGS.MipMapN": "확대 텍스처 안티앨리어싱",
-  "SETTINGS.MipMapL": "저배율 확대 시 스프라이트 텍스처를 안티앨리어싱하는 밉맵을 계산합니다. 이것은 클라이언트 설정으로, 유저마다 다양한 시각적 스타일을 선호할 수 있기 때문입니다.",
+  "SETTINGS.MipMapL": "저배율 확대 시 스프라이트 텍스처를 안티앨리어싱하는 밉맵을 계산합니다. 이것은 클라이언트 설정으로, 사용자마다 다양한 시각적 스타일을 선호할 수 있기 때문입니다.",
   "SETTINGS.PerformanceModeN": "성능 모드",
-  "SETTINGS.PerformanceModeL": "성능 모드를 선택해 캔버스 렌더링 질과 어플리케이션 성능을 최적화하세요. 낮은 성능 모드일 수록 낮은 사양 기기에 적합합니다.",
+  "SETTINGS.PerformanceModeL": "성능 모드를 선택해 캔버스 렌더링 질과 애플리케이션 성능을 최적화하세요. 낮은 성능 모드일 수록 낮은 사양 기기에 적합합니다.",
   "SETTINGS.PerformanceModeLow": "낮음",
   "SETTINGS.PerformanceModeMed": "중간",
   "SETTINGS.PerformanceModeHigh": "높음",
@@ -2428,7 +2478,7 @@
   "SETTINGS.TokenDragPreviewL": "활성화 시 드래그 중 토큰의 시야와 조명을 실시간으로 미리 볼 수 있습니다. 부적절한 메타 플레이를 일으킬 수 있기 때문에 기본적으로 비활성화됩니다.",
   "SETTINGS.PrototypeTokenOverrides": {
     "Name": "프로토타입 토큰 오버라이드",
-    "Label": "프로토타입 오버라이드 설정",
+    "Label": "프로토타입 토큰 덮어쓰기",
     "Hint": "모든 액터에 대한 프로토타입 토큰 데이터의 오버라이드 값을 구성합니다.",
     "Reset": {
       "Label": "기본값으로 재설정",
@@ -2445,16 +2495,16 @@
       "Marker": "턴 마커"
     }
   },
-  "SETTINGS.PermissionReset": "유저 역할 권한 설정을 기본값으로 재설정합니다.",
-  "SETTINGS.PermissionUpdate": "유저 역할 권한 설정이 업데이트 되었습니다.",
+  "SETTINGS.PermissionReset": "사용자 역할 권한 설정을 기본값으로 재설정합니다.",
+  "SETTINGS.PermissionUpdate": "사용자 역할 권한 설정이 업데이트 되었습니다.",
   "SETTINGS.EditorAutosaveN": "에디터 자동저장 주기",
   "SETTINGS.EditorAutosaveH": "각 ProsMirror 에디터가 자동 저장하는 주기를 초 단위로 설정합니다.",
-  "SETTINGS.EnableHighlightDocumentMatches": "컨텐츠 링크 매치하기",
-  "SETTINGS.EnableHighlightDocumentMatchesH": "컨텐츠 링크는 ProseMirror 에디터에서 텍스트에 강조 표시를 하면 그 텍스트와 컨텐츠를 연결시켜줍니다. 활성화 시, 강조 표시된 텍스트에 월드 내의 일치하는 도큐먼트나 컴펜디엄 팩과 연결해주는 링크가 적용됩니다.",
-  "SETTINGS.ReloadPromptTitle": "어플리케이션 새로고침?",
+  "SETTINGS.EnableHighlightDocumentMatches": "콘텐츠 링크 매치하기",
+  "SETTINGS.EnableHighlightDocumentMatchesH": "ProseMirror 편집기에서 텍스트를 강조 표시하면 콘텐츠 링크 후보를 찾습니다. 켜면 강조 표시한 텍스트와 일치하는 문서를 월드나 컴펜디엄 팩에서 찾아 링크로 제안합니다.",
+  "SETTINGS.ReloadPromptTitle": "애플리케이션 새로고침?",
   "SETTINGS.ReloadPromptBody": "변경한 설정 중 몇몇은 새로고침해야 효과가 적용됩니다. 지금 새로고침 할까요?",
   "SETTINGS.GridDiagonalsN": "격자 대각선 칸 설정",
-  "SETTINGS.GridDiagonalsL": "정사각형 격자에서 대각선 거리를 어떻게 측정할지 설정합니다. 괄호 안의 숫자는 대각선 길이를 칸 수로 나타낸 것입니다.",
+  "SETTINGS.GridDiagonalsL": "정사각형 격자와 육각형 격자에서 대각선 거리를 어떻게 잴지 설정합니다. 괄호 안의 숫자는 각 옵션에서 대각선 한 칸의 길이를 격자 칸 수로 나타낸 것입니다.",
   "SETTINGS.GridDiagonalsEquidistant": "등거리 (1)",
   "SETTINGS.GridDiagonalsExact": "정확 (√2)",
   "SETTINGS.GridDiagonalsApproximate": "어림 (1.5)",
@@ -2538,7 +2588,7 @@
     "Modules": "애드온 모듈",
     "Systems": "게임 시스템",
     "GettingStarted": "시작하기",
-    "NoSystemsMessage": "첫 번째 월드를 생성하려면 먼저 <a class=\"system-install\" data-query=\"\" title=\"Game System\">게임 시스템</a>을 설치해야 합니다. 시간을 내어 사용 가능한 시스템을 살펴보고 설치할 시스템을 하나 선택해 주십시오. 원하는 시스템을 모르거나 선호하는 시스템을 사용할 수 없는 경우, <a class=\"system-install\" data-query=\"Simple Worldbuilding\" title=\"Simple Worldbuilding\">Simple Worldbuilding</a> 시스템을 설치하는 것을 권장합니다.",
+    "NoSystemsMessage": "첫 번째 월드를 생성하려면 먼저 <a class=\"system-install\" data-query=\"\" title=\"Game System\">게임 시스템</a>을 설치해야 합니다. 시간을 내어 사용 가능한 시스템을 살펴보고 설치할 시스템을 하나 선택해 주십시오.",
     "NoWorldsMessage": "이제 플레이 방법에 대한 규칙을 제공하는 게임 시스템을 갖추었으니 월드를 만들어야 합니다. 게임 월드는 단발성이든 전체 캠페인이든 게임을 플레이하는 데 사용되는 모든 캐릭터, 시트, 일지 및 지도를 포함하는 공간입니다.",
     "NueWorldDescription": "<p>월드 설정에 대한 자세한 내용은 <a href='https://foundryvtt.com/article/game-worlds/' target='_blank'>월드</a> 문서를 확인하세요.</p>",
     "SeeTutorial": "Foundry Virtual Tabletop 시작에 대한 더 자세한 안내가 필요하시면, <a href=\"https://foundryvtt.com/kb/\" target=\"_blank\" title=\"Knowledge Base\">지식 기반</a>의 <a href=\"https://foundryvtt.com/article/tutorial/\" target=\"_blank\" title=\"Gamemaster Tutorial\">게임 마스터 튜토리얼</a> 시리즈를 참고하시기 바랍니다.",
@@ -2605,7 +2655,7 @@
     "RequireCoreUnknown": "알 수 없는 버전이 필요합니다",
     "RequireCoreDowngrade": "지원되지 않는 코어 버전",
     "LockHint": "패키지를 잠그면 패키지를 제거하거나 업데이트할 수 없습니다.",
-    "FavoritePackage": "Favorite",
+    "FavoritePackage": "즐겨찾기",
     "Verified": "이 버전의 Foundry에 대해 패키지가 확인되었습니다.",
     "ErrorTimeout": "{url}에 대한 요청이 {timeout}초 후에 시간 초과되었습니다",
     "GoBack": "뒤로 가기",
@@ -2649,7 +2699,7 @@
     "PackageName": "패키지 이름",
     "PackageOwnershipUnknown": "소유권 알 수 없음",
     "PackageOwnershipUnknownHint": "foundryvtt.com에서 패키지 사용 권한을 가져올 수 없으므로, 이 패키지의 소유권 여부가 확인되지 않았습니다.",
-    "PackageProtected": "Protected",
+    "PackageProtected": "보호됨",
     "PackageRequiresDowngradeHint": "이 패키지를 설치하려면 Foundry VTT 버전 {vmax}로 다운그레이드해야 합니다.",
     "PackageRequiresDowngradeLabel": "다운그레이드 필요",
     "PackageRequiresUpgradeHint": "이 패키지를 설치하려면 Foundry VTT 버전 {vmin}으로 업그레이드해야 합니다.",
@@ -2749,7 +2799,7 @@
     "Package": "패키지",
     "VersionChange": "버전 변경",
     "WorldMigrationRequiredTitle": "월드 데이터 마이그레이션",
-    "WorldCoreMigrationRequired": "<p>World <strong>{world}</strong>를 실행하면 데이터 모델이 이전 코어 소프트웨어 버전(<code>{oldVersion}</code>)에서 현재 설치된 <strong>{newVersion}</strong>으로 마이그레이션됩니다. </p>.",
+    "WorldCoreMigrationRequired": "<p>월드 <strong>{world}</strong>을(를) 실행하면 데이터 모델이 이전 코어 소프트웨어 버전(<code>{oldVersion}</code>)에서 현재 설치된 <strong>{newVersion}</strong>(으)로 마이그레이션됩니다.</p>",
     "WorldSystemMigrationRequired": "<p>이 월드는 현재 설치된 시스템 버전 <strong>{newVersion}</strong>보다 이전 시스템 버전(<code>{oldVersion}</code>)으로 마지막으로 실행되었으므로 시스템 마이그레이션이 필요할 수 있습니다.</p>",
     "WorldMigrationSystemUnavailable": "<p>설치된 <strong>{system}</strong>(<code>{systemVersion}</code>) 게임 시스템이 이 소프트웨어 버전과 호환되는 것으로 확인되지 않았습니다. 성공적인 마이그레이션을 보장할 수 없습니다.</p>",
     "WorldMigrationDisableModules": "<p>월드를 마이그레이션하기 전에 게임 시스템과 설치된 모듈을 업데이트해야 합니다. 새로운 소프트웨어 세대로 마이그레이션하는 과정에서 모든 모듈과 활성 장면이 비활성화되고 오디오 재생이 중지됩니다. 마이그레이션이 완료된 후 이러한 모듈을 다시 활성화할 수 있습니다.</p>",
@@ -2811,7 +2861,7 @@
       "DeleteSnapshotWarningPl": "<strong>{count}</strong> 스냅샷을 삭제하도록 선택했습니다. 이 작업은 되돌릴 수 없습니다. 계속하시겠습니까?",
       "NoteHint": "선택적으로 참고할 수 있는 메모를 입력합니다.",
       "DiskSpace": "디스크 공간",
-      "DiskSpaceAvailable": "{available} available",
+      "DiskSpaceAvailable": "{available} 사용 가능",
       "DiskSpaceRequired": "{required} 필수",
       "DiskSpaceChecking": "공간 체크 중",
       "DiskSpaceInsufficient": "공간 부족",
@@ -2825,11 +2875,12 @@
       "Restoring": "백업 복원 중",
       "RestoreLatest": "최신 백업 복원",
       "RestoreLatestBackup": "최신 백업 복원",
-      "RestoreBackupWarning": "백업을 복원하면 해당 패키지의 현재 상태가 삭제됩니다. 이 작업은 되돌릴 수 없습니다. 계속하시겠습니까?",
+      "RestoreBackupWarning": "백업을 복원하면 해당 패키지의 현재 상태가 지워집니다. 아래 상자를 체크해 먼저 백업해 두지 않으면 되돌릴 수 없습니다. 계속하시겠습니까?",
       "RestoreBackupWarningNoBackups": "백업을 복원하면 패키지의 현재 상태가 지워집니다. 이 작업은 되돌릴 수 없습니다. 계속하시겠습니까?",
       "RestoreBackupTitle": "{title}에 대한 백업 복원",
       "RestoreBackupFailure": "{title}에 대한 백업을 복원하지 못했습니다. 자세한 내용은 콘솔(F12)을 참조하세요.",
       "RestoreBackupComplete": "{date}에 생성된 백업을 사용하여 {title}을(를) 성공적으로 복원했습니다.",
+      "RestoreBackupConfirmCodeInvalid": "백업 복원을 확인하려면 코드를 정확히 입력해야 합니다.",
       "RestoringSnapshot": "스냅샷 복원 중",
       "RestoreSnapshotFailure": "스냅샷 복원에 실패했습니다. 자세한 내용은 콘솔(F12)을 확인하세요.",
       "RestoreSnapshotComplete": "{date}에 생성된 스냅샷을 성공적으로 복원했습니다.",
@@ -2837,6 +2888,7 @@
       "RestoreSnapshotWarning": "스냅샷을 복원하면 Foundry VTT의 설치 상태가 해당 시점으로 초기화됩니다. 모든 버전 및 월드 상태가 해당 시점으로 되돌아가며, 이 작업은 되돌릴 수 없습니다.",
       "RestoreSnapshotUnchangedPackages": "<strong>1</strong>개의 패키지가 스냅샷 이후에 추가되어 복원 후에도 변경되지 않습니다.",
       "RestoreSnapshotUnchangedPackagesPl": "<strong>{count}</strong>개의 패키지가 스냅샷 이후에 추가되어 복원 후에도 변경되지 않습니다.",
+      "RestoreSnapshotConfirmCodeInvalid": "스냅샷 복원을 확인하려면 코드를 정확히 입력해야 합니다.",
       "SelectAll": "모두 선택",
       "Snapshot": "스냅샷",
       "TakeBackup": "백업 생성",
@@ -2950,11 +3002,11 @@
       "dice": "주사위 굴리기",
       "importer": "콘텐츠 임포터",
       "integration": "외부 통합",
-      "journal": "일지 및 메모",
+      "journal": "저널 및 노트",
       "overhaul": "대대적인 개편 또는 기능 모음",
       "paid-features": "유료 기능 포함",
       "patches": "패치 또는 버그 수정",
-      "sheets": "등장인물 및 아이템 시트",
+      "sheets": "액터 및 아이템 시트",
       "tools": "도구 및 제어 기능",
       "translation": "번역 및 현지화",
       "visuals": "시각 효과",
@@ -2972,7 +3024,7 @@
     "UpdateCheckTimedOut": "업데이트 체크 시간 초과",
     "WarmCacheTimedOut": "워밍업 패키지 캐시 시간 초과",
     "Lock": "잠금 {type}",
-    "Locked": "Locked",
+    "Locked": "잠김",
     "Unlock": "{type} 잠금 해제",
     "Unlocked": "잠금 해제됨",
     "Favorite": "즐겨찾기 추가",
@@ -2988,7 +3040,7 @@
     "ModuleCreateHint": "이 양식을 사용하여 여러 월드에서 공유하거나 다른 사용자에게 배포할 수 있도록 패키징할 수 있는 모듈을 생성할 수 있습니다. 이 양식은 가능한 패키지 구성의 하위 집합을 지원합니다. 패키지를 생성한 후에는 JSON 매니페스트 파일을 수정하여 패키지를 추가로 관리하고 편집할 수 있습니다.",
     "ModuleCreateSuccess": "이제 사용할 수 있는 새 모듈 \"{id}\"를 생성했습니다!",
     "ModuleCreateErrorAlreadyExists": "모듈 \"{id}\"가 이미 존재합니다! 다른 패키지 식별자를 선택하세요.",
-    "ConfigTitle": "Module: {module}",
+    "ConfigTitle": "모듈: {module}",
     "NewModuleTitle": "내 새 모듈",
     "ModuleEdit": "모듈 편집",
     "ModuleEditHint": "이 양식을 사용하여 모듈 생성 데이터의 속성을 업데이트할 수 있습니다.",
@@ -3070,7 +3122,7 @@
           "type.label": "문서 유형",
           "system": {
             "label": "필수 시스템",
-            "hint": "배우(Actor), 아이템(Item), 어드벤처(Adventure) 컴펜디엄 팩은 어떤 게임 시스템을 위한 것인지 명시해야 합니다."
+            "hint": "액터, 아이템, 어드벤처 컴펜디엄 팩(액터나 아이템이 들어 있는 팩)은 어떤 게임 시스템을 위한 것인지 밝혀야 합니다."
           }
         }
       },
@@ -3099,21 +3151,22 @@
     "HeaderDetails": "게임 세부사항",
     "HeaderWorld": "월드 설명",
     "NextSession": "다음 세션",
-    "SelectUser": "유저 선택",
-    "UserKey": "유저 비밀번호",
+    "SelectUser": "사용자 선택",
+    "UserKey": "사용자 비밀번호",
     "AuthAdmin": "서버 관리자로 인증되었습니다.",
     "AuthRequired": "서버 관리자로 인증해야 합니다.",
-    "ErrorMustSelectUser": "로그인할 유저를 선택해야 합니다.",
-    "ErrorUserDoesNotExist": "\"{user}\" 유저가 존재하지 않습니다!",
-    "ErrorInvalidPassword": "{user} 유저의 잘못된 비밀번호를 입력했습니다!",
-    "ErrorBanned": "{user} 유저는 이 월드에 접근할 수 있는 권한이 없습니다!",
+    "ErrorMustSelectUser": "로그인할 사용자를 선택해야 합니다.",
+    "ErrorUserDoesNotExist": "\"{user}\" 사용자가 존재하지 않습니다!",
+    "ErrorInvalidPassword": "{user} 사용자의 잘못된 비밀번호를 입력했습니다!",
+    "ErrorTooManyAttempts": "{user}의 로그인 실패가 너무 많습니다. 몇 분 뒤에 다시 시도하세요.",
+    "ErrorBanned": "{user} 사용자는 이 월드에 접근할 수 있는 권한이 없습니다!",
     "LoginSuccess": "{user} 로 로그인에 성공했습니다. 게임에 참가합니다!",
     "WorldPendingSetup": "이 월드는 아직 준비되지 않았습니다. 게임 마스터가 로그인하여 설정을 완료할 때까지 기다린 후 참여를 시도해 주세요."
   },
   "SHEETS.ConfigureSheet": "시트 설정",
   "SHEETS.ConfigureTitle": "{prefix}: 시트 구성",
   "SHEETS.ThisSheet": "이 시트",
-  "SHEETS.Defaults": "Defaults",
+  "SHEETS.Defaults": "기본값",
   "SHEETS.DefaultSheet": "기본 시트",
   "SHEETS.DefaultDocumentSheet": "기본 {document} 시트",
   "SHEETS.DocumentSheetHint": "이 문서에 할당할 시트 타입을 골라 덮어쓰기합니다.",
@@ -3121,7 +3174,7 @@
   "SHEETS.DocumentSheetPrivate": "이 {type} 시트를 볼 수 있는 권한이 없습니다.",
   "SHEETS.Save": "시트 설정 저장",
   "SHEETS.FormNavLabel": "폼 탭 내비게이션",
-  "SHEETS.Theme": "Theme",
+  "SHEETS.Theme": "테마",
   "SHEETS.ThemeHint": "각 시트에 모든 테마를 사용할 수 있는 것은 아닙니다.",
   "SOUND": {
     "ConfigTitle": "환경음 설정",
@@ -3156,7 +3209,7 @@
   "FOLDER.ExportWarningNone": "{type} 문서를 내보낼 수 있는, 잠금 해제된 컴펜디엄 팩이 없습니다.",
   "FOLDER.ExportExistingFolder": "기존 폴더",
   "FOLDER.ExportNewFolder": "새로운 폴더",
-  "FOLDER.Exporting": "{type}을/를 Compendium {compendium}로 내보내고 있습니다.",
+  "FOLDER.Exporting": "{type}을(를) 컴펜디엄 {compendium}(으)로 내보내는 중입니다.",
   "FOLDER.ExportDone": "{type} 을/를 {compendium} 컴펜디엄으로 내보내기 완료.",
   "FOLDER.CreateTable": "굴림표 생성",
   "FOLDER.CreateTableConfirm": {
@@ -3187,14 +3240,14 @@
     "Legend": "소유권 범례",
     "Save": "변경 사항 저장"
   },
-  "PERMISSION.Title": "유저 권한 설정",
+  "PERMISSION.Title": "사용자 권한 설정",
   "PERMISSION.Configure": "권한 설정",
   "PERMISSION.ConfigureLabel": "권한 설정 열기",
-  "PERMISSION.ConfigureHint": "각 역할의 유저에게 허용할 기능을 세부 조정합니다.",
-  "PERMISSION.Instructions": "유저 역할에 따라 실행할 수 있는 기능을 설정합니다. 게임 마스터 유저의 일부 기능은 비허용할 수 없습니다. 일부 변경 내용은 게임을 새로고침하기 전까지 적용되지 않을 수 있습니다.",
+  "PERMISSION.ConfigureHint": "각 역할의 사용자에게 허용할 기능을 세부 조정합니다.",
+  "PERMISSION.Instructions": "사용자 역할에 따라 실행할 수 있는 기능을 설정합니다. 게임 마스터 사용자의 일부 기능은 비허용할 수 없습니다. 일부 변경 내용은 게임을 새로고침하기 전까지 적용되지 않을 수 있습니다.",
   "PERMISSION.Permission": "권한",
   "PERMISSION.Setting": "권한",
-  "PERMISSION.Permissions": "유저 역할 권한",
+  "PERMISSION.Permissions": "사용자 역할 권한",
   "PERMISSION.Reset": "기본값으로 초기화",
   "PERMISSION.Submit": "설정 저장",
   "PERMISSION.BroadcastAudio": "마이크 송출 허용",
@@ -3204,7 +3257,7 @@
   "PERMISSION.ActorCreate": "새 액터 생성",
   "PERMISSION.ActorCreateHint": "이 역할의 플레이어가 월드에 새 액터를 생성할 수 있도록 허용합니다.",
   "PERMISSION.CardsCreate": "카드 생성",
-  "PERMISSION.CardsCreateHint": "이 역할인 유저는 월드에 새로운 카드 도큐먼트를 생성할 수 있다.",
+  "PERMISSION.CardsCreateHint": "이 역할인 사용자는 월드에 새로운 카드 문서를 생성할 수 있다.",
   "PERMISSION.DrawingCreate": "그리기 도구 사용",
   "PERMISSION.DrawingCreateHint": "이 역할의 플레이어가 그리기 도구로 그림을 생성할 수 있도록 허용합니다.",
   "PERMISSION.ItemCreate": "새 아이템 생성",
@@ -3212,33 +3265,33 @@
   "PERMISSION.FilesBrowse": "파일 탐색기 열람",
   "PERMISSION.FilesBrowseHint": "이 역할의 플레이어가 파일 탐색기에서 사용 가능한 파일을 열람할 수 있도록 허용합니다.",
   "PERMISSION.FilesUpload": "새 파일 업로드",
-  "PERMISSION.FilesUploadHint": "이 역할의 플레이어가 파일 탐색기에서 서버에 새 컨텐츠를 업로드할 수 있도록 허용합니다.",
+  "PERMISSION.FilesUploadHint": "이 역할의 플레이어가 파일 탐색기에서 서버에 새 콘텐츠를 업로드할 수 있도록 허용합니다.",
   "PERMISSION.JournalCreate": "저널 엔트리 생성",
   "PERMISSION.JournalCreateHint": "이 역할의 플레이어가 저널 사이드바에서 새 저널 엔트리를 생성할 수 있도록 허용합니다.",
-  "PERMISSION.MacroScript": "스크립트 매크로 사용",
-  "PERMISSION.MacroScriptHint": "이 역할의 플레이어가 API에 접근하는 자바스크립트 매크로를 사용할 수 있도록 허용합니다.",
+  "PERMISSION.MacroScript": "스크립트 매크로 수정 및 스크립트 구역 동작 실행",
+  "PERMISSION.MacroScriptHint": "이 역할의 사용자가 Foundry VTT API에 접근하는 자바스크립트 매크로를 만들고, 수정하고, 삭제하며, 스크립트 구역 동작을 실행할 수 있도록 허용합니다.",
   "PERMISSION.ManualRolls": "수동 굴림 만들기",
   "PERMISSION.ManualRollsHint": "이 역할을 가진 사용자에게 수동으로 굴림을 입력할 수 있는 옵션을 허용합니다.",
   "PERMISSION.MessageWhisper": "비공개 귓속말 보내기",
   "PERMISSION.MessageWhisperHint": "이 역할의 플레이어가 게임 마스터가 볼 수 없는 비공개 귓속말을 보낼 수 있도록 허용합니다.",
   "PERMISSION.NoteCreate": "맵 노트 생성",
-  "PERMISSION.NoteCreateHint": "이 역할을 가진 유저가 자신이 소유한 저널 문서 항목에서 노트를 생성할 수 있도록 허용합니다.",
+  "PERMISSION.NoteCreateHint": "이 역할을 가진 사용자가 자신이 소유한 저널 문서 항목에서 노트를 생성할 수 있도록 허용합니다.",
   "PERMISSION.PingCanvas": "캔버스 핑",
-  "PERMISSION.PingCanvasHint": "이 역할을 가진 유저는 핑 애니메이션을 이용해 캔버스 위의 특정 지점을 가리킬 수 있습니다.",
-  "PERMISSION.PlaylistCreate": "플레이리스트 생성",
-  "PERMISSION.PlaylistCreateHint": "이 역할인 유저가 월드에 새로운 플레이리스트를 생성하도록 허용합니다.",
-  "PERMISSION.RegionCreate": "영역 생성",
+  "PERMISSION.PingCanvasHint": "이 역할을 가진 사용자는 핑 애니메이션을 이용해 캔버스 위의 특정 지점을 가리킬 수 있습니다.",
+  "PERMISSION.PlaylistCreate": "재생 목록 생성 및 제어",
+  "PERMISSION.PlaylistCreateHint": "이 역할의 사용자가 월드에 새 재생 목록을 만들고, 자신이 소유한 재생 목록을 제어할 수 있도록 허용합니다.",
+  "PERMISSION.RegionCreate": "구역 생성",
   "PERMISSION.RegionCreateHint": "이 역할을 가진 사용자가 영역을 생성할 수 있도록 허용합니다.",
   "PERMISSION.SettingsModify": "환경 설정 변경",
   "PERMISSION.SettingsModifyHint": "이 역할의 플레이어가 게임 설정을 변경하고 모듈을 켜고 끌 수 있도록 허용합니다.",
   "PERMISSION.ShowCursor": "마우스 커서 표시",
-  "PERMISSION.ShowCursorHint": "유저가 캔버스의 어느 지점을 보고 있는지 알려주는 플레이어 마우스 커서 위치를 표시합니다.",
+  "PERMISSION.ShowCursorHint": "사용자가 캔버스의 어느 지점을 보고 있는지 알려주는 플레이어 마우스 커서 위치를 표시합니다.",
   "PERMISSION.ShowRuler": "거리 측정 표시",
   "PERMISSION.ShowRulerHint": "거리 측정 도구로 거리를 재는 것을 다른 플레이어에게도 보여줍니다.",
   "PERMISSION.TokenCreate": "새 토큰 생성",
   "PERMISSION.TokenCreateHint": "이 역할의 플레이어가 캔버스 위에 자신이 소유한 액터의 토큰을 배치할 수 있도록 허용합니다.",
   "PERMISSION.TokenDelete": "토큰 삭제",
-  "PERMISSION.TokenDeleteHint": "이 역할의 유저는 게임 캔버스 위의, 자신이 소유한 액터의 토큰을 삭제할 수 있습니다.",
+  "PERMISSION.TokenDeleteHint": "이 역할의 사용자는 게임 캔버스 위의, 자신이 소유한 액터의 토큰을 삭제할 수 있습니다.",
   "PERMISSION.TokenConfigure": "토큰 설정",
   "PERMISSION.TokenConfigureHint": "이 역할의 플레이어가 자신이 소유한 토큰의 설정을 변경할 수 있도록 허용합니다.",
   "PERMISSION.WallDoors": "문 열고 닫기",
@@ -3257,9 +3310,9 @@
   "REGION": {
     "TABS": {
       "appearance": "모양",
-      "shapes": "모양",
+      "shapes": "도형",
       "placement": "배치",
-      "behaviors": "행동"
+      "behaviors": "동작"
     },
     "SECTIONS": {
       "restriction": "벽 제한"
@@ -3271,54 +3324,62 @@
         "placeholder": "무작위 색상"
       },
       "shapes": {
-        "label": "모양",
-        "hint": "이 구역의 모양을 설정합니다."
+        "label": "도형",
+        "hint": "이 구역의 도형을 설정합니다."
       },
       "elevation": {
-        "label": "높이",
-        "hint": "이 구역이 적용되는 높이 범위를 지정합니다.",
+        "label": "고도",
+        "hint": "이 구역이 적용되는 고도 범위를 지정합니다.",
         "bottom": {
           "label": "하한",
-          "hint": "높이 범위의 하단 값입니다."
+          "hint": "고도 범위의 하단 값입니다."
         },
         "top": {
           "label": "상한",
-          "hint": "높이 범위의 상단 값입니다."
+          "hint": "고도 범위의 상단 값입니다."
         },
         "topInclusive": {
           "label": "상단 포함",
-          "hint": "상단이 높이 범위에 포함됩니까?"
+          "hint": "상단이 고도 범위에 포함됩니까?"
         }
       },
       "attachment": {
         "token": {
           "label": "연결된 토큰",
-          "hint": "이 영역이 연결된 토큰입니다. 이 토큰이 이동하면 영역도 함께 이동합니다."
+          "hint": "이 구역이 연결된 토큰입니다. 이 토큰이 이동하면 구역도 함께 이동합니다."
         }
       },
       "restriction": {
         "enabled": {
           "label": "제한됨",
-          "hint": "이 영역의 모양이 벽에 의해 제한되는지 여부를 설정합니다."
+          "hint": "이 구역의 도형이 벽에 의해 제한되는지 여부를 설정합니다."
         },
         "type.label": "제한 대상",
         "priority.label": "우선순위 임계값"
       },
       "behaviors": {
-        "label": "행동",
-        "hint": "이 구역에서 실행될 특정 행동을 정의합니다."
+        "label": "동작",
+        "hint": "이 구역에서 실행될 특정 동작을 정의합니다."
       },
       "visibility": {
         "label": "표시 범위",
         "hint": "이 구역을 누구에게 표시할지 설정합니다."
       },
+      "hidden": {
+        "label": "숨김",
+        "hint": "플레이어에게서 이 구역을 숨기고 구역 동작을 멈춥니다."
+      },
+      "locked": {
+        "label": "잠금",
+        "hint": "캔버스 조작과 팔레트 편집을 막고, 표시 설정이 잠금 해제된 구역만 보이게 되어 있으면 이 구역을 숨깁니다."
+      },
       "highlightMode": {
         "label": "강조 표시 모드",
-        "hint": "영역이 차지하는 실제 모양을 강조 표시할지, 아니면 격자 공간을 강조 표시할지 설정합니다."
+        "hint": "구역이 차지하는 실제 도형을 강조 표시할지, 아니면 격자 공간을 강조 표시할지 설정합니다."
       },
       "displayMeasurements": {
         "label": "치수 표시",
-        "hint": "영역에 대한 치수를 표시할지 여부를 설정합니다."
+        "hint": "구역에 대한 치수를 표시할지 여부를 설정합니다."
       }
     },
     "ACTIONS": {
@@ -3326,20 +3387,20 @@
       "update": "구역 수정",
       "delete": "구역 삭제",
       "behaviorAdd": "동작 추가",
-      "behaviorEdit": "행동 수정",
-      "behaviorDelete": "행동 삭제",
-      "behaviorEnable": "행동 활성화",
-      "behaviorDisable": "행동 비활성화"
+      "behaviorEdit": "동작 수정",
+      "behaviorDelete": "동작 삭제",
+      "behaviorEnable": "동작 활성화",
+      "behaviorDisable": "동작 비활성화"
     },
     "VISIBILITY": {
       "LAYER_UNLOCKED": {
-        "label": "잠금 해제 시 영역 레이어에서만"
+        "label": "잠금 해제 시 구역 레이어에서만"
       },
       "LAYER": {
         "label": "구역 레이어에서만"
       },
       "GAMEMASTER": {
-        "label": "게임마스터만 항상"
+        "label": "게임 마스터만 항상"
       },
       "OBSERVER": {
         "label": "관찰자에게는 항상"
@@ -3350,7 +3411,7 @@
     },
     "HIGHLIGHT_MODES": {
       "shapes": {
-        "label": "실제 모양"
+        "label": "실제 도형"
       },
       "coverage": {
         "label": "덮인 격자 공간"
@@ -3368,25 +3429,25 @@
         "label": "구역 경계 수정됨"
       },
       "regionAnimation": {
-        "label": "영역 애니메이션 상태 변경"
+        "label": "구역 애니메이션 상태 변경"
       },
       "behaviorActivated": {
-        "label": "행동이 활성화됨"
+        "label": "동작이 활성화됨"
       },
       "behaviorDeactivated": {
-        "label": "행동이 비활성화됨"
+        "label": "동작이 비활성화됨"
       },
       "behaviorViewed": {
-        "label": "행동이 표시됨"
+        "label": "동작이 표시됨"
       },
       "behaviorUnviewed": {
-        "label": "행동 표시 해제됨"
+        "label": "동작 표시 해제됨"
       },
       "tokenEnter": {
         "label": "토큰이 구역 내에 들어옴"
       },
       "tokenExit": {
-        "label": "토근이 구역 밖으로 나감"
+        "label": "토큰이 구역 밖으로 나감"
       },
       "tokenMoveIn": {
         "label": "구역 내로 토큰 이동"
@@ -3416,7 +3477,7 @@
         "label": "토큰이 라운드를 종료함"
       }
     },
-    "Behavior": "행동",
+    "Behavior": "동작",
     "LEGEND": {
       "control": "구역 제어",
       "config": "구역 설정",
@@ -3427,40 +3488,40 @@
       "lock": "구역 잠금",
       "title": "구역 관리",
       "unlock": "구역 잠금해제",
-      "elevationBottom": "높이 (최하단)",
-      "elevationTop": "높이 (최상단)"
+      "elevationBottom": "고도 (아래)",
+      "elevationTop": "고도 (위)"
     },
     "SHEET": {
       "title": "구역 설정"
     },
     "NOTIFICATIONS": {
-      "PlacedRegionRotationNotAllowed": "배치된 영역의 도형을 회전할 수 없습니다.",
-      "CopiedShape": "영역 도형을 복사했습니다.",
-      "CutShape": "영역 도형을 잘랐습니다.",
-      "PastedShape": "영역 도형을 붙여넣었습니다.",
-      "PastedShapeWithoutControlledRegion": "도형을 붙여넣을 수 있는 영역을 제어하고 있지 않습니다."
+      "PlacedRegionRotationNotAllowed": "배치된 구역의 도형을 회전할 수 없습니다.",
+      "CopiedShape": "구역 도형을 복사했습니다.",
+      "CutShape": "구역 도형을 잘랐습니다.",
+      "PastedShape": "구역 도형을 붙여넣었습니다.",
+      "PastedShapeWithoutControlledRegion": "도형을 붙여넣을 수 있는 구역을 제어하고 있지 않습니다."
     },
     "TOOLTIPS": {
-      "CannotChangeLevelsIfAttached": "영역은 연결된 토큰과 동일한 레벨에 있어야 합니다.",
-      "CannotSelectMultipleLevelsIfRestricted": "이 지역은 제한 상태인 동안 여러 레벨에 포함될 수 없습니다.",
-      "CannotEnableRestriction": "이 지역은 두 개 이상의 레벨에 포함되어 있으므로 제한할 수 없습니다."
+      "CannotChangeLevelsIfAttached": "구역은 연결된 토큰과 동일한 층에 있어야 합니다.",
+      "CannotSelectMultipleLevelsIfRestricted": "이 구역은 제한 상태인 동안 여러 층에 포함될 수 없습니다.",
+      "CannotEnableRestriction": "이 구역은 두 개 이상의 층에 포함되어 있으므로 제한할 수 없습니다."
     }
   },
   "BEHAVIOR": {
     "SECTIONS": {
-      "identity": "행동 이름",
-      "status": "행동 상태"
+      "identity": "동작 이름",
+      "status": "동작 상태"
     },
     "FIELDS": {
       "disabled": {
         "label": "비활성화",
-        "hint": "행동을 일시적으로 비활성화할 때 체크합니다."
+        "hint": "동작을 일시적으로 비활성화할 때 체크합니다."
       }
     },
     "ACTIONS": {
-      "create": "구역 행동 생성",
-      "update": "구역 행동 수정",
-      "delete": "구역 행동 삭제"
+      "create": "구역 동작 생성",
+      "update": "구역 동작 수정",
+      "delete": "구역 동작 삭제"
     },
     "TYPES": {
       "base": {
@@ -3470,11 +3531,11 @@
         "FIELDS": {
           "events": {
             "label": "이벤트",
-            "hint": "이 이벤트가 만족되면 이 행동을 실행합니다."
+            "hint": "이 이벤트가 만족되면 이 동작을 실행합니다."
           },
           "once": {
             "label": "한 번만 실행",
-            "hint": "최초 한 번 실행된 후 이 행동을 비활성화합니다."
+            "hint": "최초 한 번 실행된 후 이 동작을 비활성화합니다."
           }
         }
       },
@@ -3482,15 +3543,15 @@
         "FIELDS": {
           "mode": {
             "label": "모드",
-            "hint": "이 구역에서 어둠 레벨을 어떻게 조정할지에 관한 내용입니다. 이 행동은 장면의 전역 조명 기준치 값을 참조합니다. 만약 구역의 총 어둠 레벨값이 전역 조명 기준치 값을 넘으면, 이 구역 안만 전역 조명이 닿지 않습니다."
+            "hint": "구역 안에서 어둠 수준을 어떻게 바꿀지 정합니다. 이 동작은 장면의 전역 조명 기준치를 따릅니다. 어떤 곳의 어둠 수준 합계가 기준치를 넘으면 그곳에서는 전역 조명이 적용되지 않습니다."
           },
           "modifier": {
             "label": "수정치",
-            "hint": "모드에 따라 어둠 레벨에 적용될 수정치입니다."
+            "hint": "모드에 따라 어둠 수준에 적용될 수정치입니다."
           },
           "blur": {
             "label": "흐림",
-            "hint": "어둠 레벨이 모양의 경계선에서 서서히 변하도록 하거나, 경계선에 딱 맞추어 변하도록 합니다."
+            "hint": "어둠 수준이 모양의 경계선에서 서서히 변하도록 하거나, 경계선에 딱 맞추어 변하도록 합니다."
           }
         },
         "MODES": {
@@ -3509,7 +3570,7 @@
         "FIELDS": {
           "effects": {
             "label": "효과",
-            "hint": "해당 지역 내의 토큰에 적용되는 효과입니다."
+            "hint": "해당 구역 내의 토큰에 적용되는 효과입니다."
           }
         }
       },
@@ -3517,10 +3578,10 @@
         "FIELDS": {
           "movementActions": {
             "label": "허용된 이동 행동",
-            "hint": "토큰이 레벨을 변경하기 위해 사용할 수 있는 이동 행동을 정의합니다. 선택된 행동이 없으면 모든 이동 행동이 허용됩니다."
+            "hint": "토큰이 층을 변경하기 위해 사용할 수 있는 이동 행동을 정의합니다. 선택된 행동이 없으면 모든 이동 행동이 허용됩니다."
           }
         },
-        "Level": "이동 대상 레벨",
+        "Level": "이동 대상 층",
         "MovementAction": "이동 행동",
         "Confirm": "{token}을 {level}로 이동하시겠습니까?",
         "ConfirmSelect": "{token}을 이동할 레벨을 선택하십시오.",
@@ -3539,7 +3600,7 @@
           "sound.label": "소리 제한",
           "occlusion": {
             "label": "가림",
-            "hint": "제어되거나 감지된 토큰이 표면 아래에 있을 때, “표면” 가림 모드를 사용하는 타일은 해당 표면 위나 그 위에 위치할 경우 배경 및 전경 텍스처와 마찬가지로 희미해집니다. 3차원 영역의 최상단에 위치한 표면의 경우, 토큰이 해당 영역의 바닥 고도 위나 그 위에 있을 때만 희미해짐 효과가 적용됩니다. 영역 위에 마우스를 올리거나 “객체 강조 표시” 키 바인딩을 누르면 이 효과가 발동됩니다."
+            "hint": "제어하거나 감지한 토큰이 표면 아래에 있으면, \"표면\" 가림 모드를 쓰는 타일 중 그 표면과 같은 높이이거나 더 위에 있는 것이 배경·전경 텍스처처럼 흐려집니다. 3차원 구역의 맨 위에 있는 표면은 토큰이 구역의 바닥 고도와 같거나 더 위에 있을 때만 흐려집니다. 구역 위에 마우스를 올리거나 \"객체 강조 표시\" 키를 눌러도 이 효과가 나타납니다."
           },
           "exposure": {
             "label": "높은 표면 드러내기",
@@ -3547,7 +3608,7 @@
           },
           "culling": {
             "label": "토큰 제거",
-            "hint": "GM 뷰에서 현재 표시된 레벨 외부에 있거나 토큰 시야가 비활성화된 경우, 제어되지 않는 토큰을 숨깁니다. 배경에 있는 표면은 그 아래에 있는 토큰을 숨기고, 전경에 있는 표면은 그 위나 그 위에 있는 토큰을 숨깁니다."
+            "hint": "GM 화면이나 토큰 시야가 꺼져 있을 때, 지금 보고 있는 층 밖의 제어하지 않는 토큰을 숨깁니다. 배경에 있는 표면은 그 아래의 토큰을, 전경에 있는 표면은 그와 같은 높이이거나 더 위에 있는 토큰을 숨깁니다."
           }
         },
         "PLACEMENTS": {
@@ -3564,7 +3625,7 @@
           },
           "text": {
             "label": "텍스트",
-            "hint": "이 행동이 발동될 때 표시되는 텍스트입니다."
+            "hint": "이 동작이 발동될 때 표시되는 텍스트입니다."
           },
           "visibility": {
             "label": "표시 대상",
@@ -3573,7 +3634,7 @@
         },
         "VISIBILITY_MODES": {
           "GAMEMASTER": {
-            "label": "게임마스터"
+            "label": "게임 마스터"
           },
           "OBSERVER": {
             "label": "관전자"
@@ -3614,11 +3675,11 @@
         "FIELDS": {
           "destinations": {
             "label": "목적지",
-            "hint": "토큰이 이 영역으로 이동되면 순간이동되는 목적지 영역입니다. 여러 목적지 영역이 설정된 경우, 선택이 허용되거나 이 순간이동기가 노출되어 있거나 토큰을 이동시킨 사용자가 GM인 경우가 아니라면 그중 하나가 무작위로 선택됩니다."
+            "hint": "토큰이 이 구역으로 이동되면 순간이동되는 목적지 구역입니다. 여러 목적지 구역이 설정된 경우, 선택이 허용되거나 이 순간이동기가 노출되어 있거나 토큰을 이동시킨 사용자가 GM인 경우가 아니라면 그중 하나가 무작위로 선택됩니다."
           },
           "placement": {
             "label": "배치",
-            "hint": "목적지 지역 내 토큰의 배치 위치를 선택합니다."
+            "hint": "목적지 구역 내 토큰의 배치 위치를 선택합니다."
           },
           "snap": {
             "label": "스냅",
@@ -3626,7 +3687,7 @@
           },
           "choice": {
             "label": "선택 허용",
-            "hint": "토큰을 이동시킨 사용자가 텔레포트를 실행할지 여부를 선택할 수 있도록 허용합니다."
+            "hint": "토큰을 이동시킨 사용자가 순간이동할지 고를 수 있게 합니다. 목적지 구역이 여러 개라면, 이 순간이동기가 공개되어 있거나 사용자가 GM일 때 목적지 구역도 고를 수 있습니다."
           },
           "revealed": {
             "label": "공개",
@@ -3634,7 +3695,7 @@
           },
           "dialog.revealed": {
             "label": "대화상자 (공개 시)",
-            "hint": "목적지가 공개되었거나 사용자가 GM인 경우 확인 대화창에 표시되는 텍스트입니다. {token}은 토큰의 이름으로 대체됩니다. {region}은 이 텔레포터에 여러 목적지가 없는 한 목적지 지역의 이름으로 대체됩니다. {scene}는 이 텔레포터가 서로 다른 장면에 목적지를 가지고 있지 않은 한 목적지 장면의 이름으로 대체됩니다."
+            "hint": "목적지가 공개되었거나 사용자가 GM인 경우 확인 대화창에 표시되는 텍스트입니다. {token}은 토큰의 이름으로 대체됩니다. {region}은 이 텔레포터에 여러 목적지가 없는 한 목적지 구역의 이름으로 대체됩니다. {scene}는 이 텔레포터가 서로 다른 장면에 목적지를 가지고 있지 않은 한 목적지 장면의 이름으로 대체됩니다."
           },
           "dialog.unrevealed": {
             "label": "대화창 (비공개)",
@@ -3666,12 +3727,12 @@
       "toggleBehavior": {
         "FIELDS": {
           "enable": {
-            "label": "행동 활성화",
-            "hint": "이벤트 중 하나가 발생하면 이 행동을 실행합니다."
+            "label": "동작 활성화",
+            "hint": "이벤트 중 하나가 발생하면 이 동작을 실행합니다."
           },
           "disable": {
-            "label": "행동 비활성화",
-            "hint": "이벤트 중 하나가 발생하면 이 행동을 비활성화합니다."
+            "label": "동작 비활성화",
+            "hint": "이벤트 중 하나가 발생하면 이 동작을 비활성화합니다."
           }
         }
       }
@@ -3709,7 +3770,7 @@
   "SIDEBAR.Wiki": "Foundry VTT 커뮤니티 위키",
   "SIDEBAR.ACTIONS.CREATE": {
     "ActiveEffect": "활성 효과 생성",
-    "Actor": "캐릭터 생성",
+    "Actor": "액터 생성",
     "Adventure": "어드벤처 생성",
     "Cards": "카드 더미 생성",
     "Compendium": "컴펜디엄 생성",
@@ -3717,46 +3778,53 @@
     "Item": "아이템 생성",
     "JournalEntry": "저널 항목 생성",
     "Macro": "매크로 생성",
-    "Playlist": "재생목록 생성",
+    "Playlist": "재생 목록 생성",
     "RollTable": "굴림표 생성",
     "Scene": "장면 생성"
   },
   "SIDEBAR.COMPENDIUM.LABELS": {
-    "Ownership": "기본이 아닌 소유권",
+    "Ownership": "플레이어에게 숨김",
     "Locked": "잠금됨"
   },
   "SIDEBAR.PLACEABLES": {
     "ACTIONS": {
-      "ChangeLevel": "레벨 변경",
+      "ChangeLevel": "층 변경",
       "Clear": "지우기",
       "Hidden": "숨김",
       "Hide": "숨기기",
-      "InLevel": "레벨에 포함",
+      "InLevel": "층에 포함",
       "Lock": "잠금",
       "Locked": "잠금",
-      "NotInLevel": "레벨에 포함되지 않음",
+      "NotInLevel": "층에 포함되지 않음",
       "Show": "표시",
       "Unlock": "잠금 해제",
       "Unlocked": "잠금 해제됨",
       "Visible": "표시됨"
     },
     "Categories": {
+      "Player": "플레이어 소유",
+      "Gamemaster": "게임 마스터 소유",
       "NoAuthor": "작성자 없음",
-      "NoLevel": "레벨 없음"
+      "NoLevel": "층 없음"
     },
     "Meta": {
       "empty": "비어 있음",
       "visible": "일부 플레이어에게 표시됨",
       "hidden": "플레이어에게 숨김",
+      "attachedToToken": "토큰에 연결됨",
+      "attachedToHiddenToken": "숨긴 토큰에 연결됨",
       "locked": "잠김"
     },
     "Filter": {
       "ACTIONS": {
         "Clear": "지우기"
       },
+      "Any": "상관없음",
+      "Yes": "네",
+      "No": "아니오",
       "Bottom": "하단",
       "Title": "고급 필터",
-      "Level": "레벨별로 필터링",
+      "Level": "층별로 필터링",
       "Tooltip": "고급 필터. 마우스 오른쪽 버튼을 클릭하여 지우세요.",
       "Top": "상단",
       "Viewed": "조회된 항목만"
@@ -3810,7 +3878,7 @@
     "CopyReport": "클립보드에 보고서 복사하기",
     "ReportCopied": "보고서 복사",
     "OS": "OS",
-    "Client": "Client",
+    "Client": "클라이언트",
     "Screen": "화면 크기",
     "Viewport": "뷰포트 크기",
     "Dimensions": "{width} × {height}",
@@ -3831,7 +3899,7 @@
     "GenerateFullReport": "전체 보고서 생성",
     "GenerateFullReportHint": "전체 보고서에는 설치된 모듈 및 개요에 대한 자세한 정보가 포함되어 있으며 생성하는 데 다소 시간이 걸릴 수 있습니다.",
     "WorldData": "월드 데이터",
-    "CompendiumData": "개요 데이터",
+    "CompendiumData": "컴펜디엄 데이터",
     "ActiveModules": "활성 모듈",
     "Errors": "오류",
     "Warnings": "경고",
@@ -3843,8 +3911,8 @@
     }
   },
   "TABLE": {
-    "AnimateSetting": "굴림 테이블 애니메이션 적용하기",
-    "AnimateSettingHint": "롤 테이블에서 그릴 때 룰렛 스타일의 애니메이션을 표시합니다.",
+    "AnimateSetting": "굴림표 애니메이션 적용하기",
+    "AnimateSettingHint": "굴림표에서 결과를 뽑을 때 룰렛 같은 애니메이션을 보여 줍니다.",
     "DrawFlavor": "{name} 테이블에서 결과를 뽑습니다.",
     "DrawFlavorPlural": "{name} 테이블에서 {number} 결과를 뽑습니다.",
     "DrawMaximumIterations": "테이블 {name}에서 사용 가능한 항목을 추출하지 못했습니다. 최대 반복 횟수에 도달했습니다.",
@@ -3858,8 +3926,8 @@
     },
     "ACTIONS": {
       "ChangeMode": {
-        "Edit": "Edit",
-        "View": "View"
+        "Edit": "편집",
+        "View": "보기"
       },
       "OpenResultConfig": "결과 구성 열기",
       "DrawResult": "뽑기 결과",
@@ -3897,7 +3965,8 @@
       "img.label": "결과 아이콘",
       "documentUuid.label": "참조 문서",
       "weight.label": "가중치",
-      "range.label": "범위"
+      "range.label": "범위",
+      "description.label": "설명"
     }
   },
   "TILE.ConfigTitle": "타일 설정",
@@ -3926,11 +3995,15 @@
     "video": "비디오"
   },
   "TILE.FIELDS": {
-    "sort.label": "Sort",
+    "hidden": {
+      "label": "숨김",
+      "hint": "플레이어에게서 이 타일을 숨깁니다."
+    },
+    "sort.label": "정렬 순서",
     "texture": {
       "src.label": "타일 이미지 또는 비디오",
-      "scaleX.label": "Horizontal",
-      "scaleY.label": "수직",
+      "scaleX.label": "가로",
+      "scaleY.label": "세로",
       "tint.label": "색조",
       "alphaThreshold": {
         "label": "알파 임계값",
@@ -3957,11 +4030,11 @@
       "label": "제한 사항",
       "light": {
         "label": "라이트 제한",
-        "hint": "광원이 이 타일의 높이를 기준으로 고도를 기준으로 차단되나요?"
+        "hint": "이 타일의 고도와 비교한 광원의 고도에 따라 광원을 차단할까요?"
       },
       "weather": {
         "label": "날씨 제한",
-        "hint": "날씨 효과는 이 타일의 고도를 기준으로 고도에 따라 차단되나요?"
+        "hint": "이 타일의 고도와 비교한 날씨 효과의 고도에 따라 날씨 효과를 차단할까요?"
       }
     },
     "video": {
@@ -4027,12 +4100,12 @@
   "TOKEN.AssignSuccess": "{name}의 프로토타입 토큰 설정을 변경했습니다.",
   "TOKEN.BarAttributes": "어트리뷰트 바",
   "TOKEN.BarValues": "단일 수치 표시",
-  "TOKEN.DeleteCombatantWarning": "이 토큰은 전투에 참여 중입니다. 삭제하면 해당 전투 참가자도 영구히 삭제됩니다.",
-  "TOKEN.DeleteAttachedRegionWarning": "영역이 연결된 토큰을 삭제하려고 합니다. 연결된 영역은 영구적으로 삭제됩니다.",
+  "TOKEN.DeleteCombatantWarning": "전투 중인 토큰을 삭제하려고 합니다. 이 토큰의 전투원도 영구히 삭제됩니다.",
+  "TOKEN.DeleteAttachedRegionWarning": "구역이 연결된 토큰을 삭제하려고 합니다. 연결된 구역은 영구적으로 삭제됩니다.",
   "TOKEN.Size": "크기",
   "TOKEN.Anchor": "앵커",
   "TOKEN.AnchorHint": "중심축 기본값 (0.5, 0.5)은 토큰 이미지의 가장 중심이 되는 점입니다.",
-  "TOKEN.ImageAlts": "대체 이미지",
+  "TOKEN.ImageAlts": "액터의 대체 토큰 이미지",
   "TOKEN.ImageCycleNext": "다음 토큰 이미지",
   "TOKEN.ImageCyclePrev": "이전 토큰 이미지",
   "TOKEN.ImagePreview": "토큰 이미지 미리 보기",
@@ -4066,11 +4139,19 @@
   },
   "TOKEN.FIELDS": {
     "name.label": "토큰 이름",
+    "hidden": {
+      "label": "숨김",
+      "hint": "플레이어에게서 이 토큰을 숨깁니다."
+    },
+    "locked": {
+      "label": "잠금",
+      "hint": "캔버스에서 이 토큰을 옮기지 못하게 합니다."
+    },
     "sort.label": "정렬 기준",
     "width.label": "X 크기",
     "height.label": "Y 크기",
     "depth.label": "Z 크기",
-    "level.label": "레벨",
+    "level.label": "층",
     "movementAction.label": "이동 동작",
     "movementAction.hint": "‘기본값’을 선택하면 이 토큰에 대한 이동 동작이 자동으로 결정됩니다.",
     "actorId.label": "연결된 액터",
@@ -4392,7 +4473,7 @@
     "RegionBehavior": {
       "adjustDarknessLevel": "어둠 수준 조정",
       "applyActiveEffect": "활성 효과 적용",
-      "changeLevel": "레벨 변경",
+      "changeLevel": "층 변경",
       "defineSurface": "표면 정의",
       "displayScrollingText": "스크롤 텍스트 표시",
       "executeMacro": "매크로 실행",
@@ -4409,18 +4490,18 @@
     },
     "HINTS": {
       "RegionBehavior": {
-        "adjustDarknessLevel": "해당 영역 내의 씬 어둠 수준을 재정의하거나, 밝게 하거나, 어둡게 합니다.",
-        "applyActiveEffect": "토큰이 해당 영역 내에 있는 동안 활성 효과를 적용합니다.",
-        "changeLevel": "해당 영역으로 이동하는 토큰이, 해당 영역이 포함된 다른 레벨로 이동할 수 있도록 허용합니다.",
+        "adjustDarknessLevel": "해당 구역 내의 장면 어둠 수준을 재정의하거나, 밝게 하거나, 어둡게 합니다.",
+        "applyActiveEffect": "토큰이 해당 구역 내에 있는 동안 활성 효과를 적용합니다.",
+        "changeLevel": "해당 구역으로 이동하는 토큰이, 해당 구역이 포함된 다른 층으로 이동할 수 있도록 허용합니다.",
         "defineSurface": "빛, 이동, 시야 및 소리를 제한할 수 있는 표면을 정의합니다.",
         "displayScrollingText": "토큰이 구독된 이벤트 중 하나를 트리거할 때 토큰 위에 스크롤되는 텍스트를 표시합니다.",
         "executeMacro": "구독된 이벤트 중 하나가 발생하면 매크로를 실행합니다.",
         "executeScript": "구독된 이벤트 중 하나가 발생하면 스크립트를 실행합니다.",
-        "modifyMovementCost": "해당 지역 내 토큰의 이동 비용을 조정합니다.",
-        "pauseGame": "플레이어가 토큰을 해당 지역으로 이동시킬 때 게임을 일시 정지합니다.",
-        "suppressWeather": "해당 지역 내의 날씨 효과를 억제합니다.",
-        "teleportToken": "해당 지역으로 이동된 토큰을 다른 지역으로 순간이동시킵니다.",
-        "toggleBehavior": "구독된 이벤트 중 하나가 발생하면 다른 지역 동작을 활성화/비활성화합니다."
+        "modifyMovementCost": "해당 구역 내 토큰의 이동 비용을 조정합니다.",
+        "pauseGame": "플레이어가 토큰을 해당 구역으로 이동시킬 때 게임을 일시 정지합니다.",
+        "suppressWeather": "해당 구역 내의 날씨 효과를 억제합니다.",
+        "teleportToken": "해당 구역으로 이동된 토큰을 다른 구역으로 순간이동시킵니다.",
+        "toggleBehavior": "구독된 이벤트 중 하나가 발생하면 다른 구역 동작을 활성화/비활성화합니다."
       }
     }
   },
@@ -4462,7 +4543,7 @@
     "FIELDS": {
       "name": {
         "label": "플레이어 이름",
-        "hint": "플레이어 이름은 게임 마스터만 설정할 수 있으며, 유저 설정 화면에서 수정할 수 있습니다."
+        "hint": "플레이어 이름은 게임 마스터만 설정할 수 있으며, 사용자 설정 화면에서 수정할 수 있습니다."
       },
       "avatar": {
         "label": "플레이어 아바타",
@@ -4470,31 +4551,44 @@
       },
       "color": {
         "label": "플레이어 색상",
-        "hint": "플레이어의 커서, 자, 템플릿 등의 요소를 사용할 때 다른 유저와 구별하기 위해 해당 색상을 사용합니다."
+        "hint": "플레이어의 커서, 자, 템플릿 등의 요소를 사용할 때 다른 사용자와 구별하기 위해 해당 색상을 사용합니다."
       },
       "pronouns": {
         "label": "플레이어 닉네임",
-        "hint": "다른 사람들이 플레이어를 부르는 이름입니다."
+        "hint": "다른 사람이 이 플레이어를 3인칭으로 가리킬 때 쓰기를 바라는 대명사입니다."
       },
       "character": {
         "label": "플레이어 캐릭터",
-        "hint": "관찰자 이상의 권한을 가진 액터를 선택하면 해당 유저의 주 사용 캐릭터가 됩니다."
+        "hint": "관찰자 이상의 권한을 가진 액터를 선택하면 해당 사용자의 주 사용 캐릭터가 됩니다."
+      },
+      "password": {
+        "label": "플레이어 비밀번호",
+        "hint": "이 사용자의 비밀번호를 바꾸면 이 사용자로 접속 중인 세션이 모두 로그아웃됩니다."
       }
     },
     "SHEET": {
       "HEADERS": {
         "INFO": "플레이어 정보",
-        "CHAR": "플레이어 캐릭터"
+        "CHAR": "플레이어 캐릭터",
+        "PASS": "비밀번호 변경"
       },
-      "BUTTONS": {
-        "SAVE": "플레이어 설정 저장",
-        "RELEASE": "캐릭터 반납"
-      }
+      "PASSWORD": {
+        "Current": "비밀번호 (현재)",
+        "New": "비밀번호 (새)",
+        "Wipe": {
+          "label": "지우기",
+          "hint": "새 비밀번호를 정하는 대신 지금 비밀번호를 지웁니다."
+        }
+      },
+      "Submit": "플레이어 설정 저장"
     },
     "MESSAGES": {
       "KICKED": "사용자 {user}님이 월드에서 <strong>추방</strong>되었습니다.",
       "BANNED": "사용자 {user}님이 월드에서 <strong>차단</strong>되었습니다.",
-      "UNBANNED": "사용자 {user}님에 대한 <strong>차단이 해제</strong>되었습니다."
+      "UNBANNED": "월드에서 사용자 {user}님의 <strong>차단이 해제</strong>되었습니다."
+    },
+    "ACTIONS": {
+      "releaseCharacter": "캐릭터 연결 해제"
     },
     "RoleNone": "없음",
     "RolePlayer": "플레이어",
@@ -4504,22 +4598,22 @@
     "GM": "GM"
   },
   "USERS.AccessKey": "비밀번호",
-  "USERS.Role": "유저 역할",
-  "USERS.UserName": "유저 이름",
+  "USERS.Role": "사용자 역할",
+  "USERS.UserName": "사용자 이름",
   "USERS.KeyShow": "비밀번호 보기",
-  "USERS.Create": "새 유저 생성",
-  "USERS.Delete": "유저 제거",
+  "USERS.Create": "새 사용자 생성",
+  "USERS.Delete": "사용자 제거",
   "USERS.LoginAs": "사용자 로그인",
-  "USERS.LoginAsGMRequired": "다른 사용자로 로그인하려면 게임마스터여야 합니다.",
+  "USERS.LoginAsGMRequired": "다른 사용자로 로그인하려면 게임 마스터여야 합니다.",
   "USERS.DeleteName": "사용자 삭제: {name}",
   "USERS.Launch": "게임 세션 실행",
   "USERS.FirstLaunch": "저장하고 계속",
-  "USERS.ManageTitle": "유저 관리",
-  "USERS.UpdateSuccess": "게임 유저를 성공적으로 업데이트해 게임 월드로 돌아갑니다.",
-  "USERS.NoGMError": "월드에 최소 한 명의 게임 마스터 유저가 있어야 합니다.",
-  "USERS.DeleteWarning": "이 유저는 게임 월드에서 영구적으로 삭제됩니다.",
-  "USERS.DeleteGMWarning": "게임 마스터 유저를 삭제하려고 하고 있습니다!",
-  "USERS.PasswordWarning": "게임마스터 계정에 비밀번호를 설정하는 것을 강력히 권장합니다.",
+  "USERS.ManageTitle": "사용자 관리",
+  "USERS.UpdateSuccess": "게임 사용자를 성공적으로 업데이트해 게임 월드로 돌아갑니다.",
+  "USERS.NoGMError": "월드에 최소 한 명의 게임 마스터 사용자가 있어야 합니다.",
+  "USERS.DeleteWarning": "이 사용자는 게임 월드에서 영구적으로 삭제됩니다.",
+  "USERS.DeleteGMWarning": "게임 마스터 사용자를 삭제하려고 하고 있습니다!",
+  "USERS.PasswordWarning": "게임 마스터 계정에 비밀번호를 설정하는 것을 강력히 권장합니다.",
   "VISION.ModeBlindness": "실명",
   "VISION.ModeBasicVision": "기본 시야",
   "VISION.ModeDetectInvisibility": "투명 탐지",
@@ -4642,10 +4736,10 @@
     "VoiceModeAlways": "항상 사용",
     "VoiceModeActivity": "음성 활성화",
     "VoiceModePtt": "푸시 투 토크",
-    "DockPositionTop": "Top",
-    "DockPositionRight": "Right",
-    "DockPositionBottom": "Bottom",
-    "DockPositionLeft": "Left",
+    "DockPositionTop": "위",
+    "DockPositionRight": "오른쪽",
+    "DockPositionBottom": "아래",
+    "DockPositionLeft": "왼쪽",
     "TooltipAllowUserVideo": "사용자 비디오 허용",
     "TooltipBlockUserVideo": "사용자 동영상 차단",
     "TooltipAllowUserAudio": "사용자 오디오 허용",
@@ -4664,7 +4758,7 @@
     "TooltipHidePlayers": "플레이어 목록 숨기기",
     "TooltipExpandDock": "도크 확장",
     "TooltipMinimizeDock": "도크 최소화",
-    "NameplatesOff": "Off",
+    "NameplatesOff": "끔",
     "NameplatesPlayer": "플레이어 이름만",
     "NameplatesCharacter": "캐릭터 이름만",
     "NameplatesBoth": "둘 다 번갈아 사용",
@@ -4677,7 +4771,7 @@
     "ConnectionLostWarning": "오디오/비디오 시그널링 서버에 대한 연결이 끊어졌습니다. 연결을 다시 설정하는 중입니다.",
     "GenericError": "WebRTC 오류 :",
     "NoSSLError": "파운드리 VTT 서버가 SSL 인증서를 사용하지 않으면 오디오/비디오 통화를 사용할 수 없습니다. 지침은 온라인 설명서를 참조하세요.",
-    "Volume": "Volume",
+    "Volume": "볼륨",
     "WarningCannotEnableVideo": "동영상 피드를 생방송할 수 있는 권한이 없으므로 카메라를 활성화할 수 없습니다.",
     "WarningCannotEnableAudio": "오디오 피드를 생방송할 수 있는 권한이 없으므로 마이크를 활성화할 수 없습니다.",
     "WorldSettings": {
@@ -4734,7 +4828,7 @@
   "WORLD": {
     "JOIN_THEMES": {
       "default": "기본값",
-      "minimal": "Minimal"
+      "minimal": "간결"
     },
     "Title": {
       "Create": "월드 만들기",
@@ -4743,7 +4837,7 @@
     "SubmitUpdate": "월드 업데이트",
     "ResetModules": "활성 모듈 재설정",
     "FIELDS": {
-      "title.label": "세계 타이틀",
+      "title.label": "월드 제목",
       "id.label": "데이터 경로",
       "system.label": "게임 시스템",
       "background.label": "배경 이미지",
@@ -4759,15 +4853,15 @@
   },
   "SHAPE": {
     "label": "도형",
-    "labelPlural": "모양",
+    "labelPlural": "도형",
     "TYPES": {
       "base": {
         "FIELDS": {
           "type.label": "유형",
           "hole.label": "구멍 여부",
           "gridBased": {
-            "label": "그리드 기반 여부",
-            "hint": "그리드 기반 도형은 ‘그리드 대각선’ 게임 설정에 정의된 대로 그리드의 거리 규칙을 따릅니다."
+            "label": "격자 기반 여부",
+            "hint": "격자 기반 도형은 ‘격자 대각선’ 게임 설정에 정의된 대로 격자의 거리 규칙을 따릅니다."
           },
           "x.label": "X-원점",
           "y.label": "Y-원점",
