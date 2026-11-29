@@ -1,0 +1,38 @@
+# 버전 태그(v*)가 올라오면 릴리스를 만듭니다. 보통은 VS Code 작업 "릴리스"로 태그를 올립니다.
+#   검사(오류면 중단) → module.json 의 version·manifest·download 채움 → module.zip
+#   → Release 에 module.json, module.zip 업로드
+# main 에 있는 커밋의 태그만 Latest 가 됩니다 (v13 브랜치 태그는 Latest 아님).
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/l10n.py check
+      - id: pack
+        run: python tools/release.py --ci
+        env:
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }}
+          files: |
+            module.json
+            module.zip
+          make_latest: ${{ steps.pack.outputs.latest }}
+          fail_on_unmatched_files: true

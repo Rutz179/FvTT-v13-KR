@@ -53,18 +53,23 @@ python tools/l10n.py deepl            # 바로 반영
 
 ## 릴리스
 
-```bash
-git tag v2.0.0     # v14 대응은 메이저 버전을 올려 구분하는 것을 추천
-git push origin main --tags
-```
-GitHub Actions 가 알아서
-1. `check` 로 오류 검사 (오류가 있으면 릴리스 중단),
+1. 바뀐 것을 커밋하고 push 합니다.
+2. VS Code: `Ctrl+Shift+P` → `Tasks: Run Task` → **릴리스** → 버전 입력 (`v` 없이 숫자만)
+
+작업이 push 안 한 커밋·이미 있는 태그·낮은 버전·`check` 오류를 먼저 확인하고, 문제가 없을 때만 태그를 올립니다.
+(터미널로는 `python tools/release.py <버전>`)
+
+태그가 올라가면 GitHub Actions(`.github/workflows/release.yml`)가
+1. `check` 로 다시 검사하고 (오류면 중단),
 2. `module.json` 의 version / manifest / download 를 태그에 맞게 채우고,
-3. `module.zip` 을 만들어 Release 에 `module.json` 과 함께 올립니다.
+3. `module.zip`(`module.json`, `lang/ko.json`, `LICENSE`, `README.md`)을 만들어 Release 에 `module.json` 과 함께 올립니다.
 
 `module.json` 의 `version` 은 손으로 고칠 필요 없습니다. 태그가 곧 버전입니다.
+Actions 가 실패하면 GitHub 의 Actions 탭에서 이유를 보고, 고친 뒤 그 태그를 지우고 다시 올립니다:
+`git tag -d v<버전>` · `git push origin :refs/tags/v<버전>`
 
 ## 브랜치
 - `main` : 최신 코어(v14) 번역
 - `v13`  : v13 용 마지막 상태 보존. v13 쪽 오타 수정이 필요하면 이 브랜치에서 작업 후 `v1.3.5` 같은 태그로 릴리스
   (워크플로가 main 이 아닌 브랜치의 태그는 **Latest** 로 지정하지 않으므로 v14 사용자 업데이트에 영향 없음)
+  (그 브랜치에도 `.github/workflows/release.yml` 과 `tools/release.py` 가 있어야 자동 릴리스가 됩니다)
